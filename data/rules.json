@@ -1,0 +1,485 @@
+{
+  "abilities": {
+    "str": "Сила",
+    "dex": "Ловкость",
+    "con": "Телосложение",
+    "int": "Интеллект",
+    "wis": "Мудрость",
+    "cha": "Харизма"
+  },
+  "skills": {
+    "acrobatics": {
+      "name": "Акробатика",
+      "ability": "dex"
+    },
+    "athletics": {
+      "name": "Атлетика",
+      "ability": "str"
+    },
+    "perception": {
+      "name": "Восприятие",
+      "ability": "wis"
+    },
+    "survival": {
+      "name": "Выживание",
+      "ability": "wis"
+    },
+    "performance": {
+      "name": "Выступление",
+      "ability": "cha"
+    },
+    "intimidation": {
+      "name": "Запугивание",
+      "ability": "cha"
+    },
+    "history": {
+      "name": "История",
+      "ability": "int"
+    },
+    "sleight_of_hand": {
+      "name": "Ловкость рук",
+      "ability": "dex"
+    },
+    "medicine": {
+      "name": "Медицина",
+      "ability": "wis"
+    },
+    "deception": {
+      "name": "Обман",
+      "ability": "cha"
+    },
+    "nature": {
+      "name": "Природа",
+      "ability": "int"
+    },
+    "insight": {
+      "name": "Проницательность",
+      "ability": "wis"
+    },
+    "investigation": {
+      "name": "Расследование",
+      "ability": "int"
+    },
+    "religion": {
+      "name": "Религия",
+      "ability": "int"
+    },
+    "stealth": {
+      "name": "Скрытность",
+      "ability": "dex"
+    },
+    "arcana": {
+      "name": "Тайная магия",
+      "ability": "int"
+    },
+    "persuasion": {
+      "name": "Убеждение",
+      "ability": "cha"
+    },
+    "animal_handling": {
+      "name": "Уход за животными",
+      "ability": "wis"
+    }
+  },
+  "classes": {
+    "fighter": {
+      "name": "Воин",
+      "description": "Сила или Ловкость. Владеет щитами и всеми видами доспехов. Выбран стиль «Стрельба».",
+      "hitDie": 10,
+      "gold": 155,
+      "page": 47,
+      "saves": ["str", "con"],
+      "skills": ["acrobatics", "animal_handling", "athletics", "history", "insight", "intimidation", "persuasion", "perception", "survival"],
+      "skillCount": 2,
+      "armor": ["none", "leather", "studded", "shield", "studded_shield", "scale", "scale_shield", "chain", "chain_shield"],
+      "recommended": {
+        "str": 15,
+        "dex": 14,
+        "con": 13,
+        "int": 8,
+        "wis": 10,
+        "cha": 12
+      },
+      "features": [
+        "Боевой стиль «Стрельба»",
+        "Второе дыхание",
+        "Мастерство оружия"
+      ],
+      "unarmored": null
+    },
+    "wizard": {
+      "name": "Волшебник",
+      "description": "Изучает магию с помощью Интеллекта. Без доспехов полагается на Ловкость.",
+      "hitDie": 6,
+      "gold": 55,
+      "page": 77,
+      "saves": ["int", "wis"],
+      "skills": ["arcana", "history", "insight", "investigation", "medicine", "nature", "religion"],
+      "skillCount": 2,
+      "armor": ["none"],
+      "recommended": {
+        "str": 8,
+        "dex": 12,
+        "con": 13,
+        "int": 15,
+        "wis": 14,
+        "cha": 10
+      },
+      "features": [
+        "Сотворение заклинаний",
+        "Ритуальная магия",
+        "Магическое восстановление"
+      ],
+      "unarmored": null
+    },
+    "barbarian": {
+      "name": "Варвар",
+      "description": "Сражается в ярости. Без доспехов Телосложение усиливает защиту даже со щитом.",
+      "hitDie": 12,
+      "gold": 75,
+      "page": 28,
+      "saves": ["str", "con"],
+      "skills": ["animal_handling", "athletics", "intimidation", "nature", "perception", "survival"],
+      "skillCount": 2,
+      "armor": ["none", "leather", "studded", "shield", "studded_shield", "scale", "scale_shield"],
+      "recommended": {
+        "str": 15,
+        "dex": 13,
+        "con": 14,
+        "int": 10,
+        "wis": 12,
+        "cha": 8
+      },
+      "features": [
+        "Ярость",
+        "Защита без доспехов",
+        "Мастерство оружия"
+      ],
+      "unarmored": "con"
+    },
+    "monk": {
+      "name": "Монах",
+      "description": "В бою опирается на Ловкость и Мудрость. Обе влияют на защиту без доспехов.",
+      "hitDie": 8,
+      "gold": 50,
+      "page": 49,
+      "saves": ["str", "dex"],
+      "skills": ["acrobatics", "athletics", "history", "insight", "religion", "stealth"],
+      "skillCount": 2,
+      "armor": ["none"],
+      "recommended": {
+        "str": 12,
+        "dex": 15,
+        "con": 13,
+        "int": 10,
+        "wis": 14,
+        "cha": 8
+      },
+      "features": [
+        "Боевые искусства",
+        "Защита без доспехов"
+      ],
+      "unarmored": "wis"
+    },
+    "bard": {
+      "name": "Бард",
+      "description": "Вдохновляет союзников силой Харизмы. Выбирает три навыка из всего списка.",
+      "hitDie": 8,
+      "gold": 90,
+      "page": 31,
+      "saves": ["dex", "cha"],
+      "skills": ["acrobatics", "athletics", "perception", "survival", "performance", "intimidation", "history", "sleight_of_hand", "medicine", "deception", "nature", "insight", "investigation", "religion", "stealth", "arcana", "persuasion", "animal_handling"],
+      "skillCount": 3,
+      "armor": ["none", "leather", "studded"],
+      "recommended": {
+        "str": 8,
+        "dex": 14,
+        "con": 12,
+        "int": 13,
+        "wis": 10,
+        "cha": 15
+      },
+      "features": [
+        "Бардовское вдохновение",
+        "Сотворение заклинаний"
+      ],
+      "unarmored": null
+    },
+    "paladin": {
+      "name": "Паладин",
+      "description": "Сочетает Силу с Харизмой. Носит тяжёлые доспехи и исцеляет союзников.",
+      "hitDie": 10,
+      "gold": 150,
+      "page": 53,
+      "saves": ["wis", "cha"],
+      "skills": ["athletics", "insight", "intimidation", "medicine", "persuasion", "religion"],
+      "skillCount": 2,
+      "armor": ["none", "leather", "studded", "shield", "studded_shield", "scale", "scale_shield", "chain", "chain_shield"],
+      "recommended": {
+        "str": 15,
+        "dex": 10,
+        "con": 13,
+        "int": 8,
+        "wis": 12,
+        "cha": 14
+      },
+      "features": [
+        "Наложение рук",
+        "Сотворение заклинаний",
+        "Мастерство оружия"
+      ],
+      "unarmored": null
+    },
+    "ranger": {
+      "name": "Следопыт",
+      "description": "Охотник и разведчик. Использует Ловкость и Мудрость, получает три навыка класса.",
+      "hitDie": 10,
+      "gold": 150,
+      "page": 57,
+      "saves": ["str", "dex"],
+      "skills": ["animal_handling", "athletics", "insight", "investigation", "nature", "perception", "stealth", "survival"],
+      "skillCount": 3,
+      "armor": ["none", "leather", "studded", "shield", "studded_shield", "scale", "scale_shield"],
+      "recommended": {
+        "str": 12,
+        "dex": 15,
+        "con": 13,
+        "int": 8,
+        "wis": 14,
+        "cha": 10
+      },
+      "features": [
+        "Сотворение заклинаний",
+        "Избранный враг",
+        "Мастерство оружия"
+      ],
+      "unarmored": null
+    },
+    "sorcerer": {
+      "name": "Чародей",
+      "description": "Управляет врождённой магией через Харизму. Владеет спасбросками Телосложения.",
+      "hitDie": 6,
+      "gold": 50,
+      "page": 64,
+      "saves": ["con", "cha"],
+      "skills": ["arcana", "deception", "insight", "intimidation", "persuasion", "religion"],
+      "skillCount": 2,
+      "armor": ["none"],
+      "recommended": {
+        "str": 10,
+        "dex": 13,
+        "con": 14,
+        "int": 8,
+        "wis": 12,
+        "cha": 15
+      },
+      "features": [
+        "Сотворение заклинаний",
+        "Врождённое чародейство"
+      ],
+      "unarmored": null
+    }
+  },
+  "species": {
+    "dwarf": {
+      "name": "Дварф",
+      "description": "Получает 1 дополнительное очко здоровья на каждом уровне. Устойчив к урону ядом.",
+      "size": "Средний",
+      "speed": 30,
+      "darkvision": 120,
+      "hpPerLevel": 1,
+      "page": 84,
+      "features": [
+        "Тёмное зрение",
+        "Дварфская стойкость",
+        "Дварфская крепость",
+        "Знание камня"
+      ]
+    },
+    "orc": {
+      "name": "Орк",
+      "description": "Может совершить Рывок бонусным действием и получить временные очки здоровья.",
+      "size": "Средний",
+      "speed": 30,
+      "darkvision": 120,
+      "hpPerLevel": 0,
+      "page": 86,
+      "features": [
+        "Прилив адреналина",
+        "Тёмное зрение",
+        "Несгибаемая стойкость"
+      ]
+    },
+    "halfling": {
+      "name": "Полурослик",
+      "description": "Может перебросить единицу при испытании к20. Ловко перемещается между крупными противниками.",
+      "size": "Маленький",
+      "speed": 30,
+      "darkvision": 0,
+      "hpPerLevel": 0,
+      "page": 86,
+      "features": [
+        "Храбрость",
+        "Проворство полурослика",
+        "Удача",
+        "Природная скрытность"
+      ]
+    }
+  },
+  "backgrounds": {
+    "soldier": {
+      "name": "Солдат",
+      "description": "Военная выучка помогает в силовых испытаниях и схватках.",
+      "abilities": ["str", "dex", "con"],
+      "skills": ["athletics", "intimidation"],
+      "feat": "Дикий атакующий",
+      "gold": 50,
+      "page": 83
+    },
+    "criminal": {
+      "name": "Преступник",
+      "description": "Привычка замечать опасность позволяет прибавить бонус мастерства к инициативе.",
+      "abilities": ["dex", "con", "int"],
+      "skills": ["sleight_of_hand", "stealth"],
+      "feat": "Бдительный",
+      "initiativeProficiency": true,
+      "gold": 50,
+      "page": 83
+    },
+    "sage": {
+      "name": "Мудрец",
+      "description": "Изучение рукописей открывает путь к магии волшебника.",
+      "abilities": ["con", "int", "wis"],
+      "skills": ["arcana", "history"],
+      "feat": "Посвящённый в магию (волшебник)",
+      "gold": 50,
+      "page": 83
+    },
+    "acolyte": {
+      "name": "Прислужник",
+      "description": "Служба в храме даёт знания о вере и знакомит с магией жреца.",
+      "abilities": ["int", "wis", "cha"],
+      "skills": ["insight", "religion"],
+      "feat": "Посвящённый в магию (жрец)",
+      "gold": 50,
+      "page": 83
+    }
+  },
+  "armor": {
+    "none": {
+      "name": "Без доспехов",
+      "description": "10 + Ловкость или классовая защита. Бесплатно.",
+      "category": "none",
+      "cost": 0,
+      "base": 10,
+      "shield": false,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "leather": {
+      "name": "Кожаный доспех",
+      "description": "11 + Ловкость. 10 зм.",
+      "category": "light",
+      "cost": 10,
+      "base": 11,
+      "shield": false,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "studded": {
+      "name": "Клёпаная кожа",
+      "description": "12 + Ловкость. 45 зм.",
+      "category": "light",
+      "cost": 45,
+      "base": 12,
+      "shield": false,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "shield": {
+      "name": "Только щит",
+      "description": "Без доспехов, +2 к КЗ от щита. 10 зм.",
+      "category": "none",
+      "cost": 10,
+      "base": 10,
+      "shield": true,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "studded_shield": {
+      "name": "Клёпаная кожа и щит",
+      "description": "12 + Ловкость + 2. 55 зм.",
+      "category": "light",
+      "cost": 55,
+      "base": 12,
+      "shield": true,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "scale": {
+      "name": "Чешуйчатый доспех",
+      "description": "14 + Ловкость (до +2). Помеха Скрытности. 50 зм.",
+      "category": "medium",
+      "cost": 50,
+      "base": 14,
+      "shield": false,
+      "stealthDisadvantage": true,
+      "strength": 0,
+      "page": 92
+    },
+    "scale_shield": {
+      "name": "Чешуя и щит",
+      "description": "14 + Ловкость (до +2) + 2. Помеха Скрытности. 60 зм.",
+      "category": "medium",
+      "cost": 60,
+      "base": 14,
+      "shield": true,
+      "stealthDisadvantage": true,
+      "strength": 0,
+      "page": 92
+    },
+    "chain": {
+      "name": "Кольчуга",
+      "description": "КЗ 16. При Силе ниже 13 скорость −10 фт. Помеха Скрытности. 75 зм.",
+      "category": "heavy",
+      "cost": 75,
+      "base": 16,
+      "shield": false,
+      "stealthDisadvantage": true,
+      "strength": 13,
+      "page": 92
+    },
+    "chain_shield": {
+      "name": "Кольчуга и щит",
+      "description": "КЗ 18. При Силе ниже 13 скорость −10 фт. Помеха Скрытности. 85 зм.",
+      "category": "heavy",
+      "cost": 85,
+      "base": 16,
+      "shield": true,
+      "stealthDisadvantage": true,
+      "strength": 13,
+      "page": 92
+    }
+  },
+  "standardArray": [
+    15,
+    14,
+    13,
+    12,
+    10,
+    8
+  ],
+  "source": {
+    "name": "SRD 5.2.1",
+    "url": "https://www.dndbeyond.com/srd",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+    "changes": "Выборка правил первого уровня. Названия и пояснения адаптированы на русский язык, формулы реализованы в CCL."
+  }
+}
