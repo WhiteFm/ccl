@@ -15,11 +15,12 @@ from pathlib import Path
 from threading import Lock
 
 import click
-from flask import Blueprint, Flask, abort, current_app, g, jsonify, render_template, request
+from flask import Blueprint, Flask, abort, current_app, g, jsonify, render_template, request, send_from_directory
 from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from rules import RULES, calculate
+from rules import RULES, BOOKS, calculate, validate_prepared
+from play import validate_play
 
 
 api = Blueprint("api", __name__, url_prefix="/api")
@@ -28,7 +29,7 @@ LIFETIME = 12 * 60 * 60
 PORTRAITS = {"warden", "mage", "ranger", "rogue", "cleric", "bard"}
 ABILITIES = {"str", "dex", "con", "int", "wis", "cha"}
 CHOICES = {"classId", "speciesId", "backgroundId", "armorId"}
-FIELDS = CHOICES | {"base", "bonus", "skills", "name", "portrait", "notes"}
+FIELDS = CHOICES | {"base", "bonus", "skills", "name", "portrait", "notes", "build", "play"}
 CARD = """SELECT c.*, u.username AS owner
           FROM characters c JOIN users u ON u.id = c.owner_id"""
 
@@ -59,7 +60,7 @@ def create_app(config=None):
     app = Flask(__name__)
     app.config.from_mapping(
         DATABASE=os.getenv("CCL_DATABASE") or Path(app.instance_path) / "ccl.sqlite3",
-        MAX_CONTENT_LENGTH=64 * 1024,
+        MAX_CONTENT_LENGTH=128 * 1024,
         TRUSTED_HOSTS=["127.0.0.1", "localhost"],
     )
     if config:
@@ -73,6 +74,12 @@ def create_app(config=None):
     app.register_error_handler(HTTPException, http_error)
     app.cli.command("create-moderator")(create_moderator)
     app.add_url_rule("/", "home", lambda: render_template("index.html"))
+
+    @app.get("/data/<name>.json")
+    def catalog(name):
+        if name not in {"items", "spells", "classes", "feats", "terms"}:
+            abort(404)
+        return send_from_directory("data", name + ".json")
     # Limit expensive authentication work per local process, including unknown users.
     app.extensions["auth_window"] = (Lock(), deque())
     Path(app.config["DATABASE"]).parent.mkdir(parents=True, exist_ok=True)
@@ -261,7 +268,10 @@ def logout():
 
 def stats(data):
     try:
-        return calculate(data)
+        result = calculate(data)
+        validate_play(data, result, BOOKS)
+        validate_prepared(data, result, BOOKS)
+        return result
     except ValueError as exc:
         abort(422, str(exc))
 
@@ -278,7 +288,7 @@ def validate(data, preview=False):
     data.update(name=name.strip(), notes=notes)
     if not preview or "portrait" in data:
         if not isinstance(data.get("portrait"), str) or data["portrait"] not in PORTRAITS:
-            abort(422, "Выберите один из доступных портретов.")
+            abort(422, "Проверьте код образа персонажа.")
     if any(not valid_text(data.get(key)) or len(data[key]) > 64 for key in CHOICES):
         abort(422, "Проверьте класс, вид, предысторию и снаряжение.")
     for key in ("base", "bonus"):
@@ -290,7 +300,10 @@ def validate(data, preview=False):
     if (not isinstance(skills, list) or len(skills) > 18
             or any(not valid_text(k) or len(k) > 64 for k in skills)):
         abort(422, "Проверьте навыки.")
-    return stats(data)
+    result = stats(data)
+    if len(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > 62 * 1024:
+        abort(422, "Карточка слишком велика для переноса. Сократите список предметов или заклинаний.")
+    return result
 
 
 def card(row):
@@ -385,7 +398,9 @@ def preview():
 @api.post("/characters")
 def create_character():
     data = payload("data").get("data")
-    validate(data)
+    result = validate(data)
+    if result.get("pending"):
+        abort(422, result["pending"][0])
     with write():
         return record("create", "draft", data), 201
 
@@ -400,8 +415,15 @@ def edit_character(character_id):
         if row["status"] == "submitted":
             abort(409, "Перед изменением отзовите карточку с проверки.")
         data = fields.get("data")
-        validate(data)
-        return record("edit", "draft", data, row)
+        result = validate(data)
+        if result.get("pending"):
+            abort(422, result["pending"][0])
+        previous = json.loads(row["data"])
+        # The play log cannot bestow a decision. A change to the build resets it.
+        previous.pop("play", None)
+        same = previous == {k: v for k, v in data.items() if k != "play"}
+        status = row["status"] if same and "play" in data else "draft"
+        return record("edit", status, data, row)
 
 
 @api.post("/characters/<int:character_id>/status")

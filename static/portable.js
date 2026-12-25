@@ -1,7 +1,6 @@
 import {validated} from './demo.js';
 
-const schemaVersion = 1;
-const rulesVersion = 'SRD-5.2.1-2024-L1';
+const versions = new Map([[1, 'SRD-5.2.1-2024-L1'], [2, 'CCL-2024-v2']]);
 const maxBytes = 64 * 1024;
 const fields = ['name', 'portrait', 'notes', 'classId', 'speciesId', 'backgroundId',
     'base', 'bonus', 'skills', 'armorId'];
@@ -12,10 +11,12 @@ function exactFields(value, keys) {
 }
 
 function choices(input, rules) {
-    if (!exactFields(input, fields)) {
+    const keys = input && Object.hasOwn(input, 'build') ? [...fields, 'build', ...(Object.hasOwn(input,'play') ? ['play'] : [])] : fields;
+    if (!exactFields(input, keys)) {
         throw new Error('В карточке есть лишние поля или отсутствуют обязательные данные.');
     }
-    const {data} = validated(input, rules);
+    const {data, stats} = validated(input, rules);
+    if (stats.pending?.length) throw new Error(stats.pending[0]);
     return data;
 }
 
@@ -49,7 +50,8 @@ export async function readCharacter(file, rules) {
     if (!exactFields(envelope, ['schemaVersion', 'rulesVersion', 'data'])) {
         throw new Error('Неверная структура файла. Выберите JSON, сохранённый в CCL.');
     }
-    if (envelope.schemaVersion !== schemaVersion || envelope.rulesVersion !== rulesVersion) {
+    if (!versions.has(envelope.schemaVersion) || envelope.rulesVersion !== versions.get(envelope.schemaVersion)
+        || Boolean(envelope.data && Object.hasOwn(envelope.data, 'build')) !== (envelope.schemaVersion === 2)) {
         throw new Error('Эта версия файла или правил пока не поддерживается.');
     }
     return choices(envelope.data, rules);
@@ -57,7 +59,10 @@ export async function readCharacter(file, rules) {
 
 export function downloadCharacter(input, rules) {
     const data = choices(input, rules);
-    const text = JSON.stringify({schemaVersion, rulesVersion, data}, null, 2) + '\n';
+    const schemaVersion = Object.hasOwn(data, 'build') ? 2 : 1;
+    const rulesVersion = versions.get(schemaVersion);
+    const text = JSON.stringify({schemaVersion, rulesVersion, data}) + '\n';
+    if (new TextEncoder().encode(text).length > maxBytes) throw new Error('Файл превышает 64 КиБ. Сократите список предметов или заклинаний.');
     const blob = new Blob([text], {type: 'application/json;charset=utf-8'});
     const name = data.name.replace(/[^\p{L}\p{N}_-]+/gu, '-').replace(/^-+|-+$/g, '') || 'hero';
     const link = document.createElement('a');

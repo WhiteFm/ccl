@@ -1,5 +1,6 @@
+import {rich} from './knowledge.js'
 import {icon} from './icons.js'
-import {R, demo, statusNames, portraits, presets, short, esc, sign, date, names, avatar, status, title, bonusOptions, recommend, template, sourceLink, statsLine, notice, demoNote} from './model.js'
+import {R, demo, statusNames, portraits, presets, short, esc, sign, date, names, avatar, status, title, bonusOptions, recommend, template, statsLine, notice, demoNote} from './model.js'
 import {calculate} from './demo.js'
 
 function header(user,page) {
@@ -10,7 +11,7 @@ function header(user,page) {
     <nav id="nav" aria-label="Главное меню">
       ${link('home','Главная')}${link('mine','Мои персонажи')}
       ${user?.role==='moderator'?link('queue','Модерация'):''}
-      ${link('rules','Правила')}
+      ${link('catalog','Справочник')}${link('rules','Правила')}
     </nav>
     <div class="account">${demo?`<button class="outline" data-act="about">${icon('disk',18)} Демо-режим</button>`:user?
       `<button class="outline" data-act="profile">${icon('user',18)}<span>${esc(user.username)}</span></button>`:
@@ -19,12 +20,18 @@ function header(user,page) {
     </div>`
 }
 function home(){
-  return `<section class="hero"><div class="wrap">
+  return `<section class="hero"><div class="wrap"><div class="welcome">
     <div class="eyebrow"><i></i>Dungeons &amp; Dragons &nbsp;·&nbsp; 2024</div>
     <h1>Мастерская<br><em>персонажей</em></h1>
     <p>Выберите класс, вид и предысторию. Мы рассчитаем характеристики, навыки и защиту вашего героя.</p>
     <div class="actions"><a class="btn primary" href="#new">${icon('feather',22)} Создать персонажа</a>
     <a class="btn secondary" href="#mine">${icon('book',22)} Мои персонажи</a></div>
+  </div>
+    <div class="class-start"><div class="row"><h2>Начать с класса</h2><i class="rule"></i></div>
+      <div class="class-links">${Object.entries(R.classes).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ru')).map(([id,c])=>
+        `<a href="#new/${id}"><span>${c.name}</span><small>к${c.hitDie}</small>${icon('right',15)}</a>`).join('')}</div>
+      <small>Число рядом с классом обозначает кость хитов.</small>
+    </div>
   </div><span class="seal" aria-hidden="true"></span></section>
   <section class="wrap starter">
     <div class="row"><h2>Быстрый старт</h2><i class="rule"></i><div class="actions tight">
@@ -39,8 +46,8 @@ function quick(start){
   return [0,1,2].map(n=>{
     const i=(start+n)%presets.length, d=template(i)
     return `<a class="preset" href="#preset/${i}" aria-label="Выбрать героя ${esc(d.name)}">
-      ${avatar(d.portrait)}<span class="preset-in"><span class="minor">${R.species[d.speciesId].name}</span>
-      <strong>${R.classes[d.classId].name}</strong>${statsLine(calculate(d,R))}</span>${icon('right',18)}</a>`
+      ${avatar(d.name)}<span class="preset-in"><span class="minor">${R.species[d.speciesId].name}</span>
+      <strong>${esc(d.name)}</strong><span>${R.classes[d.classId].name}</span>${statsLine(calculate(d,R))}</span>${icon('right',18)}</a>`
   }).join('')
 }
 function auth(register,after) {
@@ -62,7 +69,7 @@ const importButton='<button type="button" class="secondary" data-act="import">И
 const exportButton='<button type="button" class="secondary" data-act="export">Скачать JSON</button>'
 const newButton=`<a class="btn primary" href="#new">${icon('plus')} Создать персонажа</a>`
 function library(queue,list,guest=false){
-  const sub=queue?'Откройте карточку, проверьте расчёты и оставьте решение.':demo?demoNote:'Карточки первого уровня и история их проверки.'
+  const sub=queue?'Откройте карточку, проверьте расчёты и оставьте решение.':demo?demoNote:'Карточки героев и история их проверки.'
   const filters=Object.entries(statusNames).filter(([k])=>!queue||k!=='draft')
   return `<div class="wrap page">
     ${heading(queue?'Модерация':'Мои персонажи',sub,queue?'':`${guest?'':importButton}${newButton}`)}
@@ -84,33 +91,30 @@ function cardList(cards,queue,searched=false) {
     <p>${searched?'Измените запрос или фильтр.':queue?'Здесь появятся отправленные на проверку карточки.':'Создайте героя с нуля, импортируйте JSON или выберите готовый образ.'}</p>
     ${!queue&&!searched?'<a class="link" href="#home">Посмотреть готовых героев →</a>':''}</div>`
   return `<div class="card-list">${cards.map(c=>`<a class="saved panel" href="#card/${c.id}">
-    ${avatar(c.data.portrait)}
-    <div class="identity"><h3>${esc(c.data.name)}</h3><span>${title(c.data)} · 1 ур.</span></div>
+    ${avatar(c.data.name)}
+    <div class="identity"><h3>${esc(c.data.name)}</h3><span>${title(c.data)} · ${c.stats.level} ур.</span></div>
     ${statsLine(c.stats)}<div class="saved-meta">${status(c.status)}
     <small>${queue?esc(c.owner)+' · ':''}${date(c.updatedAt)}</small></div>${icon('right')}
     </a>`).join('')}</div>`
 }
+
+
 function rulesPage(){
   return `<div class="wrap page prose">
-    ${heading('Правила мастерской','D&D 2024 · Персонажи первого уровня')}
+    ${heading('Правила мастерской','D&D 2024 · Уровни 1–20')}
     <article class="panel">
-      <h2>Как собрать персонажа</h2>
-      <p>Выберите класс и вид. Предыстория даёт два навыка и черту, а также определяет, какие три характеристики можно повысить. Распределите бонусы как +2 и +1 или три раза по +1.</p>
-      <p>Начальные значения — 15, 14, 13, 12, 10 и 8. Каждое используется один раз. При смене числа в конструкторе две характеристики меняются значениями.</p>
-      <h3>Как считаются параметры</h3>
-      <ul><li>Чтобы получить модификатор, вычтите 10 из характеристики и разделите результат на 2 с округлением вниз.</li>
-      <li>Бонус мастерства на первом уровне равен +2. Он добавляется к проверкам освоенных навыков и спасброскам, которыми владеет класс.</li>
-      <li>Очки здоровья — максимум кости хитов класса плюс модификатор Телосложения. Дварф получает ещё 1 ОЗ.</li>
-      <li>Класс защиты зависит от доспеха, щита и особенностей класса. Формула видна в карточке. Выбираем стартовое золото и оплачиваем защиту из него.</li></ul>
-      <h3>Доступно сейчас</h3>
-      <p>${names(Object.keys(R.classes),R.classes)}. Виды — ${names(Object.keys(R.species),R.species)}. Предыстории — ${names(Object.keys(R.backgrounds),R.backgrounds)}.</p>
-      <p>Выбор заклинаний и оружия, языки, полный инвентарь, повышение уровня и эффекты в бою оставлены для следующих версий. Варианты классов ограничены, у воина выбран стиль «Стрельба».</p>
-      <h3>Сохранение и проверка</h3>
-      <p>${demo?demoNote:'Сохраните черновик и отправьте его модератору. Пока идёт проверка, правки заблокированы. После редактирования одобренной карточки требуется новая проверка.'} JSON переносит сделанные выборы и заметки. При импорте создаётся новый черновик, все параметры пересчитываются.</p>
-      <h3>Источники</h3>
-      <p>${R.source.changes} <a href="${R.source.url}">Открыть SRD</a> · <a href="${R.source.licenseUrl}">CC BY 4.0</a></p>
-      <small lang="en">${R.source.attribution}</small>
-    </article></div>`
+    <h2>Путь героя</h2>
+    <p>Выберите класс и вид. Предыстория даёт два навыка и черту. Распределите 15, 14, 13, 12, 10 и 8 по одному разу, затем прибавьте +2 и +1 либо трижды +1 в рамках предыстории.</p>
+    <p>${rich('Модификатор равен разности значения характеристики и 10, делённой на 2 с округлением вниз. Бонус мастерства зависит от общего уровня.')}</p>
+    <p>${rich('На первом уровне берётся максимум кости хитов, дальше можно взять фиксированное значение класса или записать бросок. Модификатор Телосложения действует на каждый уровень. Класс защиты зависит от брони, щита и особенностей героя.')}</p>
+    <h3>Развитие</h3>
+    <p>На шаге «Развитие» можно повысить уровень или добавить другой класс. Для мультикласса проверьте порог 13 у исходного и нового классов. Выберите подкласс с 3-го уровня класса, а в отмеченных строках — черту или повышение характеристик.</p>
+    <p>Повышение доступно и за этап истории. Опыт ведётся отдельно. Записывайте текущие значения в разделе «Игра» в карточке. Долгий отдых обновляет здоровье и поддерживаемые ресурсы, короткий — часть ресурсов. Лечение за кости хитов укажите вручную.</p>
+    <h3>Что требует решения игрока</h3>
+    <p>События боя, часть бонусов подклассов, черт и предметов, замены заклинаний и особая подготовка остаются за столом. Для отмеченных заклинаний проверяются доступные круги и количество подготовленных заклинаний и заговоров. В рюкзак добавляются уже приобретённые вещи.</p>
+    <a class="btn secondary" href="#catalog">Открыть справочник</a>
+    <h3>Сохранение и проверка</h3>
+    <p>${demo?demoNote:'На время проверки правки заблокированы. Изменение сборки вернёт карточку в черновики. Игровые счётчики можно вести без повторного согласования.'} В JSON сохраняются выборы, заметки и состояние героя. Импорт создаёт свой черновик с пересчётом параметров.</p>
+    <a class="link" href="#legal">Правовая информация</a></article></div>`
 }
-
 export { header,home,quick,auth,library,cardList,rulesPage,heading,exportButton,importButton }

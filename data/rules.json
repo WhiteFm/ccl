@@ -10,88 +10,139 @@
   "skills": {
     "acrobatics": {
       "name": "Акробатика",
-      "ability": "dex"
+      "ability": "dex",
+      "canonicalId": "skill_acrobatics"
     },
     "athletics": {
       "name": "Атлетика",
-      "ability": "str"
+      "ability": "str",
+      "canonicalId": "skill_athletics"
     },
     "perception": {
       "name": "Восприятие",
-      "ability": "wis"
+      "ability": "wis",
+      "canonicalId": "skill_perception"
     },
     "survival": {
       "name": "Выживание",
-      "ability": "wis"
+      "ability": "wis",
+      "canonicalId": "skill_survival"
     },
     "performance": {
       "name": "Выступление",
-      "ability": "cha"
+      "ability": "cha",
+      "canonicalId": "skill_performance"
     },
     "intimidation": {
       "name": "Запугивание",
-      "ability": "cha"
+      "ability": "cha",
+      "canonicalId": "skill_intimidation"
     },
     "history": {
       "name": "История",
-      "ability": "int"
+      "ability": "int",
+      "canonicalId": "skill_history"
     },
     "sleight_of_hand": {
       "name": "Ловкость рук",
-      "ability": "dex"
+      "ability": "dex",
+      "canonicalId": "skill_sleight_of_hand"
     },
     "medicine": {
       "name": "Медицина",
-      "ability": "wis"
+      "ability": "wis",
+      "canonicalId": "skill_medicine"
     },
     "deception": {
       "name": "Обман",
-      "ability": "cha"
+      "ability": "cha",
+      "canonicalId": "skill_deception"
     },
     "nature": {
       "name": "Природа",
-      "ability": "int"
+      "ability": "int",
+      "canonicalId": "skill_nature"
     },
     "insight": {
       "name": "Проницательность",
-      "ability": "wis"
+      "ability": "wis",
+      "canonicalId": "skill_insight"
     },
     "investigation": {
       "name": "Расследование",
-      "ability": "int"
+      "ability": "int",
+      "canonicalId": "skill_investigation"
     },
     "religion": {
       "name": "Религия",
-      "ability": "int"
+      "ability": "int",
+      "canonicalId": "skill_religion"
     },
     "stealth": {
       "name": "Скрытность",
-      "ability": "dex"
+      "ability": "dex",
+      "canonicalId": "skill_stealth"
     },
     "arcana": {
       "name": "Тайная магия",
-      "ability": "int"
+      "ability": "int",
+      "canonicalId": "skill_arcana"
     },
     "persuasion": {
       "name": "Убеждение",
-      "ability": "cha"
+      "ability": "cha",
+      "canonicalId": "skill_persuasion"
     },
     "animal_handling": {
       "name": "Уход за животными",
-      "ability": "wis"
+      "ability": "wis",
+      "canonicalId": "skill_animal_handling"
     }
   },
   "classes": {
     "fighter": {
       "name": "Воин",
-      "description": "Сила или Ловкость. Владеет щитами и всеми видами доспехов. Выбран стиль «Стрельба».",
+      "description": "Сила или Ловкость. Владеет щитами и всеми видами доспехов.",
       "hitDie": 10,
       "gold": 155,
       "page": 47,
-      "saves": ["str", "con"],
-      "skills": ["acrobatics", "animal_handling", "athletics", "history", "insight", "intimidation", "persuasion", "perception", "survival"],
+      "saves": [
+        "str",
+        "con"
+      ],
+      "skills": [
+        "acrobatics",
+        "animal_handling",
+        "athletics",
+        "history",
+        "insight",
+        "intimidation",
+        "persuasion",
+        "perception",
+        "survival"
+      ],
       "skillCount": 2,
-      "armor": ["none", "leather", "studded", "shield", "studded_shield", "scale", "scale_shield", "chain", "chain_shield"],
+      "armor": [
+        "none",
+        "shield",
+        "padded",
+        "padded_shield",
+        "leather",
+        "leather_shield",
+        "studded",
+        "studded_shield",
+        "hide",
+        "hide_shield",
+        "chain_shirt",
+        "chain_shirt_shield",
+        "scale",
+        "scale_shield",
+        "ring",
+        "ring_shield",
+        "chain",
+        "chain_shield",
+        "splint"
+      ],
       "recommended": {
         "str": 15,
         "dex": 14,
@@ -101,11 +152,42 @@
         "cha": 12
       },
       "features": [
-        "Боевой стиль «Стрельба»",
+        "Боевой стиль",
         "Второе дыхание",
         "Мастерство оружия"
       ],
-      "unarmored": null
+      "unarmored": null,
+      "caster": null,
+      "spellAbility": null,
+      "multiclass": [
+        [
+          "str",
+          "dex"
+        ]
+      ],
+      "armorProficiencies": [
+        "light",
+        "medium",
+        "heavy",
+        "shield"
+      ],
+      "weapons": [
+        "Простое оружие",
+        "Воинское оружие"
+      ],
+      "tools": [],
+      "multiclassArmor": [
+        "light",
+        "medium",
+        "shield"
+      ],
+      "multiclassWeapons": [
+        "Воинское оружие"
+      ],
+      "multiclassTools": [],
+      "multiclassSkills": 0,
+      "book": "srd",
+      "canonicalId": "cls_fighter"
     },
     "wizard": {
       "name": "Волшебник",
@@ -113,10 +195,23 @@
       "hitDie": 6,
       "gold": 55,
       "page": 77,
-      "saves": ["int", "wis"],
-      "skills": ["arcana", "history", "insight", "investigation", "medicine", "nature", "religion"],
+      "saves": [
+        "int",
+        "wis"
+      ],
+      "skills": [
+        "arcana",
+        "history",
+        "insight",
+        "investigation",
+        "medicine",
+        "nature",
+        "religion"
+      ],
       "skillCount": 2,
-      "armor": ["none"],
+      "armor": [
+        "none"
+      ],
       "recommended": {
         "str": 8,
         "dex": 12,
@@ -130,7 +225,25 @@
         "Ритуальная магия",
         "Магическое восстановление"
       ],
-      "unarmored": null
+      "unarmored": null,
+      "caster": "full",
+      "spellAbility": "int",
+      "multiclass": [
+        [
+          "int"
+        ]
+      ],
+      "armorProficiencies": [],
+      "weapons": [
+        "Простое оружие"
+      ],
+      "tools": [],
+      "multiclassArmor": [],
+      "multiclassWeapons": [],
+      "multiclassTools": [],
+      "multiclassSkills": 0,
+      "book": "srd",
+      "canonicalId": "cls_wizard"
     },
     "barbarian": {
       "name": "Варвар",
@@ -138,10 +251,35 @@
       "hitDie": 12,
       "gold": 75,
       "page": 28,
-      "saves": ["str", "con"],
-      "skills": ["animal_handling", "athletics", "intimidation", "nature", "perception", "survival"],
+      "saves": [
+        "str",
+        "con"
+      ],
+      "skills": [
+        "animal_handling",
+        "athletics",
+        "intimidation",
+        "nature",
+        "perception",
+        "survival"
+      ],
       "skillCount": 2,
-      "armor": ["none", "leather", "studded", "shield", "studded_shield", "scale", "scale_shield"],
+      "armor": [
+        "none",
+        "shield",
+        "padded",
+        "padded_shield",
+        "leather",
+        "leather_shield",
+        "studded",
+        "studded_shield",
+        "hide",
+        "hide_shield",
+        "chain_shirt",
+        "chain_shirt_shield",
+        "scale",
+        "scale_shield"
+      ],
       "recommended": {
         "str": 15,
         "dex": 13,
@@ -155,7 +293,34 @@
         "Защита без доспехов",
         "Мастерство оружия"
       ],
-      "unarmored": "con"
+      "unarmored": "con",
+      "caster": null,
+      "spellAbility": null,
+      "multiclass": [
+        [
+          "str"
+        ]
+      ],
+      "armorProficiencies": [
+        "light",
+        "medium",
+        "shield"
+      ],
+      "weapons": [
+        "Простое оружие",
+        "Воинское оружие"
+      ],
+      "tools": [],
+      "multiclassArmor": [
+        "shield"
+      ],
+      "multiclassWeapons": [
+        "Воинское оружие"
+      ],
+      "multiclassTools": [],
+      "multiclassSkills": 0,
+      "book": "srd",
+      "canonicalId": "cls_barbarian"
     },
     "monk": {
       "name": "Монах",
@@ -163,10 +328,22 @@
       "hitDie": 8,
       "gold": 50,
       "page": 49,
-      "saves": ["str", "dex"],
-      "skills": ["acrobatics", "athletics", "history", "insight", "religion", "stealth"],
+      "saves": [
+        "str",
+        "dex"
+      ],
+      "skills": [
+        "acrobatics",
+        "athletics",
+        "history",
+        "insight",
+        "religion",
+        "stealth"
+      ],
       "skillCount": 2,
-      "armor": ["none"],
+      "armor": [
+        "none"
+      ],
       "recommended": {
         "str": 12,
         "dex": 15,
@@ -179,7 +356,31 @@
         "Боевые искусства",
         "Защита без доспехов"
       ],
-      "unarmored": "wis"
+      "unarmored": "wis",
+      "caster": null,
+      "spellAbility": null,
+      "multiclass": [
+        [
+          "dex"
+        ],
+        [
+          "wis"
+        ]
+      ],
+      "armorProficiencies": [],
+      "weapons": [
+        "Простое оружие",
+        "Лёгкое воинское оружие"
+      ],
+      "tools": [
+        "Ремесленные инструменты или музыкальный инструмент на выбор"
+      ],
+      "multiclassArmor": [],
+      "multiclassWeapons": [],
+      "multiclassTools": [],
+      "multiclassSkills": 0,
+      "book": "srd",
+      "canonicalId": "cls_monk"
     },
     "bard": {
       "name": "Бард",
@@ -187,10 +388,37 @@
       "hitDie": 8,
       "gold": 90,
       "page": 31,
-      "saves": ["dex", "cha"],
-      "skills": ["acrobatics", "athletics", "perception", "survival", "performance", "intimidation", "history", "sleight_of_hand", "medicine", "deception", "nature", "insight", "investigation", "religion", "stealth", "arcana", "persuasion", "animal_handling"],
+      "saves": [
+        "dex",
+        "cha"
+      ],
+      "skills": [
+        "acrobatics",
+        "athletics",
+        "perception",
+        "survival",
+        "performance",
+        "intimidation",
+        "history",
+        "sleight_of_hand",
+        "medicine",
+        "deception",
+        "nature",
+        "insight",
+        "investigation",
+        "religion",
+        "stealth",
+        "arcana",
+        "persuasion",
+        "animal_handling"
+      ],
       "skillCount": 3,
-      "armor": ["none", "leather", "studded"],
+      "armor": [
+        "none",
+        "padded",
+        "leather",
+        "studded"
+      ],
       "recommended": {
         "str": 8,
         "dex": 14,
@@ -203,7 +431,33 @@
         "Бардовское вдохновение",
         "Сотворение заклинаний"
       ],
-      "unarmored": null
+      "unarmored": null,
+      "caster": "full",
+      "spellAbility": "cha",
+      "multiclass": [
+        [
+          "cha"
+        ]
+      ],
+      "armorProficiencies": [
+        "light"
+      ],
+      "weapons": [
+        "Простое оружие"
+      ],
+      "tools": [
+        "Три музыкальных инструмента на выбор"
+      ],
+      "multiclassArmor": [
+        "light"
+      ],
+      "multiclassWeapons": [],
+      "multiclassTools": [
+        "Один музыкальный инструмент на выбор"
+      ],
+      "multiclassSkills": 1,
+      "book": "srd",
+      "canonicalId": "cls_bard"
     },
     "paladin": {
       "name": "Паладин",
@@ -211,10 +465,40 @@
       "hitDie": 10,
       "gold": 150,
       "page": 53,
-      "saves": ["wis", "cha"],
-      "skills": ["athletics", "insight", "intimidation", "medicine", "persuasion", "religion"],
+      "saves": [
+        "wis",
+        "cha"
+      ],
+      "skills": [
+        "athletics",
+        "insight",
+        "intimidation",
+        "medicine",
+        "persuasion",
+        "religion"
+      ],
       "skillCount": 2,
-      "armor": ["none", "leather", "studded", "shield", "studded_shield", "scale", "scale_shield", "chain", "chain_shield"],
+      "armor": [
+        "none",
+        "shield",
+        "padded",
+        "padded_shield",
+        "leather",
+        "leather_shield",
+        "studded",
+        "studded_shield",
+        "hide",
+        "hide_shield",
+        "chain_shirt",
+        "chain_shirt_shield",
+        "scale",
+        "scale_shield",
+        "ring",
+        "ring_shield",
+        "chain",
+        "chain_shield",
+        "splint"
+      ],
       "recommended": {
         "str": 15,
         "dex": 10,
@@ -228,7 +512,40 @@
         "Сотворение заклинаний",
         "Мастерство оружия"
       ],
-      "unarmored": null
+      "unarmored": null,
+      "caster": "half",
+      "spellAbility": "cha",
+      "multiclass": [
+        [
+          "str"
+        ],
+        [
+          "cha"
+        ]
+      ],
+      "armorProficiencies": [
+        "light",
+        "medium",
+        "heavy",
+        "shield"
+      ],
+      "weapons": [
+        "Простое оружие",
+        "Воинское оружие"
+      ],
+      "tools": [],
+      "multiclassArmor": [
+        "light",
+        "medium",
+        "shield"
+      ],
+      "multiclassWeapons": [
+        "Воинское оружие"
+      ],
+      "multiclassTools": [],
+      "multiclassSkills": 0,
+      "book": "srd",
+      "canonicalId": "cls_paladin"
     },
     "ranger": {
       "name": "Следопыт",
@@ -236,10 +553,37 @@
       "hitDie": 10,
       "gold": 150,
       "page": 57,
-      "saves": ["str", "dex"],
-      "skills": ["animal_handling", "athletics", "insight", "investigation", "nature", "perception", "stealth", "survival"],
+      "saves": [
+        "str",
+        "dex"
+      ],
+      "skills": [
+        "animal_handling",
+        "athletics",
+        "insight",
+        "investigation",
+        "nature",
+        "perception",
+        "stealth",
+        "survival"
+      ],
       "skillCount": 3,
-      "armor": ["none", "leather", "studded", "shield", "studded_shield", "scale", "scale_shield"],
+      "armor": [
+        "none",
+        "shield",
+        "padded",
+        "padded_shield",
+        "leather",
+        "leather_shield",
+        "studded",
+        "studded_shield",
+        "hide",
+        "hide_shield",
+        "chain_shirt",
+        "chain_shirt_shield",
+        "scale",
+        "scale_shield"
+      ],
       "recommended": {
         "str": 12,
         "dex": 15,
@@ -253,7 +597,39 @@
         "Избранный враг",
         "Мастерство оружия"
       ],
-      "unarmored": null
+      "unarmored": null,
+      "caster": "half",
+      "spellAbility": "wis",
+      "multiclass": [
+        [
+          "dex"
+        ],
+        [
+          "wis"
+        ]
+      ],
+      "armorProficiencies": [
+        "light",
+        "medium",
+        "shield"
+      ],
+      "weapons": [
+        "Простое оружие",
+        "Воинское оружие"
+      ],
+      "tools": [],
+      "multiclassArmor": [
+        "light",
+        "medium",
+        "shield"
+      ],
+      "multiclassWeapons": [
+        "Воинское оружие"
+      ],
+      "multiclassTools": [],
+      "multiclassSkills": 1,
+      "book": "srd",
+      "canonicalId": "cls_ranger"
     },
     "sorcerer": {
       "name": "Чародей",
@@ -261,10 +637,22 @@
       "hitDie": 6,
       "gold": 50,
       "page": 64,
-      "saves": ["con", "cha"],
-      "skills": ["arcana", "deception", "insight", "intimidation", "persuasion", "religion"],
+      "saves": [
+        "con",
+        "cha"
+      ],
+      "skills": [
+        "arcana",
+        "deception",
+        "insight",
+        "intimidation",
+        "persuasion",
+        "religion"
+      ],
       "skillCount": 2,
-      "armor": ["none"],
+      "armor": [
+        "none"
+      ],
       "recommended": {
         "str": 10,
         "dex": 13,
@@ -277,7 +665,305 @@
         "Сотворение заклинаний",
         "Врождённое чародейство"
       ],
-      "unarmored": null
+      "unarmored": null,
+      "caster": "full",
+      "spellAbility": "cha",
+      "multiclass": [
+        [
+          "cha"
+        ]
+      ],
+      "armorProficiencies": [],
+      "weapons": [
+        "Простое оружие"
+      ],
+      "tools": [],
+      "multiclassArmor": [],
+      "multiclassWeapons": [],
+      "multiclassTools": [],
+      "multiclassSkills": 0,
+      "book": "srd",
+      "canonicalId": "cls_sorcerer"
+    },
+    "cleric": {
+      "name": "Жрец",
+      "description": "Служит божеству. На силу заклинаний влияет Мудрость, а доспех и щит помогают держать строй.",
+      "hitDie": 8,
+      "gold": 110,
+      "page": 36,
+      "saves": [
+        "wis",
+        "cha"
+      ],
+      "skills": [
+        "history",
+        "insight",
+        "medicine",
+        "persuasion",
+        "religion"
+      ],
+      "skillCount": 2,
+      "armor": [
+        "none",
+        "shield",
+        "padded",
+        "padded_shield",
+        "leather",
+        "leather_shield",
+        "studded",
+        "studded_shield",
+        "hide",
+        "hide_shield",
+        "chain_shirt",
+        "chain_shirt_shield",
+        "scale",
+        "scale_shield"
+      ],
+      "recommended": {
+        "str": 14,
+        "dex": 8,
+        "con": 13,
+        "int": 10,
+        "wis": 15,
+        "cha": 12
+      },
+      "features": [
+        "Сотворение заклинаний",
+        "Божественный орден"
+      ],
+      "unarmored": null,
+      "caster": "full",
+      "spellAbility": "wis",
+      "multiclass": [
+        [
+          "wis"
+        ]
+      ],
+      "armorProficiencies": [
+        "light",
+        "medium",
+        "shield"
+      ],
+      "weapons": [
+        "Простое оружие"
+      ],
+      "tools": [],
+      "multiclassArmor": [
+        "light",
+        "medium",
+        "shield"
+      ],
+      "multiclassWeapons": [],
+      "multiclassTools": [],
+      "multiclassSkills": 0,
+      "book": "srd",
+      "canonicalId": "cls_cleric"
+    },
+    "druid": {
+      "name": "Друид",
+      "description": "Черпает магию в природе. Для заклинаний важна Мудрость. Владеет щитами и набором травника.",
+      "hitDie": 8,
+      "gold": 50,
+      "page": 41,
+      "saves": [
+        "int",
+        "wis"
+      ],
+      "skills": [
+        "animal_handling",
+        "arcana",
+        "insight",
+        "medicine",
+        "nature",
+        "perception",
+        "religion",
+        "survival"
+      ],
+      "skillCount": 2,
+      "armor": [
+        "none",
+        "shield",
+        "padded",
+        "padded_shield",
+        "leather",
+        "leather_shield",
+        "studded",
+        "studded_shield"
+      ],
+      "recommended": {
+        "str": 8,
+        "dex": 12,
+        "con": 14,
+        "int": 13,
+        "wis": 15,
+        "cha": 10
+      },
+      "features": [
+        "Сотворение заклинаний",
+        "Язык друидов",
+        "Первозданный орден"
+      ],
+      "unarmored": null,
+      "caster": "full",
+      "spellAbility": "wis",
+      "multiclass": [
+        [
+          "wis"
+        ]
+      ],
+      "armorProficiencies": [
+        "light",
+        "shield"
+      ],
+      "weapons": [
+        "Простое оружие"
+      ],
+      "tools": [
+        "Набор травника"
+      ],
+      "multiclassArmor": [
+        "light",
+        "shield"
+      ],
+      "multiclassWeapons": [],
+      "multiclassTools": [],
+      "multiclassSkills": 0,
+      "book": "srd",
+      "canonicalId": "cls_druid"
+    },
+    "rogue": {
+      "name": "Плут",
+      "description": "Полагается на Ловкость. Выбирает четыре навыка и получает компетентность в двух освоенных навыках.",
+      "hitDie": 8,
+      "gold": 100,
+      "page": 61,
+      "saves": [
+        "dex",
+        "int"
+      ],
+      "skills": [
+        "acrobatics",
+        "athletics",
+        "deception",
+        "insight",
+        "intimidation",
+        "investigation",
+        "perception",
+        "persuasion",
+        "sleight_of_hand",
+        "stealth"
+      ],
+      "skillCount": 4,
+      "armor": [
+        "none",
+        "padded",
+        "leather",
+        "studded"
+      ],
+      "recommended": {
+        "str": 12,
+        "dex": 15,
+        "con": 13,
+        "int": 14,
+        "wis": 10,
+        "cha": 8
+      },
+      "features": [
+        "Компетентность",
+        "Скрытая атака",
+        "Воровской жаргон",
+        "Мастерство оружия"
+      ],
+      "unarmored": null,
+      "caster": null,
+      "spellAbility": null,
+      "multiclass": [
+        [
+          "dex"
+        ]
+      ],
+      "armorProficiencies": [
+        "light"
+      ],
+      "weapons": [
+        "Простое оружие",
+        "Воинское оружие со свойством «Фехтовальное» или «Лёгкое»"
+      ],
+      "tools": [
+        "Воровские инструменты"
+      ],
+      "multiclassArmor": [
+        "light"
+      ],
+      "multiclassWeapons": [],
+      "multiclassTools": [
+        "Воровские инструменты"
+      ],
+      "multiclassSkills": 1,
+      "book": "srd",
+      "canonicalId": "cls_rogue"
+    },
+    "warlock": {
+      "name": "Колдун",
+      "description": "Получает магию от покровителя. Использует Харизму и восстанавливает ячейки договора после короткого отдыха.",
+      "hitDie": 8,
+      "gold": 100,
+      "page": 70,
+      "saves": [
+        "wis",
+        "cha"
+      ],
+      "skills": [
+        "arcana",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "nature",
+        "religion"
+      ],
+      "skillCount": 2,
+      "armor": [
+        "none",
+        "padded",
+        "leather",
+        "studded"
+      ],
+      "recommended": {
+        "str": 8,
+        "dex": 14,
+        "con": 13,
+        "int": 12,
+        "wis": 10,
+        "cha": 15
+      },
+      "features": [
+        "Таинственные воззвания",
+        "Магия договора"
+      ],
+      "unarmored": null,
+      "caster": "pact",
+      "spellAbility": "cha",
+      "multiclass": [
+        [
+          "cha"
+        ]
+      ],
+      "armorProficiencies": [
+        "light"
+      ],
+      "weapons": [
+        "Простое оружие"
+      ],
+      "tools": [],
+      "multiclassArmor": [
+        "light"
+      ],
+      "multiclassWeapons": [],
+      "multiclassTools": [],
+      "multiclassSkills": 0,
+      "book": "srd",
+      "canonicalId": "cls_warlock"
     }
   },
   "species": {
@@ -294,7 +980,26 @@
         "Дварфская стойкость",
         "Дварфская крепость",
         "Знание камня"
-      ]
+      ],
+      "sizes": [
+        "medium"
+      ],
+      "lineages": {},
+      "skillOptions": [],
+      "featOptions": [],
+      "spellAbilities": [],
+      "resistances": [
+        "poison"
+      ],
+      "book": "srd",
+      "spells": {},
+      "canonicalId": "species_dwarf",
+      "traitIds": [
+        "species_dwarf_01",
+        "species_dwarf_02",
+        "species_dwarf_03"
+      ],
+      "forms": {}
     },
     "orc": {
       "name": "Орк",
@@ -308,7 +1013,23 @@
         "Прилив адреналина",
         "Тёмное зрение",
         "Несгибаемая стойкость"
-      ]
+      ],
+      "sizes": [
+        "medium"
+      ],
+      "lineages": {},
+      "skillOptions": [],
+      "featOptions": [],
+      "spellAbilities": [],
+      "resistances": [],
+      "book": "srd",
+      "spells": {},
+      "canonicalId": "species_orc",
+      "traitIds": [
+        "species_orc_01",
+        "species_orc_02"
+      ],
+      "forms": {}
     },
     "halfling": {
       "name": "Полурослик",
@@ -323,77 +1044,1096 @@
         "Проворство полурослика",
         "Удача",
         "Природная скрытность"
-      ]
+      ],
+      "sizes": [
+        "small"
+      ],
+      "lineages": {},
+      "skillOptions": [],
+      "featOptions": [],
+      "spellAbilities": [],
+      "resistances": [],
+      "book": "srd",
+      "spells": {},
+      "canonicalId": "species_halfling",
+      "traitIds": [
+        "species_halfling_01",
+        "species_halfling_02",
+        "species_halfling_03",
+        "species_halfling_04"
+      ],
+      "forms": {}
+    },
+    "human": {
+      "name": "Человек",
+      "description": "Выбирает дополнительный навык и черту происхождения. После долгого отдыха получает героическое вдохновение.",
+      "size": "Средний или маленький",
+      "speed": 30,
+      "darkvision": 0,
+      "hpPerLevel": 0,
+      "page": 86,
+      "features": [
+        "Находчивость",
+        "Умелость",
+        "Универсальность"
+      ],
+      "sizes": [
+        "medium",
+        "small"
+      ],
+      "lineages": {},
+      "skillOptions": [
+        "acrobatics",
+        "athletics",
+        "perception",
+        "survival",
+        "performance",
+        "intimidation",
+        "history",
+        "sleight_of_hand",
+        "medicine",
+        "deception",
+        "nature",
+        "insight",
+        "investigation",
+        "religion",
+        "stealth",
+        "arcana",
+        "persuasion",
+        "animal_handling"
+      ],
+      "featOptions": [
+        "alert",
+        "tough",
+        "skilled",
+        "lucky",
+        "healer",
+        "musician",
+        "savage_attacker",
+        "tavern_brawler",
+        "crafter",
+        "magic_initiate_cleric",
+        "magic_initiate_wizard",
+        "magic_initiate_druid"
+      ],
+      "spellAbilities": [],
+      "resistances": [],
+      "book": "srd",
+      "spells": {},
+      "canonicalId": "species_human",
+      "traitIds": [
+        "species_human_01",
+        "species_human_02",
+        "species_human_03"
+      ],
+      "forms": {}
+    },
+    "elf": {
+      "name": "Эльф",
+      "description": "Обладает острыми чувствами, отдыхает в трансе и получает магию своего рода.",
+      "size": "Средний",
+      "speed": 30,
+      "darkvision": 60,
+      "hpPerLevel": 0,
+      "page": 84,
+      "features": [
+        "Тёмное зрение",
+        "Эльфийская родословная",
+        "Наследие фей",
+        "Острые чувства",
+        "Транс"
+      ],
+      "sizes": [
+        "medium"
+      ],
+      "lineages": {
+        "wood": {
+          "name": "Лесной эльф",
+          "description": "Скорость 35 фт. Владеет заговором «Искусство друидов».",
+          "speed": 35,
+          "darkvision": 60,
+          "spells": {
+            "1": [
+              "druidcraft"
+            ],
+            "3": [
+              "longstrider"
+            ],
+            "5": [
+              "pass_without_trace"
+            ]
+          },
+          "canonicalId": "variant_elf_wood",
+          "traitIds": [
+            "species_elf_10",
+            "species_elf_11",
+            "species_elf_12"
+          ]
+        },
+        "high": {
+          "name": "Высший эльф",
+          "description": "Знает «Фокусы». После долгого отдыха может заменить их другим заговором волшебника.",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {
+            "1": [
+              "prestidigitation"
+            ],
+            "3": [
+              "detect_magic"
+            ],
+            "5": [
+              "misty_step"
+            ]
+          },
+          "canonicalId": "variant_elf_high",
+          "traitIds": [
+            "species_elf_07",
+            "species_elf_08",
+            "species_elf_09"
+          ]
+        },
+        "drow": {
+          "name": "Дроу",
+          "description": "Тёмное зрение на 120 фт. Владеет заговором «Пляшущие огоньки».",
+          "darkvision": 120,
+          "speed": 30,
+          "spells": {
+            "1": [
+              "dancing_lights"
+            ],
+            "3": [
+              "faerie_fire"
+            ],
+            "5": [
+              "darkness"
+            ]
+          },
+          "canonicalId": "variant_elf_drow",
+          "traitIds": [
+            "species_elf_04",
+            "species_elf_05",
+            "species_elf_06"
+          ]
+        }
+      },
+      "skillOptions": [
+        "perception",
+        "insight",
+        "survival"
+      ],
+      "featOptions": [],
+      "spellAbilities": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "resistances": [],
+      "book": "srd",
+      "spells": {},
+      "canonicalId": "species_elf",
+      "traitIds": [
+        "species_elf_01",
+        "species_elf_02",
+        "species_elf_03"
+      ],
+      "forms": {}
+    },
+    "gnome": {
+      "name": "Гном",
+      "description": "Получает преимущество на спасброски Интеллекта, Мудрости и Харизмы.",
+      "size": "Маленький",
+      "speed": 30,
+      "darkvision": 60,
+      "hpPerLevel": 0,
+      "page": 85,
+      "features": [
+        "Тёмное зрение",
+        "Гномья хитрость",
+        "Род гномов"
+      ],
+      "sizes": [
+        "small"
+      ],
+      "lineages": {
+        "forest": {
+          "name": "Лесной гном",
+          "description": "Владеет заговором «Малая иллюзия» и умеет говорить с животными.",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {
+            "1": [
+              "minor_illusion",
+              "speak_with_animals"
+            ]
+          },
+          "canonicalId": "variant_gnome_forest",
+          "traitIds": [
+            "species_gnome_02"
+          ]
+        },
+        "rock": {
+          "name": "Скальный гном",
+          "description": "Владеет заговорами «Починка» и «Фокусы», создаёт заводные устройства.",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {
+            "1": [
+              "mending",
+              "prestidigitation"
+            ]
+          },
+          "canonicalId": "variant_gnome_rock",
+          "traitIds": [
+            "species_gnome_03"
+          ]
+        }
+      },
+      "skillOptions": [],
+      "featOptions": [],
+      "spellAbilities": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "resistances": [],
+      "book": "srd",
+      "spells": {},
+      "canonicalId": "species_gnome",
+      "traitIds": [
+        "species_gnome_01"
+      ],
+      "forms": {}
+    },
+    "goliath": {
+      "name": "Голиаф",
+      "description": "Выбирает дар предка-великана. Считается на размер крупнее при определении грузоподъёмности.",
+      "size": "Средний",
+      "speed": 35,
+      "darkvision": 0,
+      "hpPerLevel": 0,
+      "page": 85,
+      "features": [
+        "Наследие великанов",
+        "Могучее телосложение"
+      ],
+      "sizes": [
+        "medium"
+      ],
+      "lineages": {
+        "cloud": {
+          "name": "Облачный великан",
+          "description": "Бонусным действием переносится в видимое свободное место в пределах 30 фт.",
+          "speed": 35,
+          "darkvision": 0,
+          "spells": {},
+          "canonicalId": "variant_goliath_cloud",
+          "traitIds": [
+            "species_goliath_01"
+          ]
+        },
+        "fire": {
+          "name": "Огненный великан",
+          "description": "При попадании атакой с уроном может дополнительно нанести 1к10 урона огнём.",
+          "speed": 35,
+          "darkvision": 0,
+          "spells": {},
+          "canonicalId": "variant_goliath_fire",
+          "traitIds": [
+            "species_goliath_02"
+          ]
+        },
+        "frost": {
+          "name": "Ледяной великан",
+          "description": "При попадании атакой с уроном может дополнительно нанести 1к6 урона холодом и замедлить цель.",
+          "speed": 35,
+          "darkvision": 0,
+          "spells": {},
+          "canonicalId": "variant_goliath_frost",
+          "traitIds": [
+            "species_goliath_03"
+          ]
+        },
+        "hill": {
+          "name": "Холмовой великан",
+          "description": "При попадании атакой с уроном может сбить с ног цель Большого размера или меньше.",
+          "speed": 35,
+          "darkvision": 0,
+          "spells": {},
+          "canonicalId": "variant_goliath_hill",
+          "traitIds": [
+            "species_goliath_04"
+          ]
+        },
+        "stone": {
+          "name": "Каменный великан",
+          "description": "Реакцией уменьшает получаемый урон на 1к12 плюс модификатор Телосложения.",
+          "speed": 35,
+          "darkvision": 0,
+          "spells": {},
+          "canonicalId": "variant_goliath_stone",
+          "traitIds": [
+            "species_goliath_05"
+          ]
+        },
+        "storm": {
+          "name": "Штормовой великан",
+          "description": "Реакцией может ответить раскатом грома на урон от существа в пределах 60 фт.",
+          "speed": 35,
+          "darkvision": 0,
+          "spells": {},
+          "canonicalId": "variant_goliath_storm",
+          "traitIds": [
+            "species_goliath_06"
+          ]
+        }
+      },
+      "skillOptions": [],
+      "featOptions": [],
+      "spellAbilities": [],
+      "resistances": [],
+      "book": "srd",
+      "spells": {},
+      "canonicalId": "species_goliath",
+      "traitIds": [
+        "species_goliath_07",
+        "species_goliath_08"
+      ],
+      "forms": {}
+    },
+    "tiefling": {
+      "name": "Тифлинг",
+      "description": "Владеет заговором «Чудотворство». Наследие определяет дополнительную магию и сопротивление урону.",
+      "size": "Средний или маленький",
+      "speed": 30,
+      "darkvision": 60,
+      "hpPerLevel": 0,
+      "page": 86,
+      "features": [
+        "Тёмное зрение",
+        "Наследие исчадий",
+        "Потустороннее присутствие"
+      ],
+      "sizes": [
+        "medium",
+        "small"
+      ],
+      "lineages": {
+        "abyssal": {
+          "name": "Бездонное наследие",
+          "description": "Сопротивление яду и заговор «Ядовитые брызги».",
+          "resistance": "poison",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {
+            "1": [
+              "poison_spray"
+            ],
+            "3": [
+              "ray_of_sickness"
+            ],
+            "5": [
+              "hold_person"
+            ]
+          },
+          "canonicalId": "variant_tiefling_abyssal",
+          "traitIds": [
+            "species_tiefling_02",
+            "species_tiefling_03",
+            "species_tiefling_04"
+          ]
+        },
+        "chthonic": {
+          "name": "Хтоническое наследие",
+          "description": "Сопротивление некротическому урону и заговор «Леденящее прикосновение».",
+          "resistance": "necrotic",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {
+            "1": [
+              "chill_touch"
+            ],
+            "3": [
+              "false_life"
+            ],
+            "5": [
+              "ray_of_enfeeblement"
+            ]
+          },
+          "canonicalId": "variant_tiefling_chthonic",
+          "traitIds": [
+            "species_tiefling_05",
+            "species_tiefling_06",
+            "species_tiefling_07"
+          ]
+        },
+        "infernal": {
+          "name": "Инфернальное наследие",
+          "description": "Сопротивление огню и заговор «Огненный снаряд».",
+          "resistance": "fire",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {
+            "1": [
+              "fire_bolt"
+            ],
+            "3": [
+              "hellish_rebuke"
+            ],
+            "5": [
+              "darkness"
+            ]
+          },
+          "canonicalId": "variant_tiefling_infernal",
+          "traitIds": [
+            "species_tiefling_08",
+            "species_tiefling_09",
+            "species_tiefling_10"
+          ]
+        }
+      },
+      "skillOptions": [],
+      "featOptions": [],
+      "spellAbilities": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "resistances": [],
+      "book": "srd",
+      "spells": {
+        "1": [
+          "thaumaturgy"
+        ]
+      },
+      "canonicalId": "species_tiefling",
+      "traitIds": [
+        "species_tiefling_01"
+      ],
+      "forms": {}
+    },
+    "dragonborn": {
+      "name": "Драконорождённый",
+      "description": "Происхождение определяет тип урона дыхания и сопротивление этому урону.",
+      "size": "Средний",
+      "speed": 30,
+      "darkvision": 60,
+      "hpPerLevel": 0,
+      "page": 84,
+      "features": [
+        "Драконий предок",
+        "Оружие дыхания",
+        "Сопротивление урону",
+        "Тёмное зрение"
+      ],
+      "sizes": [
+        "medium"
+      ],
+      "lineages": {
+        "black": {
+          "name": "Чёрный дракон",
+          "description": "Дыхание и сопротивление — кислота.",
+          "resistance": "acid",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {},
+          "canonicalId": "variant_dragonborn_black",
+          "traitIds": []
+        },
+        "blue": {
+          "name": "Синий дракон",
+          "description": "Дыхание и сопротивление — электричество.",
+          "resistance": "lightning",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {},
+          "canonicalId": "variant_dragonborn_blue",
+          "traitIds": []
+        },
+        "brass": {
+          "name": "Латунный дракон",
+          "description": "Дыхание и сопротивление — огонь.",
+          "resistance": "fire",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {},
+          "canonicalId": "variant_dragonborn_brass",
+          "traitIds": []
+        },
+        "bronze": {
+          "name": "Бронзовый дракон",
+          "description": "Дыхание и сопротивление — электричество.",
+          "resistance": "lightning",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {},
+          "canonicalId": "variant_dragonborn_bronze",
+          "traitIds": []
+        },
+        "copper": {
+          "name": "Медный дракон",
+          "description": "Дыхание и сопротивление — кислота.",
+          "resistance": "acid",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {},
+          "canonicalId": "variant_dragonborn_copper",
+          "traitIds": []
+        },
+        "gold": {
+          "name": "Золотой дракон",
+          "description": "Дыхание и сопротивление — огонь.",
+          "resistance": "fire",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {},
+          "canonicalId": "variant_dragonborn_gold",
+          "traitIds": []
+        },
+        "green": {
+          "name": "Зелёный дракон",
+          "description": "Дыхание и сопротивление — яд.",
+          "resistance": "poison",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {},
+          "canonicalId": "variant_dragonborn_green",
+          "traitIds": []
+        },
+        "red": {
+          "name": "Красный дракон",
+          "description": "Дыхание и сопротивление — огонь.",
+          "resistance": "fire",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {},
+          "canonicalId": "variant_dragonborn_red",
+          "traitIds": []
+        },
+        "silver": {
+          "name": "Серебряный дракон",
+          "description": "Дыхание и сопротивление — холод.",
+          "resistance": "cold",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {},
+          "canonicalId": "variant_dragonborn_silver",
+          "traitIds": []
+        },
+        "white": {
+          "name": "Белый дракон",
+          "description": "Дыхание и сопротивление — холод.",
+          "resistance": "cold",
+          "speed": 30,
+          "darkvision": 60,
+          "spells": {},
+          "canonicalId": "variant_dragonborn_white",
+          "traitIds": []
+        }
+      },
+      "skillOptions": [],
+      "featOptions": [],
+      "spellAbilities": [],
+      "resistances": [],
+      "book": "srd",
+      "spells": {},
+      "canonicalId": "species_dragonborn",
+      "traitIds": [
+        "species_dragonborn_01",
+        "species_dragonborn_02",
+        "species_dragonborn_03"
+      ],
+      "forms": {}
+    },
+    "aasimar": {
+      "name": "Аасимар",
+      "description": "Исцеляет прикосновением, владеет заговором «Свет» и сопротивляется излучению и некротическому урону.",
+      "size": "Средний или маленький",
+      "speed": 30,
+      "darkvision": 60,
+      "hpPerLevel": 0,
+      "page": 186,
+      "features": [
+        "Тёмное зрение",
+        "Небесное сопротивление",
+        "Исцеляющие руки",
+        "Несущий свет"
+      ],
+      "sizes": [
+        "medium",
+        "small"
+      ],
+      "lineages": {},
+      "skillOptions": [],
+      "featOptions": [],
+      "spellAbilities": [
+        "cha"
+      ],
+      "resistances": [
+        "necrotic",
+        "radiant"
+      ],
+      "book": "phb",
+      "spells": {
+        "1": [
+          "light"
+        ]
+      },
+      "canonicalId": "species_aasimar",
+      "traitIds": [
+        "species_aasimar_01",
+        "species_aasimar_02",
+        "species_aasimar_03",
+        "species_aasimar_04"
+      ],
+      "forms": {
+        "variant_aasimar_wings": {
+          "name": "Небесные крылья",
+          "nameEn": "Heavenly Wings",
+          "description": "Скорость полёта равна вашей скорости.",
+          "level": 3
+        },
+        "variant_aasimar_inner_radiance": {
+          "name": "Внутренний свет",
+          "nameEn": "Inner Radiance",
+          "description": "Свет и урон в конце хода.",
+          "level": 3
+        },
+        "variant_aasimar_necrotic_shroud": {
+          "name": "Саван смерти",
+          "nameEn": "Necrotic Shroud",
+          "description": "При превращении можно испугать окружающих.",
+          "level": 3
+        }
+      }
     }
   },
   "backgrounds": {
     "soldier": {
       "name": "Солдат",
       "description": "Военная выучка помогает в силовых испытаниях и схватках.",
-      "abilities": ["str", "dex", "con"],
-      "skills": ["athletics", "intimidation"],
+      "abilities": [
+        "str",
+        "dex",
+        "con"
+      ],
+      "skills": [
+        "athletics",
+        "intimidation"
+      ],
+      "featId": "savage_attacker",
       "feat": "Дикий атакующий",
+      "tools": [
+        "Игровой набор на выбор"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 0,
       "gold": 50,
-      "page": 83
+      "book": "srd",
+      "page": 83,
+      "canonicalId": "bg_soldier"
     },
     "criminal": {
       "name": "Преступник",
       "description": "Привычка замечать опасность позволяет прибавить бонус мастерства к инициативе.",
-      "abilities": ["dex", "con", "int"],
-      "skills": ["sleight_of_hand", "stealth"],
+      "abilities": [
+        "dex",
+        "con",
+        "int"
+      ],
+      "skills": [
+        "sleight_of_hand",
+        "stealth"
+      ],
+      "featId": "alert",
       "feat": "Бдительный",
+      "tools": [
+        "Воровские инструменты"
+      ],
       "initiativeProficiency": true,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 0,
       "gold": 50,
-      "page": 83
+      "book": "srd",
+      "page": 83,
+      "canonicalId": "bg_criminal"
     },
     "sage": {
       "name": "Мудрец",
       "description": "Изучение рукописей открывает путь к магии волшебника.",
-      "abilities": ["con", "int", "wis"],
-      "skills": ["arcana", "history"],
+      "abilities": [
+        "con",
+        "int",
+        "wis"
+      ],
+      "skills": [
+        "arcana",
+        "history"
+      ],
+      "featId": "magic_initiate_wizard",
       "feat": "Посвящённый в магию (волшебник)",
+      "tools": [
+        "Инструменты каллиграфа"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 0,
       "gold": 50,
-      "page": 83
+      "book": "srd",
+      "page": 83,
+      "canonicalId": "bg_sage"
     },
     "acolyte": {
       "name": "Прислужник",
       "description": "Служба в храме даёт знания о вере и знакомит с магией жреца.",
-      "abilities": ["int", "wis", "cha"],
-      "skills": ["insight", "religion"],
+      "abilities": [
+        "int",
+        "wis",
+        "cha"
+      ],
+      "skills": [
+        "insight",
+        "religion"
+      ],
+      "featId": "magic_initiate_cleric",
       "feat": "Посвящённый в магию (жрец)",
+      "tools": [
+        "Инструменты каллиграфа"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 0,
       "gold": 50,
-      "page": 83
+      "book": "srd",
+      "page": 83,
+      "canonicalId": "bg_acolyte"
+    },
+    "entertainer": {
+      "name": "Артист",
+      "description": "Знает, как привлечь внимание публики и поддержать друзей музыкой.",
+      "abilities": [
+        "str",
+        "dex",
+        "cha"
+      ],
+      "skills": [
+        "acrobatics",
+        "performance"
+      ],
+      "featId": "musician",
+      "feat": "Музыкант",
+      "tools": [
+        "Музыкальный инструмент на выбор"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 0,
+      "gold": 50,
+      "book": "phb",
+      "page": 178,
+      "canonicalId": "bg_entertainer"
+    },
+    "noble": {
+      "name": "Благородный",
+      "description": "Вырос при дворе, изучал историю и учился вести переговоры.",
+      "abilities": [
+        "str",
+        "int",
+        "cha"
+      ],
+      "skills": [
+        "history",
+        "persuasion"
+      ],
+      "featId": "skilled",
+      "feat": "Одарённый",
+      "tools": [
+        "Игровой набор на выбор"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 3,
+      "gold": 50,
+      "book": "phb",
+      "page": 178,
+      "canonicalId": "bg_noble"
+    },
+    "wayfarer": {
+      "name": "Бродяга",
+      "description": "Умеет читать намерения незнакомцев и исчезать в толпе.",
+      "abilities": [
+        "dex",
+        "wis",
+        "cha"
+      ],
+      "skills": [
+        "insight",
+        "stealth"
+      ],
+      "featId": "lucky",
+      "feat": "Везунчик",
+      "tools": [
+        "Воровские инструменты"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 0,
+      "gold": 50,
+      "book": "phb",
+      "page": 179,
+      "canonicalId": "bg_wayfarer"
+    },
+    "sailor": {
+      "name": "Моряк",
+      "description": "Держит равновесие на палубе и замечает опасность издалека.",
+      "abilities": [
+        "str",
+        "dex",
+        "wis"
+      ],
+      "skills": [
+        "acrobatics",
+        "perception"
+      ],
+      "featId": "tavern_brawler",
+      "feat": "Дебошир",
+      "tools": [
+        "Инструменты навигатора"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 0,
+      "gold": 50,
+      "book": "phb",
+      "page": 179,
+      "canonicalId": "bg_sailor"
+    },
+    "hermit": {
+      "name": "Отшельник",
+      "description": "За годы уединения освоил лечебное дело и изучил предметы веры.",
+      "abilities": [
+        "con",
+        "wis",
+        "cha"
+      ],
+      "skills": [
+        "medicine",
+        "religion"
+      ],
+      "featId": "healer",
+      "feat": "Лекарь",
+      "tools": [
+        "Набор травника"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 0,
+      "gold": 50,
+      "book": "phb",
+      "page": 180,
+      "canonicalId": "bg_hermit"
+    },
+    "scribe": {
+      "name": "Писарь",
+      "description": "Замечает тонкие различия в почерке и находит ошибки в документах.",
+      "abilities": [
+        "dex",
+        "int",
+        "wis"
+      ],
+      "skills": [
+        "perception",
+        "investigation"
+      ],
+      "featId": "skilled",
+      "feat": "Одарённый",
+      "tools": [
+        "Инструменты каллиграфа"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 3,
+      "gold": 50,
+      "book": "phb",
+      "page": 181,
+      "canonicalId": "bg_scribe"
+    },
+    "guide": {
+      "name": "Проводник",
+      "description": "Находит безопасные тропы и знает основы друидской магии.",
+      "abilities": [
+        "dex",
+        "con",
+        "wis"
+      ],
+      "skills": [
+        "survival",
+        "stealth"
+      ],
+      "featId": "magic_initiate_druid",
+      "feat": "Посвящённый в магию (друид)",
+      "tools": [
+        "Инструменты картографа"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 0,
+      "gold": 50,
+      "book": "phb",
+      "page": 182,
+      "canonicalId": "bg_guide"
+    },
+    "artisan": {
+      "name": "Ремесленник",
+      "description": "Разбирается в качестве вещей и покупает немагические товары со скидкой.",
+      "abilities": [
+        "str",
+        "dex",
+        "int"
+      ],
+      "skills": [
+        "investigation",
+        "persuasion"
+      ],
+      "featId": "crafter",
+      "feat": "Самоделкин",
+      "tools": [
+        "Ремесленные инструменты на выбор"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 20,
+      "skillCount": 0,
+      "gold": 50,
+      "book": "phb",
+      "page": 183,
+      "canonicalId": "bg_artisan"
+    },
+    "guard": {
+      "name": "Стражник",
+      "description": "Привык нести дозор и быстро реагировать на угрозы.",
+      "abilities": [
+        "str",
+        "int",
+        "wis"
+      ],
+      "skills": [
+        "athletics",
+        "perception"
+      ],
+      "featId": "alert",
+      "feat": "Бдительный",
+      "tools": [
+        "Игровой набор на выбор"
+      ],
+      "initiativeProficiency": true,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 0,
+      "gold": 50,
+      "book": "phb",
+      "page": 184,
+      "canonicalId": "bg_guard"
+    },
+    "merchant": {
+      "name": "Торговец",
+      "description": "Заключает сделки и заботится о вьючных животных в пути.",
+      "abilities": [
+        "con",
+        "int",
+        "cha"
+      ],
+      "skills": [
+        "persuasion",
+        "animal_handling"
+      ],
+      "featId": "lucky",
+      "feat": "Везунчик",
+      "tools": [
+        "Инструменты навигатора"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 0,
+      "gold": 50,
+      "book": "phb",
+      "page": 184,
+      "canonicalId": "bg_merchant"
+    },
+    "farmer": {
+      "name": "Фермер",
+      "description": "Физический труд закалил здоровье. Каждый уровень даёт 2 дополнительных ОЗ.",
+      "abilities": [
+        "str",
+        "con",
+        "wis"
+      ],
+      "skills": [
+        "nature",
+        "animal_handling"
+      ],
+      "featId": "tough",
+      "feat": "Крепкий",
+      "tools": [
+        "Инструменты плотника"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 2,
+      "discountPercent": 0,
+      "skillCount": 0,
+      "gold": 50,
+      "book": "phb",
+      "page": 185,
+      "canonicalId": "bg_farmer"
+    },
+    "charlatan": {
+      "name": "Шарлатан",
+      "description": "Ловкостью рук и убедительной речью отвлекает внимание от подмены.",
+      "abilities": [
+        "dex",
+        "con",
+        "cha"
+      ],
+      "skills": [
+        "sleight_of_hand",
+        "deception"
+      ],
+      "featId": "skilled",
+      "feat": "Одарённый",
+      "tools": [
+        "Набор для фальсификации"
+      ],
+      "initiativeProficiency": false,
+      "hpPerLevel": 0,
+      "discountPercent": 0,
+      "skillCount": 3,
+      "gold": 50,
+      "book": "phb",
+      "page": 185,
+      "canonicalId": "bg_charlatan"
     }
   },
   "armor": {
     "none": {
       "name": "Без доспехов",
-      "description": "10 + Ловкость или классовая защита. Бесплатно.",
+      "description": "КЗ 10 + мод. Ловкости или защита класса.",
       "category": "none",
       "cost": 0,
+      "weight": 0,
       "base": 10,
-      "shield": false,
-      "stealthDisadvantage": false,
-      "strength": 0,
-      "page": 92
-    },
-    "leather": {
-      "name": "Кожаный доспех",
-      "description": "11 + Ловкость. 10 зм.",
-      "category": "light",
-      "cost": 10,
-      "base": 11,
-      "shield": false,
-      "stealthDisadvantage": false,
-      "strength": 0,
-      "page": 92
-    },
-    "studded": {
-      "name": "Клёпаная кожа",
-      "description": "12 + Ловкость. 45 зм.",
-      "category": "light",
-      "cost": 45,
-      "base": 12,
       "shield": false,
       "stealthDisadvantage": false,
       "strength": 0,
@@ -401,21 +2141,131 @@
     },
     "shield": {
       "name": "Только щит",
-      "description": "Без доспехов, +2 к КЗ от щита. 10 зм.",
+      "description": "КЗ 10 + мод. Ловкости или защита класса + 2 за щит. 10 зм.",
       "category": "none",
       "cost": 10,
+      "weight": 6,
       "base": 10,
       "shield": true,
       "stealthDisadvantage": false,
       "strength": 0,
       "page": 92
     },
+    "padded": {
+      "name": "Стёганый доспех",
+      "description": "КЗ 11 + мод. Ловкости. Помеха при проверках Скрытности. 5 зм.",
+      "category": "light",
+      "cost": 5,
+      "weight": 8,
+      "base": 11,
+      "shield": false,
+      "stealthDisadvantage": true,
+      "strength": 0,
+      "page": 92
+    },
+    "padded_shield": {
+      "name": "Стёганый доспех и щит",
+      "description": "КЗ 11 + мод. Ловкости + 2 за щит. Помеха при проверках Скрытности. 15 зм.",
+      "category": "light",
+      "cost": 15,
+      "weight": 14,
+      "base": 11,
+      "shield": true,
+      "stealthDisadvantage": true,
+      "strength": 0,
+      "page": 92
+    },
+    "leather": {
+      "name": "Кожаный доспех",
+      "description": "КЗ 11 + мод. Ловкости. 10 зм.",
+      "category": "light",
+      "cost": 10,
+      "weight": 10,
+      "base": 11,
+      "shield": false,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "leather_shield": {
+      "name": "Кожаный доспех и щит",
+      "description": "КЗ 11 + мод. Ловкости + 2 за щит. 20 зм.",
+      "category": "light",
+      "cost": 20,
+      "weight": 16,
+      "base": 11,
+      "shield": true,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "studded": {
+      "name": "Клёпаная кожа",
+      "description": "КЗ 12 + мод. Ловкости. 45 зм.",
+      "category": "light",
+      "cost": 45,
+      "weight": 13,
+      "base": 12,
+      "shield": false,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
     "studded_shield": {
       "name": "Клёпаная кожа и щит",
-      "description": "12 + Ловкость + 2. 55 зм.",
+      "description": "КЗ 12 + мод. Ловкости + 2 за щит. 55 зм.",
       "category": "light",
       "cost": 55,
+      "weight": 19,
       "base": 12,
+      "shield": true,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "hide": {
+      "name": "Шкурный доспех",
+      "description": "КЗ 12 + мод. Ловкости (до +2). 10 зм.",
+      "category": "medium",
+      "cost": 10,
+      "weight": 12,
+      "base": 12,
+      "shield": false,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "hide_shield": {
+      "name": "Шкурный доспех и щит",
+      "description": "КЗ 12 + мод. Ловкости (до +2) + 2 за щит. 20 зм.",
+      "category": "medium",
+      "cost": 20,
+      "weight": 18,
+      "base": 12,
+      "shield": true,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "chain_shirt": {
+      "name": "Кольчужная рубаха",
+      "description": "КЗ 13 + мод. Ловкости (до +2). 50 зм.",
+      "category": "medium",
+      "cost": 50,
+      "weight": 20,
+      "base": 13,
+      "shield": false,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "chain_shirt_shield": {
+      "name": "Кольчужная рубаха и щит",
+      "description": "КЗ 13 + мод. Ловкости (до +2) + 2 за щит. 60 зм.",
+      "category": "medium",
+      "cost": 60,
+      "weight": 26,
+      "base": 13,
       "shield": true,
       "stealthDisadvantage": false,
       "strength": 0,
@@ -423,9 +2273,10 @@
     },
     "scale": {
       "name": "Чешуйчатый доспех",
-      "description": "14 + Ловкость (до +2). Помеха Скрытности. 50 зм.",
+      "description": "КЗ 14 + мод. Ловкости (до +2). Помеха при проверках Скрытности. 50 зм.",
       "category": "medium",
       "cost": 50,
+      "weight": 45,
       "base": 14,
       "shield": false,
       "stealthDisadvantage": true,
@@ -433,10 +2284,83 @@
       "page": 92
     },
     "scale_shield": {
-      "name": "Чешуя и щит",
-      "description": "14 + Ловкость (до +2) + 2. Помеха Скрытности. 60 зм.",
+      "name": "Чешуйчатый доспех и щит",
+      "description": "КЗ 14 + мод. Ловкости (до +2) + 2 за щит. Помеха при проверках Скрытности. 60 зм.",
       "category": "medium",
       "cost": 60,
+      "weight": 51,
+      "base": 14,
+      "shield": true,
+      "stealthDisadvantage": true,
+      "strength": 0,
+      "page": 92
+    },
+    "breastplate": {
+      "name": "Кираса",
+      "description": "КЗ 14 + мод. Ловкости (до +2). 400 зм.",
+      "category": "medium",
+      "cost": 400,
+      "weight": 20,
+      "base": 14,
+      "shield": false,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "breastplate_shield": {
+      "name": "Кираса и щит",
+      "description": "КЗ 14 + мод. Ловкости (до +2) + 2 за щит. 410 зм.",
+      "category": "medium",
+      "cost": 410,
+      "weight": 26,
+      "base": 14,
+      "shield": true,
+      "stealthDisadvantage": false,
+      "strength": 0,
+      "page": 92
+    },
+    "half_plate": {
+      "name": "Полулаты",
+      "description": "КЗ 15 + мод. Ловкости (до +2). Помеха при проверках Скрытности. 750 зм.",
+      "category": "medium",
+      "cost": 750,
+      "weight": 40,
+      "base": 15,
+      "shield": false,
+      "stealthDisadvantage": true,
+      "strength": 0,
+      "page": 92
+    },
+    "half_plate_shield": {
+      "name": "Полулаты и щит",
+      "description": "КЗ 15 + мод. Ловкости (до +2) + 2 за щит. Помеха при проверках Скрытности. 760 зм.",
+      "category": "medium",
+      "cost": 760,
+      "weight": 46,
+      "base": 15,
+      "shield": true,
+      "stealthDisadvantage": true,
+      "strength": 0,
+      "page": 92
+    },
+    "ring": {
+      "name": "Колечный доспех",
+      "description": "КЗ 14. Помеха при проверках Скрытности. 30 зм.",
+      "category": "heavy",
+      "cost": 30,
+      "weight": 40,
+      "base": 14,
+      "shield": false,
+      "stealthDisadvantage": true,
+      "strength": 0,
+      "page": 92
+    },
+    "ring_shield": {
+      "name": "Колечный доспех и щит",
+      "description": "КЗ 14 + 2 за щит. Помеха при проверках Скрытности. 40 зм.",
+      "category": "heavy",
+      "cost": 40,
+      "weight": 46,
       "base": 14,
       "shield": true,
       "stealthDisadvantage": true,
@@ -445,9 +2369,10 @@
     },
     "chain": {
       "name": "Кольчуга",
-      "description": "КЗ 16. При Силе ниже 13 скорость −10 фт. Помеха Скрытности. 75 зм.",
+      "description": "КЗ 16. При Силе ниже 13 скорость −10 фт. Помеха при проверках Скрытности. 75 зм.",
       "category": "heavy",
       "cost": 75,
+      "weight": 55,
       "base": 16,
       "shield": false,
       "stealthDisadvantage": true,
@@ -456,13 +2381,62 @@
     },
     "chain_shield": {
       "name": "Кольчуга и щит",
-      "description": "КЗ 18. При Силе ниже 13 скорость −10 фт. Помеха Скрытности. 85 зм.",
+      "description": "КЗ 16 + 2 за щит. При Силе ниже 13 скорость −10 фт. Помеха при проверках Скрытности. 85 зм.",
       "category": "heavy",
       "cost": 85,
+      "weight": 61,
       "base": 16,
       "shield": true,
       "stealthDisadvantage": true,
       "strength": 13,
+      "page": 92
+    },
+    "splint": {
+      "name": "Наборный доспех",
+      "description": "КЗ 17. При Силе ниже 15 скорость −10 фт. Помеха при проверках Скрытности. 200 зм.",
+      "category": "heavy",
+      "cost": 200,
+      "weight": 60,
+      "base": 17,
+      "shield": false,
+      "stealthDisadvantage": true,
+      "strength": 15,
+      "page": 92
+    },
+    "splint_shield": {
+      "name": "Наборный доспех и щит",
+      "description": "КЗ 17 + 2 за щит. При Силе ниже 15 скорость −10 фт. Помеха при проверках Скрытности. 210 зм.",
+      "category": "heavy",
+      "cost": 210,
+      "weight": 66,
+      "base": 17,
+      "shield": true,
+      "stealthDisadvantage": true,
+      "strength": 15,
+      "page": 92
+    },
+    "plate": {
+      "name": "Латы",
+      "description": "КЗ 18. При Силе ниже 15 скорость −10 фт. Помеха при проверках Скрытности. 1500 зм.",
+      "category": "heavy",
+      "cost": 1500,
+      "weight": 65,
+      "base": 18,
+      "shield": false,
+      "stealthDisadvantage": true,
+      "strength": 15,
+      "page": 92
+    },
+    "plate_shield": {
+      "name": "Латы и щит",
+      "description": "КЗ 18 + 2 за щит. При Силе ниже 15 скорость −10 фт. Помеха при проверках Скрытности. 1510 зм.",
+      "category": "heavy",
+      "cost": 1510,
+      "weight": 71,
+      "base": 18,
+      "shield": true,
+      "stealthDisadvantage": true,
+      "strength": 15,
       "page": 92
     }
   },
@@ -480,6 +2454,827 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/legalcode",
     "attribution": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
-    "changes": "Выборка правил первого уровня. Названия и пояснения адаптированы на русский язык, формулы реализованы в CCL."
+    "changes": "Переведены и сокращены пояснения, формулы реализованы в CCL. Выборочные сведения из предоставленной Книги игрока 2024 отмечены отдельно. Перевод неофициальный.",
+    "characterRules": {
+      "package": "tts.ccl.characters",
+      "schema": 1,
+      "version": "2024.2026-12-25.1"
+    }
+  },
+  "originFeats": {
+    "alert": {
+      "name": "Бдительный",
+      "description": "Добавляет бонус мастерства к инициативе. В начале боя можно поменяться инициативой с согласным боеспособным союзником.",
+      "hpPerLevel": 0,
+      "initiativeProficiency": true,
+      "skillCount": 0,
+      "repeatable": false,
+      "discountPercent": 0,
+      "magicClass": null,
+      "book": "srd",
+      "page": 87,
+      "canonicalId": "feat_alert"
+    },
+    "tough": {
+      "name": "Крепкий",
+      "description": "Максимум очков здоровья увеличивается на 2 за каждый уровень персонажа.",
+      "hpPerLevel": 2,
+      "initiativeProficiency": false,
+      "skillCount": 0,
+      "repeatable": false,
+      "discountPercent": 0,
+      "magicClass": null,
+      "book": "phb",
+      "page": 200,
+      "canonicalId": "feat_tough"
+    },
+    "skilled": {
+      "name": "Одарённый",
+      "description": "Даёт три новых владения на выбор из навыков и инструментов. Черту можно брать повторно.",
+      "hpPerLevel": 0,
+      "initiativeProficiency": false,
+      "skillCount": 3,
+      "repeatable": true,
+      "discountPercent": 0,
+      "magicClass": null,
+      "book": "srd",
+      "page": 87,
+      "canonicalId": "feat_skilled"
+    },
+    "lucky": {
+      "name": "Везунчик",
+      "description": "Очки удачи позволяют получить преимущество или помешать атаке по вам. Число очков равно бонусу мастерства.",
+      "hpPerLevel": 0,
+      "initiativeProficiency": false,
+      "skillCount": 0,
+      "repeatable": false,
+      "discountPercent": 0,
+      "magicClass": null,
+      "book": "phb",
+      "page": 200,
+      "canonicalId": "feat_lucky"
+    },
+    "healer": {
+      "name": "Лекарь",
+      "description": "Умеет лечить с помощью комплекта целителя и кости хитов цели.",
+      "hpPerLevel": 0,
+      "initiativeProficiency": false,
+      "skillCount": 0,
+      "repeatable": false,
+      "discountPercent": 0,
+      "magicClass": null,
+      "book": "phb",
+      "page": 201,
+      "canonicalId": "feat_healer"
+    },
+    "musician": {
+      "name": "Музыкант",
+      "description": "Осваивает три музыкальных инструмента и может вдохновить союзников в конце отдыха.",
+      "hpPerLevel": 0,
+      "initiativeProficiency": false,
+      "skillCount": 0,
+      "repeatable": false,
+      "discountPercent": 0,
+      "magicClass": null,
+      "book": "phb",
+      "page": 201,
+      "canonicalId": "feat_musician"
+    },
+    "savage_attacker": {
+      "name": "Дикий атакующий",
+      "description": "Раз за ход при попадании можно дважды бросить кости урона оружия и выбрать один результат.",
+      "hpPerLevel": 0,
+      "initiativeProficiency": false,
+      "skillCount": 0,
+      "repeatable": false,
+      "discountPercent": 0,
+      "magicClass": null,
+      "book": "srd",
+      "page": 87,
+      "canonicalId": "feat_savage_attacker"
+    },
+    "tavern_brawler": {
+      "name": "Дебошир",
+      "description": "Умеет обращаться с импровизированным оружием и отталкивать противника безоружным ударом.",
+      "hpPerLevel": 0,
+      "initiativeProficiency": false,
+      "skillCount": 0,
+      "repeatable": false,
+      "discountPercent": 0,
+      "magicClass": null,
+      "book": "phb",
+      "page": 200,
+      "canonicalId": "feat_tavern_brawler"
+    },
+    "crafter": {
+      "name": "Самоделкин",
+      "description": "Осваивает три ремесленных инструмента и покупает немагические предметы со скидкой 20%.",
+      "hpPerLevel": 0,
+      "initiativeProficiency": false,
+      "skillCount": 0,
+      "repeatable": false,
+      "discountPercent": 20,
+      "magicClass": null,
+      "book": "phb",
+      "page": 201,
+      "canonicalId": "feat_crafter"
+    },
+    "magic_initiate_cleric": {
+      "name": "Посвящённый в магию (жрец)",
+      "description": "Два заговора и одно заклинание 1-го уровня из выбранного списка. Для повторного выбора нужен другой список.",
+      "hpPerLevel": 0,
+      "initiativeProficiency": false,
+      "skillCount": 0,
+      "repeatable": false,
+      "discountPercent": 0,
+      "magicClass": "cleric",
+      "book": "srd",
+      "page": 87,
+      "canonicalId": "feat_magic_initiate"
+    },
+    "magic_initiate_wizard": {
+      "name": "Посвящённый в магию (волшебник)",
+      "description": "Два заговора и одно заклинание 1-го уровня из выбранного списка. Для повторного выбора нужен другой список.",
+      "hpPerLevel": 0,
+      "initiativeProficiency": false,
+      "skillCount": 0,
+      "repeatable": false,
+      "discountPercent": 0,
+      "magicClass": "wizard",
+      "book": "srd",
+      "page": 87,
+      "canonicalId": "feat_magic_initiate"
+    },
+    "magic_initiate_druid": {
+      "name": "Посвящённый в магию (друид)",
+      "description": "Два заговора и одно заклинание 1-го уровня из выбранного списка. Для повторного выбора нужен другой список.",
+      "hpPerLevel": 0,
+      "initiativeProficiency": false,
+      "skillCount": 0,
+      "repeatable": false,
+      "discountPercent": 0,
+      "magicClass": "druid",
+      "book": "srd",
+      "page": 87,
+      "canonicalId": "feat_magic_initiate"
+    }
+  },
+  "languages": {
+    "lang_common": {
+      "name": "Общий",
+      "nameEn": "Common",
+      "category": "standard",
+      "initial": true
+    },
+    "lang_common_sign_language": {
+      "name": "Общий жестовый",
+      "nameEn": "Common Sign Language",
+      "category": "standard",
+      "initial": false
+    },
+    "lang_giant": {
+      "name": "Великаний",
+      "nameEn": "Giant",
+      "category": "standard",
+      "initial": false
+    },
+    "lang_gnomish": {
+      "name": "Гномий",
+      "nameEn": "Gnomish",
+      "category": "standard",
+      "initial": false
+    },
+    "lang_goblin": {
+      "name": "Гоблинский",
+      "nameEn": "Goblin",
+      "category": "standard",
+      "initial": false
+    },
+    "lang_dwarvish": {
+      "name": "Дварфийский",
+      "nameEn": "Dwarvish",
+      "category": "standard",
+      "initial": false
+    },
+    "lang_draconic": {
+      "name": "Драконий",
+      "nameEn": "Draconic",
+      "category": "standard",
+      "initial": false
+    },
+    "lang_orc": {
+      "name": "Орочий",
+      "nameEn": "Orc",
+      "category": "standard",
+      "initial": false
+    },
+    "lang_elvish": {
+      "name": "Эльфийский",
+      "nameEn": "Elvish",
+      "category": "standard",
+      "initial": false
+    },
+    "lang_halfling": {
+      "name": "Язык полуросликов",
+      "nameEn": "Halfling",
+      "category": "standard",
+      "initial": false
+    },
+    "lang_thieves_cant": {
+      "name": "Воровской жаргон",
+      "nameEn": "Thieves' Cant",
+      "category": "rare",
+      "initial": false
+    },
+    "lang_deep_speech": {
+      "name": "Глубинная речь",
+      "nameEn": "Deep Speech",
+      "category": "rare",
+      "initial": false
+    },
+    "lang_druidic": {
+      "name": "Друидический",
+      "nameEn": "Druidic",
+      "category": "rare",
+      "initial": false
+    },
+    "lang_infernal": {
+      "name": "Инфернальный",
+      "nameEn": "Infernal",
+      "category": "rare",
+      "initial": false
+    },
+    "lang_celestial": {
+      "name": "Небесный",
+      "nameEn": "Celestial",
+      "category": "rare",
+      "initial": false
+    },
+    "lang_primordial": {
+      "name": "Первичный",
+      "nameEn": "Primordial",
+      "category": "rare",
+      "initial": false
+    },
+    "lang_undercommon": {
+      "name": "Подземный",
+      "nameEn": "Undercommon",
+      "category": "rare",
+      "initial": false
+    },
+    "lang_sylvan": {
+      "name": "Сильван",
+      "nameEn": "Sylvan",
+      "category": "rare",
+      "initial": false
+    },
+    "lang_abyssal": {
+      "name": "Язык Бездны",
+      "nameEn": "Abyssal",
+      "category": "rare",
+      "initial": false
+    }
+  },
+  "traits": {
+    "species_aasimar_01": {
+      "name": "Небесное сопротивление",
+      "nameEn": "Celestial Resistance",
+      "cls": "aasimar",
+      "level": 1,
+      "description": "Вы сопротивляетесь некротическому урону и излучению.",
+      "gate": "all",
+      "variant": null,
+      "mode": "auto"
+    },
+    "species_aasimar_02": {
+      "name": "Исцеляющие руки",
+      "nameEn": "Healing Hands",
+      "cls": "aasimar",
+      "level": 1,
+      "description": "Раз за долгий отдых действием Магия коснитесь существа. Оно восстанавливает ОЗ по сумме к4 в количестве, равном БМ.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_aasimar_03": {
+      "name": "Несущий свет",
+      "nameEn": "Light Bearer",
+      "cls": "aasimar",
+      "level": 1,
+      "description": "Вы знаете заговор «Свет» и используете для него Харизму.",
+      "gate": "all",
+      "variant": null,
+      "mode": "auto"
+    },
+    "species_aasimar_04": {
+      "name": "Небесное откровение",
+      "nameEn": "Celestial Revelation",
+      "cls": "aasimar",
+      "level": 3,
+      "description": "Раз за долгий отдых бонусным действием выберите форму на минуту. Можно прекратить её без действия. Раз в свой ход при уроне атакой или заклинанием добавьте БМ излучением, а в саване — некротической энергией.",
+      "gate": "all",
+      "variant": null,
+      "mode": "manual"
+    },
+    "species_aasimar_05": {
+      "name": "Внутренний свет",
+      "nameEn": "Inner Radiance",
+      "cls": "aasimar",
+      "level": 3,
+      "description": "Яркий свет в радиусе 10 футов и тусклый ещё на 10. В конце каждого вашего хода все существа в пределах 10 футов получают БМ урона излучением.",
+      "gate": "active_revelation_only",
+      "variant": "variant_aasimar_inner_radiance",
+      "mode": "manual"
+    },
+    "species_aasimar_06": {
+      "name": "Саван смерти",
+      "nameEn": "Necrotic Shroud",
+      "cls": "aasimar",
+      "level": 3,
+      "description": "При превращении существа в пределах 10 футов, кроме союзников, совершают спасбросок ХАР против СЛ 8 + БМ + мод. ХАР. При провале они испуганы до конца вашего следующего хода.",
+      "gate": "active_revelation_only",
+      "variant": "variant_aasimar_necrotic_shroud",
+      "mode": "manual"
+    },
+    "species_gnome_01": {
+      "name": "Гномья хитрость",
+      "nameEn": "Gnomish Cunning",
+      "cls": "gnome",
+      "level": 1,
+      "description": "Спасброски ИНТ, МДР и ХАР совершайте с преимуществом.",
+      "gate": "all",
+      "variant": null,
+      "mode": "auto"
+    },
+    "species_gnome_02": {
+      "name": "Лесной гном",
+      "nameEn": "Forest Gnome",
+      "cls": "gnome",
+      "level": 1,
+      "description": "Вы знаете «Малую иллюзию». «Разговор с животными» всегда подготовлен. Тратьте ячейку или применяйте его бесплатно БМ раз за долгий отдых.",
+      "gate": "selected_variant_only",
+      "variant": "variant_gnome_forest",
+      "mode": "assisted"
+    },
+    "species_gnome_03": {
+      "name": "Скальный гном",
+      "nameEn": "Rock Gnome",
+      "cls": "gnome",
+      "level": 1,
+      "description": "Вы знаете «Починку» и «Фокусы». За 10 минут «Фокусов» создайте крошечный механизм с одним фиксированным эффектом и вариантом. КЗ 5, 1 ОЗ, до трёх механизмов. Любое существо активирует касанием за бонусное действие. Срок 8 часов или до разборки касанием действием Использование.",
+      "gate": "selected_variant_only",
+      "variant": "variant_gnome_rock",
+      "mode": "manual"
+    },
+    "species_goliath_01": {
+      "name": "Облачный великан",
+      "nameEn": "Cloud’s Jaunt",
+      "cls": "goliath",
+      "level": 1,
+      "description": "Бонусным действием телепортируйтесь на расстояние до 30 футов в видимое свободное место. Число применений за долгий отдых равно БМ.",
+      "gate": "selected_variant_only",
+      "variant": "variant_goliath_cloud",
+      "mode": "assisted"
+    },
+    "species_goliath_02": {
+      "name": "Огненный великан",
+      "nameEn": "Fire’s Burn",
+      "cls": "goliath",
+      "level": 1,
+      "description": "Если попали броском атаки и нанесли урон, добавьте цели 1к10 урона огнём. Число применений за долгий отдых равно БМ.",
+      "gate": "selected_variant_only",
+      "variant": "variant_goliath_fire",
+      "mode": "assisted"
+    },
+    "species_goliath_03": {
+      "name": "Ледяной великан",
+      "nameEn": "Frost’s Chill",
+      "cls": "goliath",
+      "level": 1,
+      "description": "При попадании броском атаки с уроном добавьте 1к6 холодом и снизьте скорость цели на 10 футов до начала вашего следующего хода. Число применений за долгий отдых равно БМ.",
+      "gate": "selected_variant_only",
+      "variant": "variant_goliath_frost",
+      "mode": "assisted"
+    },
+    "species_goliath_04": {
+      "name": "Холмовой великан",
+      "nameEn": "Hill’s Tumble",
+      "cls": "goliath",
+      "level": 1,
+      "description": "Попав броском атаки и нанеся урон существу не крупнее Большого, можете сбить его с ног. Число применений за долгий отдых равно БМ.",
+      "gate": "selected_variant_only",
+      "variant": "variant_goliath_hill",
+      "mode": "assisted"
+    },
+    "species_goliath_05": {
+      "name": "Каменный великан",
+      "nameEn": "Stone’s Endurance",
+      "cls": "goliath",
+      "level": 1,
+      "description": "При получении урона реакцией уменьшите его на 1к12 + мод. ТЕЛ. Число применений за долгий отдых равно БМ.",
+      "gate": "selected_variant_only",
+      "variant": "variant_goliath_stone",
+      "mode": "assisted"
+    },
+    "species_goliath_06": {
+      "name": "Штормовой великан",
+      "nameEn": "Storm’s Thunder",
+      "cls": "goliath",
+      "level": 1,
+      "description": "Если существо в пределах 60 футов нанесло вам урон, реакцией нанесите ему 1к8 урона звуком. Число применений за долгий отдых равно БМ.",
+      "gate": "selected_variant_only",
+      "variant": "variant_goliath_storm",
+      "mode": "assisted"
+    },
+    "species_goliath_07": {
+      "name": "Большой размер",
+      "nameEn": "Large Form",
+      "cls": "goliath",
+      "level": 5,
+      "description": "Раз за долгий отдых бонусным действием станьте Большим на 10 минут, если хватает места. Скорость +10 футов, проверки СИЛ с преимуществом. Отмена без действия.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_goliath_08": {
+      "name": "Мощное телосложение",
+      "nameEn": "Powerful Build",
+      "cls": "goliath",
+      "level": 1,
+      "description": "Проверки характеристик для прекращения захвата совершайте с преимуществом. При расчёте грузоподъёмности считайте себя на размер крупнее.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_dwarf_01": {
+      "name": "Дварфийская устойчивость",
+      "nameEn": "Dwarven Resilience",
+      "cls": "dwarf",
+      "level": 1,
+      "description": "Сопротивление урону ядом. Спасброски против отравления и для его снятия с преимуществом.",
+      "gate": "all",
+      "variant": null,
+      "mode": "auto"
+    },
+    "species_dwarf_02": {
+      "name": "Дварфийская крепость",
+      "nameEn": "Dwarven Toughness",
+      "cls": "dwarf",
+      "level": 1,
+      "description": "Максимум ОЗ выше на 1 за каждый уровень персонажа.",
+      "gate": "all",
+      "variant": null,
+      "mode": "auto"
+    },
+    "species_dwarf_03": {
+      "name": "Знание камня",
+      "nameEn": "Stonecunning",
+      "cls": "dwarf",
+      "level": 1,
+      "description": "Бонусным действием получите чувство вибрации на 60 футов на 10 минут. Оно работает при контакте с природным или обработанным камнем. Применений за долгий отдых — БМ.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_dragonborn_01": {
+      "name": "Драконье происхождение",
+      "nameEn": "Draconic Ancestry",
+      "cls": "dragonborn",
+      "level": 1,
+      "description": "Выберите предка. Вы получаете сопротивление его типу урона и используете этот тип для дыхания.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_dragonborn_02": {
+      "name": "Оружие дыхания",
+      "nameEn": "Breath Weapon",
+      "cls": "dragonborn",
+      "level": 1,
+      "description": "В свой ход замените одну атаку действия Атака дыханием в конусе 15 футов или линии 30 × 5 футов. Все в области совершают спасбросок ЛОВ против СЛ 8 + БМ + мод. ТЕЛ. Урон 1к10, с уровней 5, 11 и 17 — 2к10, 3к10 и 4к10. Успех снижает его вдвое. Применений за долгий отдых — БМ.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_dragonborn_03": {
+      "name": "Драконий полёт",
+      "nameEn": "Draconic Flight",
+      "cls": "dragonborn",
+      "level": 5,
+      "description": "Раз за долгий отдых бонусным действием получите полёт со своей скоростью на 10 минут, до отмены без действия или недееспособности.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_orc_01": {
+      "name": "Выброс адреналина",
+      "nameEn": "Adrenaline Rush",
+      "cls": "orc",
+      "level": 1,
+      "description": "Бонусным действием сделайте Рывок и получите временные ОЗ в размере БМ. БМ применений за короткий или долгий отдых.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_orc_02": {
+      "name": "Непоколебимая стойкость",
+      "nameEn": "Relentless Endurance",
+      "cls": "orc",
+      "level": 1,
+      "description": "Раз за долгий отдых при снижении ОЗ до 0 без мгновенной смерти можете сохранить 1 ОЗ.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_halfling_01": {
+      "name": "Храбрый",
+      "nameEn": "Brave",
+      "cls": "halfling",
+      "level": 1,
+      "description": "Спасброски против испуга и для его снятия совершайте с преимуществом.",
+      "gate": "all",
+      "variant": null,
+      "mode": "auto"
+    },
+    "species_halfling_02": {
+      "name": "Проворство полуросликов",
+      "nameEn": "Halfling Nimbleness",
+      "cls": "halfling",
+      "level": 1,
+      "description": "Можно пройти через пространство более крупного существа, но нельзя остановиться в нём.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_halfling_03": {
+      "name": "Удача",
+      "nameEn": "Luck",
+      "cls": "halfling",
+      "level": 1,
+      "description": "Если при тесте к20 выпала 1, можно перебросить кость и принять новый результат.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_halfling_04": {
+      "name": "Естественная скрытность",
+      "nameEn": "Naturally Stealthy",
+      "cls": "halfling",
+      "level": 1,
+      "description": "Можно спрятаться, даже если вас скрывает только существо хотя бы на один размер крупнее.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_tiefling_01": {
+      "name": "Потустороннее присутствие",
+      "nameEn": "Otherworldly Presence",
+      "cls": "tiefling",
+      "level": 1,
+      "description": "Вы знаете «Чудотворство». Используйте характеристику своего наследия.",
+      "gate": "all",
+      "variant": null,
+      "mode": "auto"
+    },
+    "species_human_01": {
+      "name": "Находчивый",
+      "nameEn": "Resourceful",
+      "cls": "human",
+      "level": 1,
+      "description": "После долгого отдыха получите героическое вдохновение.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_human_02": {
+      "name": "Умелый",
+      "nameEn": "Skillful",
+      "cls": "human",
+      "level": 1,
+      "description": "Получите владение одним навыком на выбор.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_human_03": {
+      "name": "Универсальность",
+      "nameEn": "Versatile",
+      "cls": "human",
+      "level": 1,
+      "description": "Выберите одну черту происхождения с учётом правил повторного выбора.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_elf_01": {
+      "name": "Фейское происхождение",
+      "nameEn": "Fey Ancestry",
+      "cls": "elf",
+      "level": 1,
+      "description": "Спасброски против очарования и для его снятия совершайте с преимуществом.",
+      "gate": "all",
+      "variant": null,
+      "mode": "auto"
+    },
+    "species_elf_02": {
+      "name": "Обострённые чувства",
+      "nameEn": "Keen Senses",
+      "cls": "elf",
+      "level": 1,
+      "description": "Освойте Восприятие, Проницательность или Выживание.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_elf_03": {
+      "name": "Транс",
+      "nameEn": "Trance",
+      "cls": "elf",
+      "level": 1,
+      "description": "Сон не нужен. Магия не может погрузить вас в сон. Четыре часа осознанной медитации заменяют долгий отдых.",
+      "gate": "all",
+      "variant": null,
+      "mode": "assisted"
+    },
+    "species_tiefling_02": {
+      "name": "Бездны",
+      "nameEn": "Abyssal",
+      "cls": "tiefling",
+      "level": 1,
+      "description": "Вы знаете заговор «Ядовитые брызги». Сопротивление урону ядом.",
+      "gate": "selected_variant_only",
+      "variant": "variant_tiefling_abyssal",
+      "mode": "assisted"
+    },
+    "species_tiefling_03": {
+      "name": "Бездны • Луч болезни",
+      "nameEn": "Abyssal • Ray of Sickness",
+      "cls": "tiefling",
+      "level": 3,
+      "description": "Заклинание «Луч болезни» всегда подготовлено. Раз за долгий отдых его можно наложить без ячейки. Подходящие ячейки также доступны.",
+      "gate": "selected_variant_only",
+      "variant": "variant_tiefling_abyssal",
+      "mode": "assisted"
+    },
+    "species_tiefling_04": {
+      "name": "Бездны • Удержание личности",
+      "nameEn": "Abyssal • Hold Person",
+      "cls": "tiefling",
+      "level": 5,
+      "description": "Заклинание «Удержание личности» всегда подготовлено. Раз за долгий отдых его можно наложить без ячейки. Подходящие ячейки также доступны.",
+      "gate": "selected_variant_only",
+      "variant": "variant_tiefling_abyssal",
+      "mode": "assisted"
+    },
+    "species_tiefling_05": {
+      "name": "Хтоническое",
+      "nameEn": "Chthonic",
+      "cls": "tiefling",
+      "level": 1,
+      "description": "Вы знаете заговор «Леденящее прикосновение». Сопротивление некротическому урону.",
+      "gate": "selected_variant_only",
+      "variant": "variant_tiefling_chthonic",
+      "mode": "assisted"
+    },
+    "species_tiefling_06": {
+      "name": "Хтоническое • Псевдожизнь",
+      "nameEn": "Chthonic • False Life",
+      "cls": "tiefling",
+      "level": 3,
+      "description": "Заклинание «Псевдожизнь» всегда подготовлено. Раз за долгий отдых его можно наложить без ячейки. Подходящие ячейки также доступны.",
+      "gate": "selected_variant_only",
+      "variant": "variant_tiefling_chthonic",
+      "mode": "assisted"
+    },
+    "species_tiefling_07": {
+      "name": "Хтоническое • Луч слабости",
+      "nameEn": "Chthonic • Ray of Enfeeblement",
+      "cls": "tiefling",
+      "level": 5,
+      "description": "Заклинание «Луч слабости» всегда подготовлено. Раз за долгий отдых его можно наложить без ячейки. Подходящие ячейки также доступны.",
+      "gate": "selected_variant_only",
+      "variant": "variant_tiefling_chthonic",
+      "mode": "assisted"
+    },
+    "species_tiefling_08": {
+      "name": "Инфернальное",
+      "nameEn": "Infernal",
+      "cls": "tiefling",
+      "level": 1,
+      "description": "Вы знаете заговор «Огненный снаряд». Сопротивление огню.",
+      "gate": "selected_variant_only",
+      "variant": "variant_tiefling_infernal",
+      "mode": "assisted"
+    },
+    "species_tiefling_09": {
+      "name": "Инфернальное • Адское возмездие",
+      "nameEn": "Infernal • Hellish Rebuke",
+      "cls": "tiefling",
+      "level": 3,
+      "description": "Заклинание «Адское возмездие» всегда подготовлено. Раз за долгий отдых его можно наложить без ячейки. Подходящие ячейки также доступны.",
+      "gate": "selected_variant_only",
+      "variant": "variant_tiefling_infernal",
+      "mode": "assisted"
+    },
+    "species_tiefling_10": {
+      "name": "Инфернальное • Тьма",
+      "nameEn": "Infernal • Darkness",
+      "cls": "tiefling",
+      "level": 5,
+      "description": "Заклинание «Тьма» всегда подготовлено. Раз за долгий отдых его можно наложить без ячейки. Подходящие ячейки также доступны.",
+      "gate": "selected_variant_only",
+      "variant": "variant_tiefling_infernal",
+      "mode": "assisted"
+    },
+    "species_elf_04": {
+      "name": "Дроу",
+      "nameEn": "Drow",
+      "cls": "elf",
+      "level": 1,
+      "description": "Вы знаете заговор «Пляшущие огоньки». Тёмное зрение до 120 футов.",
+      "gate": "selected_variant_only",
+      "variant": "variant_elf_drow",
+      "mode": "assisted"
+    },
+    "species_elf_05": {
+      "name": "Дроу • Огонь фей",
+      "nameEn": "Drow • Faerie Fire",
+      "cls": "elf",
+      "level": 3,
+      "description": "Заклинание «Волшебный огонь» всегда подготовлено. Раз за долгий отдых его можно наложить без ячейки. Подходящие ячейки также доступны.",
+      "gate": "selected_variant_only",
+      "variant": "variant_elf_drow",
+      "mode": "assisted"
+    },
+    "species_elf_06": {
+      "name": "Дроу • Тьма",
+      "nameEn": "Drow • Darkness",
+      "cls": "elf",
+      "level": 5,
+      "description": "Заклинание «Тьма» всегда подготовлено. Раз за долгий отдых его можно наложить без ячейки. Подходящие ячейки также доступны.",
+      "gate": "selected_variant_only",
+      "variant": "variant_elf_drow",
+      "mode": "assisted"
+    },
+    "species_elf_07": {
+      "name": "Высший эльф",
+      "nameEn": "High Elf",
+      "cls": "elf",
+      "level": 1,
+      "description": "Вы знаете заговор «Фокусы». После долгого отдыха этот заговор можно заменить другим заговором волшебника.",
+      "gate": "selected_variant_only",
+      "variant": "variant_elf_high",
+      "mode": "assisted"
+    },
+    "species_elf_08": {
+      "name": "Высший эльф • Обнаружение магии",
+      "nameEn": "High Elf • Detect Magic",
+      "cls": "elf",
+      "level": 3,
+      "description": "Заклинание «Обнаружение магии» всегда подготовлено. Раз за долгий отдых его можно наложить без ячейки. Подходящие ячейки также доступны.",
+      "gate": "selected_variant_only",
+      "variant": "variant_elf_high",
+      "mode": "assisted"
+    },
+    "species_elf_09": {
+      "name": "Высший эльф • Туманный шаг",
+      "nameEn": "High Elf • Misty Step",
+      "cls": "elf",
+      "level": 5,
+      "description": "Заклинание «Туманный шаг» всегда подготовлено. Раз за долгий отдых его можно наложить без ячейки. Подходящие ячейки также доступны.",
+      "gate": "selected_variant_only",
+      "variant": "variant_elf_high",
+      "mode": "assisted"
+    },
+    "species_elf_10": {
+      "name": "Лесной эльф",
+      "nameEn": "Wood Elf",
+      "cls": "elf",
+      "level": 1,
+      "description": "Вы знаете заговор «Искусство друида». Скорость 35 футов.",
+      "gate": "selected_variant_only",
+      "variant": "variant_elf_wood",
+      "mode": "assisted"
+    },
+    "species_elf_11": {
+      "name": "Лесной эльф • Скороход",
+      "nameEn": "Wood Elf • Longstrider",
+      "cls": "elf",
+      "level": 3,
+      "description": "Заклинание «Скороход» всегда подготовлено. Раз за долгий отдых его можно наложить без ячейки. Подходящие ячейки также доступны.",
+      "gate": "selected_variant_only",
+      "variant": "variant_elf_wood",
+      "mode": "assisted"
+    },
+    "species_elf_12": {
+      "name": "Лесной эльф • Бесследное передвижение",
+      "nameEn": "Wood Elf • Pass without Trace",
+      "cls": "elf",
+      "level": 5,
+      "description": "Заклинание «Бесследное передвижение» всегда подготовлено. Раз за долгий отдых его можно наложить без ячейки. Подходящие ячейки также доступны.",
+      "gate": "selected_variant_only",
+      "variant": "variant_elf_wood",
+      "mode": "assisted"
+    }
   }
 }

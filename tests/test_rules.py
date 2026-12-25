@@ -1,7 +1,9 @@
 """Run with python -m unittest discover -s tests -p test_rules.py."""
 
+import json
 import unittest
 from itertools import permutations
+from pathlib import Path
 
 from rules import RULES, calculate
 
@@ -123,6 +125,97 @@ class FirstLevelTests(unittest.TestCase):
                             self.assertEqual(len(result["skills"]), 18)
                             self.assertEqual(len(result["proficient"]), cls["skillCount"] + 2)
                             self.assertGreaterEqual(result["gold"], 0)
-                            self.assertEqual(result["hp"], cls["hitDie"] + result["mods"]["con"] + (species_id == "dwarf"))
+                            expected_hp = (cls["hitDie"] + result["mods"]["con"]
+                                           + (species_id == "dwarf") + 2 * (bg_id == "farmer"))
+                            self.assertEqual(result["hp"], expected_hp)
                             count += 1
-        self.assertGreaterEqual(count, 3192)
+        self.assertEqual(count, 115_360)
+
+    def test_origins(self):
+        farmer = calculate(example(
+            backgroundId="farmer", skills=["perception", "insight"], armorId="none",
+        ))
+        self.assertEqual(farmer["hp"], 15)
+        guard = calculate(example(
+            backgroundId="guard", skills=["acrobatics", "insight"],
+            bonus={"str": 2, "dex": 0, "con": 0, "int": 1, "wis": 0, "cha": 0},
+        ))
+        self.assertEqual((guard["initiative"], guard["passive"]), (4, 12))
+        artisan = calculate(example(
+            backgroundId="artisan", bonus={"str": 2, "dex": 1, "con": 0, "int": 0, "wis": 0, "cha": 0},
+        ))
+        self.assertEqual(artisan["gold"], 137)
+
+
+class CatalogTests(unittest.TestCase):
+    def test_multiclass_groups_and_training(self):
+        cls = RULES["classes"]
+        self.assertEqual(len(cls), 12)
+        self.assertEqual(cls["fighter"]["multiclass"], [["str", "dex"]])
+        self.assertEqual(cls["paladin"]["multiclass"], [["str"], ["cha"]])
+        self.assertEqual(cls["ranger"]["multiclass"], [["dex"], ["wis"]])
+        self.assertEqual(cls["warlock"]["caster"], "pact")
+        self.assertEqual(cls["wizard"]["spellAbility"], "int")
+        self.assertEqual(cls["barbarian"]["multiclassArmor"], ["shield"])
+        for key, c in cls.items():
+            self.assertNotIn("heavy", c["multiclassArmor"])
+            self.assertLessEqual(set(c["multiclassArmor"]), set(c["armorProficiencies"]))
+            self.assertEqual(c["multiclassSkills"], int(key in ("bard", "rogue", "ranger")))
+            self.assertEqual(bool(c["caster"]), bool(c["spellAbility"]))
+            self.assertTrue(all(set(group) <= RULES["abilities"].keys() for group in c["multiclass"]))
+
+    def test_species_and_lineages(self):
+        species = RULES["species"]
+        self.assertEqual(len(species), 10)
+        self.assertEqual(sum(len(s["lineages"]) for s in species.values()), 24)
+        self.assertEqual(len(species["human"]["skillOptions"]), 18)
+        self.assertEqual(set(species["human"]["featOptions"]), RULES["originFeats"].keys())
+        self.assertEqual(set(species["elf"]["skillOptions"]), {"insight", "perception", "survival"})
+        self.assertEqual(species["elf"]["lineages"]["wood"]["speed"], 35)
+        self.assertEqual(species["elf"]["lineages"]["drow"]["darkvision"], 120)
+        self.assertEqual(species["dragonborn"]["lineages"]["bronze"]["resistance"], "lightning")
+        self.assertEqual(species["tiefling"]["lineages"]["infernal"]["spells"]["3"], ["hellish_rebuke"])
+        self.assertEqual(species["aasimar"]["spellAbilities"], ["cha"])
+
+    def test_background_data(self):
+        self.assertEqual(len(RULES["backgrounds"]), 16)
+        for bg in RULES["backgrounds"].values():
+            feat = RULES["originFeats"][bg["featId"]]
+            self.assertEqual(bg["feat"], feat["name"])
+            self.assertEqual(len(set(bg["abilities"])), 3)
+            self.assertEqual(len(set(bg["skills"])), 2)
+            for effect in ("hpPerLevel", "initiativeProficiency", "skillCount", "discountPercent"):
+                self.assertEqual(bg[effect], feat[effect])
+
+    def test_armor_combinations(self):
+        armor = RULES["armor"]
+        self.assertEqual(len(armor), 26)
+        self.assertEqual(armor["plate"]["cost"], 1500)
+        self.assertNotIn("plate", RULES["classes"]["fighter"]["armor"])
+        self.assertIn("splint", RULES["classes"]["fighter"]["armor"])
+        for key, item in armor.items():
+            if item["shield"]:
+                continue
+            other = armor["shield" if key == "none" else key + "_shield"]
+            self.assertEqual(item["base"], other["base"])
+            self.assertEqual(item["cost"] + 10, other["cost"])
+            self.assertEqual(item["weight"] + 6, other["weight"])
+            self.assertTrue(other["shield"])
+
+    def test_glossary_labels(self):
+        path = Path(__file__).resolve().parents[1] / "data" / "terms.json"
+        terms = json.loads(path.read_text(encoding="utf-8-sig"))
+        labels = set()
+        for row in terms.values():
+            self.assertTrue(row["description"].strip())
+            for label in [row["name"], *row["aliases"]]:
+                normalized = label.casefold().replace("ё", "е")
+                self.assertNotIn(normalized, labels)
+                labels.add(normalized)
+        for group, expected in (("Характеристики", 6), ("Навыки", 18), ("Состояния", 15),
+                                ("Типы урона", 13), ("Свойства оружия", 10), ("Мастерство оружия", 8)):
+            self.assertEqual(sum(r["kind"] == group for r in terms.values()), expected)
+        for key, skill in RULES["skills"].items():
+            self.assertEqual(terms[key]["name"], skill["name"])
+        for word in ("психический урон", "ловкость рук", "ловкость", "кз", "оз", "сил", "бм", "настройка"):
+            self.assertIn(word, labels)

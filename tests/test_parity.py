@@ -4,7 +4,7 @@ import json
 import shutil
 import subprocess
 import unittest
-from itertools import product
+from itertools import batched, product
 from pathlib import Path
 
 from rules import RULES, calculate
@@ -52,6 +52,9 @@ class DemoTests(unittest.TestCase):
         self.run_node()
 
     def test_pages_equals_python(self):
-        cases = list(examples())
-        self.assertGreater(len(cases), 1000)
-        self.assertEqual(self.run_node("--parity", data=json.dumps(cases)), str(len(cases)))
+        # The full set now exceeds 49,000 variants. Bound peak memory in both runtimes.
+        count = 0
+        for cases in batched(examples(), 4096):
+            self.assertEqual(self.run_node("--parity", data=json.dumps(cases, ensure_ascii=False)), str(len(cases)))
+            count += len(cases)
+        self.assertGreater(count, 1000)

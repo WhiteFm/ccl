@@ -18,7 +18,7 @@ const esc = value => String(value).replace(/[&<>"']/g, a => ({'&':'&amp;','<':'&
 const sign = n => n >= 0 ? '+'+n : '−'+Math.abs(n)
 const date = value => new Date(value).toLocaleString('ru-RU',{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})
 const names = (keys,dict) => keys.map(k=>dict[k].name||dict[k]).join(', ')
-const avatar = key => `<span class="portrait ${key}" aria-hidden="true"></span>`
+const avatar = name => `<span class="initials" aria-hidden="true">${esc(name.trim().split(/\s+/).slice(0,2).map(w=>[...w][0]).join('').toUpperCase()||'·')}</span>`
 const status = s => `<span class="status ${s}">${statusNames[s]}</span>`
 const title = d => `${R.classes[d.classId].name} · ${R.species[d.speciesId].name}`
 const allAbilities = fn => Object.fromEntries(Object.keys(short).map(k=>[k,fn(k)]))
@@ -48,11 +48,10 @@ function template(i){
   d.bonus=bonusOptions(d)[0]
   return d
 }
-const sourceLink = page => `<a class="source" href="${R.source.url}" target="_blank" rel="noopener">SRD 5.2.1, с. ${page} ↗</a>`
 function statsLine(s){
   return `<div class="stats-line"><span>${icon('heart',17)} ${s.hp} ОЗ</span><span>${icon('shield',17)} ${s.ac} КЗ</span></div>`
 }
 const notice = message => `<div class="notice">${icon('disk',19)}<span>${message}</span></div>`
 const demoNote = 'Демо · Черновики хранятся только в этом браузере. Вход и проверка модератором доступны на сервере Flask.'
 
-export { R, initRules, demo, statusNames, portraits, presets, short, esc, sign, date, names, avatar, status, title, bonusOptions, recommend, template, sourceLink, statsLine, notice, demoNote }
+export { R, initRules, demo, statusNames, portraits, presets, short, esc, sign, date, names, avatar, status, title, bonusOptions, recommend, template, statsLine, notice, demoNote }

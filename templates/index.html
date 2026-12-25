@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080f1c">
-  <meta name="description" content="CCL. Соберите персонажа первого уровня по правилам D&D 2024. Выберите класс, вид и предысторию, проверьте характеристики и навыки.">
+  <meta name="description" content="CCL. Соберите персонажа с 1-го по 20-й уровень по правилам D&D 2024. Выберите класс, вид и предысторию, проверьте характеристики и навыки.">
   <title>CCL — Мастерская персонажей</title>
   <link rel="icon" href="./static/mark.svg" type="image/svg+xml">
   <link rel="preload" href="./static/fonts/WSGuild_Fairy-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./static/theme.js"></script>
   <link rel="stylesheet" href="./static/style.css">
+  <link rel="stylesheet" href="./static/themes.css">
   <script type="module" src="./static/app.js"></script>
 </head>
 <body>
@@ -20,7 +22,8 @@
     <div class="wrap">
       <a class="wordmark" href="#home"><img src="./static/mark.svg" alt="" width="34" height="38"> CCL</a>
       <span id="mode"></span>
-      <a href="#rules">SRD 5.2.1 · CC BY 4.0</a>
+      <ccl-theme></ccl-theme>
+      <a href="#legal">Правовая информация</a>
     </div>
   </footer>
   <dialog id="dialog" aria-labelledby="modalHeading"></dialog>

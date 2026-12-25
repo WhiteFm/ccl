@@ -1,10 +1,12 @@
+import {speciesOptions,languageOptions,growth,inventory,skillRows,total,gainSummary} from './advancement.js'
+import {ref,rich} from './knowledge.js'
 import {icon} from './icons.js'
-import {R, demo, statusNames, portraits, presets, short, esc, sign, date, names, avatar, status, title, bonusOptions, recommend, template, sourceLink, statsLine, notice, demoNote} from './model.js'
+import {R, demo, statusNames, portraits, presets, short, esc, sign, date, names, avatar, status, title, bonusOptions, recommend, template, statsLine, notice, demoNote} from './model.js'
 import {calculate} from './demo.js'
 import {exportButton} from './pages.js'
 import {vitals,reasons,statsView,skills} from './sheet.js'
 
-const labels = ['Образ','Происхождение','Характеристики','Навыки','Проверка']
+const labels = ['Образ','Происхождение','Характеристики','Навыки','Развитие','Рюкзак и магия','Проверка']
 const clsOf = d => R.classes[d.classId]
 const bgOf = d => R.backgrounds[d.backgroundId]
 function choices(key,dict,value) {
@@ -13,19 +15,17 @@ function choices(key,dict,value) {
 function identity(d){
   const cls=clsOf(d)
   return `<label>Имя персонажа <input autocomplete="off" id="name" maxlength="40" value="${esc(d.name)}" placeholder="Например, Ренар" required></label>
-    <h3>Портрет</h3>
-    <div class="portraits">${portraits.map((p,i)=>`<button aria-label="Портрет ${i+1} · ${presets[i][0]}" aria-pressed="${d.portrait===p}" data-act="choose" data-field="portrait" data-value="${p}">${avatar(p)}</button>`).join('')}</div>
     <h3>Класс</h3>${choices('classId',R.classes,d.classId)}
-    <div class="explain"><b>${cls.name} · к${cls.hitDie}</b><p>${cls.description} Спасброски — ${names(cls.saves,R.abilities)}. ${sourceLink(cls.page)}</p></div>
-    <small>При смене класса обновятся рекомендуемые характеристики, защита и навыки. Портрет можно выбрать любой.</small>`
+    <div class="explain"><b>${ref("classes",d.classId)} · к${cls.hitDie}</b><p>${rich(cls.description)} Спасброски — ${names(cls.saves,R.abilities)}. </p></div>
+    <small>При смене класса обновятся рекомендуемые характеристики, защита и навыки.</small>`
 }
 function origin(d){
   const sp=R.species[d.speciesId], bg=bgOf(d)
   return `<h3>Вид</h3>${choices('speciesId',R.species,d.speciesId)}
-    <div class="explain"><b>${sp.name} · ${sp.speed} фт.</b><p>${sp.description} ${sourceLink(sp.page)}</p></div>
+    <div class="explain"><b>${ref("species",d.speciesId)} · ${sp.lineages[d.build.lineage]?.speed||sp.speed} фт.</b><p>${rich(sp.description)}</p></div>${speciesOptions(d)}
     <h3>Предыстория</h3>${choices('backgroundId',R.backgrounds,d.backgroundId)}
-    <div class="explain"><b>${bg.name} · ${bg.feat}</b><p>${bg.description} ${sourceLink(bg.page)}</p>
-      <p>Повышает характеристики — ${names(bg.abilities,R.abilities)}. Даёт навыки — ${names(bg.skills,R.skills)}.</p></div>
+    <div class="explain"><b>${ref("backgrounds",d.backgroundId)} · ${ref("feats",bg.featId.replace(/magic_initiate_.+/,"magic_initiate"),bg.feat)}</b><p>${rich(bg.description)}</p>
+      <p>Повышает характеристики — ${rich(names(bg.abilities,R.abilities))}. Даёт навыки — ${rich(names(bg.skills,R.skills))}.</p></div>
     <small>Смена предыстории обновит бонусы и заменит повторяющиеся навыки.</small>`
 }
 function abilities(d){
@@ -45,23 +45,23 @@ function abilities(d){
 }
 function training(d){
   const cls=clsOf(d), bg=bgOf(d), item=R.armor[d.armorId]
-  return `<p>Уже есть от предыстории — <b>${names(bg.skills,R.skills)}</b>. Выберите ещё ${cls.skillCount} навыка класса. Владение даёт +2.</p>
+  return `<p>Уже есть от предыстории — <b>${names(bg.skills,R.skills)}</b>. Выберите ещё ${cls.skillCount} навыка класса. К проверке добавляется бонус мастерства.</p>
     <h3>Навыки класса · ${d.skills.length} из ${cls.skillCount}</h3>
     <div class="choices skill-options">${cls.skills.filter(k=>!bg.skills.includes(k)).map(k=>`<button aria-pressed="${d.skills.includes(k)}" data-act="skill" data-value="${k}">${d.skills.includes(k)?icon('check',16):''}${R.skills[k].name} <small>${short[R.skills[k].ability]}</small></button>`).join('')}</div>
-    <label>Защита<select id="armor">${cls.armor.map(k=>`<option value="${k}" ${d.armorId===k?'selected':''}>${R.armor[k].name} · ${R.armor[k].cost} зм</option>`).join('')}</select></label>
-    <p>${item.description} ${sourceLink(item.page)}</p>
+    ${skillRows(d)}${languageOptions(d)}<label>Стартовая защита<select id="armor">${[...new Set([...cls.armor,d.armorId])].map(k=>`<option value="${k}" ${d.armorId===k?'selected':''}>${R.armor[k].name} · ${R.armor[k].cost} зм</option>`).join('')}</select></label>
+    <p>${rich(item.description)}</p>
     <label>Заметки <small>Видны модератору при проверке</small>
       <textarea id="notes" rows="3" maxlength="1500" placeholder="История, внешность и особенности героя">${esc(d.notes)}</textarea></label>`
 }
 function review(d,s){
   return `<p>${icon('check',18)} Параметры проверены. ${demo?'После сохранения скачайте JSON для переноса в другой браузер.':'После сохранения черновик можно отправить модератору.'}</p>
     <h3>${esc(d.name)} · ${title(d)}</h3>
-    <p>${R.backgrounds[d.backgroundId].name} · ${R.armor[d.armorId].name} · осталось ${s.gold} зм</p>
-    ${statsView(d,s)}<details><summary>Все навыки</summary>${skills(d,s)}</details>
+    <p>${R.backgrounds[d.backgroundId].name} · ${R.armor[d.build.wornArmorId||d.armorId].name} · из стартового золота осталось ${s.gold} зм</p>
+    ${statsView(d,s)}${gainSummary(d)}<details><summary>Все навыки</summary>${skills(d,s)}</details>
     ${d.notes?`<h3>Заметки</h3><p class="notes">${esc(d.notes)}</p>`:''}`
 }
-function builder(d,step,original,s){
-  const last=step===4
+function builder(d,step,original,s,problem=""){
+  const last=step===6
   const next=`<button class="primary" data-act="${last?'save':'forward'}">${last?(original?'Сохранить изменения':'Сохранить персонажа'):'Далее'}${icon(last?'check':'arrow',18)}</button>`
   return `<div class="wrap page editor">
     <div class="page-title"><h1>${original?'Редактирование':'Новый персонаж'}</h1>
@@ -69,16 +69,16 @@ function builder(d,step,original,s){
     <ol class="steps">${labels.map((v,i)=>`<li><button data-act="step" aria-label="Шаг ${i+1} · ${v}" data-index="${i}" ${i===step?'aria-current="step"':''}><span>${i+1}</span> ${v}</button></li>`).join('')}</ol>
     ${original?.status==='approved'?notice('При сохранении карточка вернётся в черновики. Понадобится новая проверка.'):''}
     <div class="columns"><section class="panel body">
-      <h2>${labels[step]}</h2>${[identity,origin,abilities,training,review][step](d,s)}
-      <div class="step-actions"><div class="actions">
+      <h2>${labels[step]}</h2>${[identity,origin,abilities,training,growth,inventory,review][step](d,s)}
+      ${problem?`<p class="warn" role="alert">${esc(problem)}</p>`:""}<div class="step-actions"><div class="actions">
         ${step?`<button class="secondary" data-act="back">${icon('back',17)} Назад</button>`:''}
         ${last?exportButton:''}</div>${next}</div>
     </section>
     <aside><div class="panel preview">
-      <div class="row">${avatar(d.portrait)}<div class="identity"><small>1-й уровень</small>
+      <div class="row"><div class="identity"><small>${total(d)}-й уровень</small>
       <h3 id="liveName">${esc(d.name.trim())||'Без имени'}</h3><p>${title(d)}</p></div></div>
-      ${s?`${vitals(s)}${reasons(s)}
-        <p class="money">${s.gold} зм = ${s.goldReason}</p>`:`<p class="warn">Завершите выбор навыков, чтобы обновить расчёты.</p>`}
+      ${s?`${vitals(s)}${reasons(s)}${s.pending?.length?`<p class="warn">${esc(s.pending[0])}</p>`:""}
+        <p class="money">${s.gold} зм = ${s.goldReason}</p>`:`<p class="warn">${esc(problem||"Завершите выбор навыков.")}</p>`}
       <small>${demo?'Демо · Сохранение в этом браузере':'Карточка сохраняется на последнем шаге'}</small>
     </div></aside></div></div>`
 }
