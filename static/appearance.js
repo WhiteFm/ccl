@@ -95,7 +95,7 @@ customElements.define('ccl-symbols',SymbolGuide)
 document.addEventListener('ccl-appearance',palette)
 palette()
 
-// The twelve visual positions never assign an item or infer that inventory is worn.
+// Only explicit annotations on a saved sheet link these positions to inventory.
 const positions = {
   helm: ['Голова',71,'helm-soft-26'],
   eyes: ['Глаза',82,'082-soft-25'],
@@ -113,13 +113,15 @@ const positions = {
 class Equipment extends HTMLElement {
   connectedCallback(){
     if (this.childElementCount) return
+    const bindings={helm:'head',necklace:'amulet'}
+    const assigned=JSON.parse(this.dataset.worn||'{}')
     const slot = id=>{
       let [label,n,mark] = positions[id]
       const armor = id==='armor' && this.hasAttribute('data-armor')
       const bag = id==='storage' && Number(this.dataset.count)>0
       if (armor) mark='armor-bright-26'
       if (bag) { n=72;mark='072-metal-24' }
-      return `<button type="button" class="gear-slot${armor||bag?'':' vacant'}" data-position="${id}" aria-pressed="false">${icon(n,26,mark)}<span>${label}${bag?'<b>Рюкзак</b>':armor?'<b>Надето</b>':''}</span></button>`
+      return `<button type="button" class="gear-slot${armor||bag||assigned[bindings[id]||id]?'':' vacant'}" data-position="${id}" aria-pressed="false">${icon(n,26,mark)}<span>${label}${bag?'<b>Рюкзак</b>':armor?'<b>Надето</b>':''}</span></button>`
     }
     const group = (name,ids)=>`<div class="slot-group"><div class="slot-heading">${name}</div>${ids.map(slot).join('')}</div>`
     this.innerHTML = `<div class="gear-top"><b>${icon(71,28)} Снаряжение</b><ccl-layout></ccl-layout></div>
@@ -139,10 +141,21 @@ class Equipment extends HTMLElement {
     const select = b=>{
       for (const slot of buttons) slot.setAttribute('aria-pressed',String(slot===b))
       const id = b.dataset.position
-      const title = positions[id][0]
+      const title = positions[id][0],key=bindings[id]||id
+      const value=assigned[key]
+      if(this.hasAttribute('data-worn')&&id!=='storage'){
+        info.textContent=title+' · '+(value||'Свободно')+(id==='armor'?' · КЗ по комплекту «'+this.dataset.protection+'»':'')
+        if(this.hasAttribute('data-edit')){
+          const change=document.createElement('button')
+          change.type='button';change.className='link sheet-tool';change.dataset.act='sheet'
+          change.dataset.do='slot';change.dataset.key=key;change.textContent='Выбрать'
+          info.append(change)
+        }
+        return
+      }
       info.textContent = id==='armor' ? 'Защита · '+this.dataset.protection :
         id==='storage' ? 'Позиций в рюкзаке · '+this.dataset.count :
-        title+' · Отдельный учёт этого слота не ведётся. Вещи записываются в рюкзак.'
+        title+' · Выбор вещей доступен в сохранённой карточке.'
     }
     for (const b of buttons) b.addEventListener('click',()=>select(b))
     select(this.querySelector('[data-position=armor]'))

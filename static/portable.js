@@ -1,4 +1,4 @@
-import {validated} from './demo.js';
+import {languagePlan, validated} from './demo.js';
 
 const versions = new Map([[1, 'SRD-5.2.1-2024-L1'], [2, 'CCL-2024-v2']]);
 const maxBytes = 64 * 1024;
@@ -53,6 +53,15 @@ export async function readCharacter(file, rules) {
     if (!versions.has(envelope.schemaVersion) || envelope.rulesVersion !== versions.get(envelope.schemaVersion)
         || Boolean(envelope.data && Object.hasOwn(envelope.data, 'build')) !== (envelope.schemaVersion === 2)) {
         throw new Error('Эта версия файла или правил пока не поддерживается.');
+    }
+    // Some portable lists include known languages alongside the two starting choices.
+    // Normalize only guaranteed grants in a legacy list. Reject duplicates, unearned
+    // languages and invalid classes through the same validator used for new records.
+    const build = envelope.data?.build;
+    if (Array.isArray(build?.languages) && !Object.hasOwn(build, 'languageChoices') &&
+        new Set(build.languages).size === build.languages.length) {
+        const {automatic} = languagePlan({build: {levels: build.levels}}, rules);
+        build.languages = build.languages.filter(id => !automatic.some(grant => grant.id === id));
     }
     return choices(envelope.data, rules);
 }

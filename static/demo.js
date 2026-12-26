@@ -54,7 +54,7 @@ function build(data, species, rules) {
     }
     const b = data.build;
     const optional = ['fightingStyles','expertise','metamagic','maneuvers'];
-    requireValid(isObject(b) && Object.keys(b).every(k => buildKeys.includes(k) || optional.includes(k) || k === 'hpRolls' || k === 'wornArmorId' || k === 'scholar' || k === 'languages' || k === 'terrain' || k === 'starMap') &&
+    requireValid(isObject(b) && Object.keys(b).every(k => buildKeys.includes(k) || optional.includes(k) || k === 'hpRolls' || k === 'wornArmorId' || k === 'scholar' || k === 'languages' || k === 'languageChoices' || k === 'terrain' || k === 'starMap') &&
         buildKeys.every(k => own(b,k)),
         'Проверьте состав данных развития.');
     requireValid(optional.every(k => !own(b,k) || Array.isArray(b[k])), 'Проверьте списки выбранных умений.');
@@ -322,14 +322,71 @@ function inventory(items, speciesId, armor, strength, warnings) {
     return {weight:Math.floor(weight*1000 + 0.5)/1000, capacity, attuned};
 }
 
-// Character Rules pc_02. Special languages from class features are separate.
-function languages(picks, advice, rules) {
+// Character Rules pc_02, Druidic, Thieves' Cant and Deft Explorer. Class levels
+// unlock each grant once. A spell or a temporary means of reading is not fluency.
+function languageGrants(d) {
+    const levels = d.build?.levels ?? {[d.classId]:1};
+    const automatic = [{id:'lang_common', source:'pc_02'}];
+    const choices = [{key:'creation', source:'pc_02', count:2}];
+    if (levels.druid >= 1) automatic.push({id:'lang_druidic', source:'cf_cls_druid_01_01'});
+    if (levels.rogue >= 1) {
+        automatic.push({id:'lang_thieves_cant', source:'cf_cls_rogue_01_03'});
+        choices.push({key:'rogue', source:'cf_cls_rogue_01_03', count:1});
+    }
+    if (levels.ranger >= 2) choices.push({key:'ranger', source:'cf_cls_ranger_02_01', count:2});
+    return {automatic, choices};
+}
+
+// Apply only after an explicit class edit. Imports must go through strict validation.
+export function reconcileLanguages(d) {
+    const extra = d.build?.languageChoices;
+    if (!extra) return;
+    const {automatic,choices} = languageGrants(d);
+    const guaranteed = new Set(automatic.map(v=>v.id));
+    for (const key of ['rogue','ranger']) {
+        if (!own(extra,key)) continue;
+        if (!choices.some(c=>c.key===key)) delete extra[key];
+        else {
+            extra[key] = extra[key].filter(id=>!guaranteed.has(id));
+            if (!extra[key].length) delete extra[key];
+        }
+    }
+    if (!Object.keys(extra).length) delete d.build.languageChoices;
+}
+
+export function languagePlan(d, rules) {
+    const b = d.build || {};
+    const {automatic,choices} = languageGrants(d);
+    const sources = Object.fromEntries(automatic.map(({id,source})=>[id,source]));
+    const extra = own(b,'languageChoices') ? b.languageChoices : {};
+    requireValid(isObject(extra) && Object.keys(extra).every(key=>key!=='creation' && choices.some(c=>c.key===key)),
+        'Проверьте источники дополнительных языков и уровни классов.');
+    let remaining = 0;
+    for (const c of choices) {
+        const base = c.key==='creation';
+        const picks = base ? (own(b,'languages') ? b.languages : []) : (own(extra,c.key) ? extra[c.key] : []);
+        if (base) {
+            requireValid(Array.isArray(picks) && picks.length<=2 && [...picks].every(id=>
+                own(rules.languages,id) && rules.languages[id].category==='standard' && !rules.languages[id].initial)
+                && new Set(picks).size===picks.length, 'Выберите до двух разных стандартных языков помимо Общего.');
+        } else {
+            requireValid(Array.isArray(picks) && picks.length<=c.count,
+                'Превышено число дополнительных языков или указан неверный формат.');
+        }
+        for (const id of picks) {
+            requireValid(own(rules.languages,id) && !own(sources,id),
+                'Выберите дополнительные языки из списка без повторения уже известных.');
+            sources[id] = c.source;
+        }
+        c.selected = picks.slice();
+        remaining += c.count - picks.length;
+    }
     const ids = Object.keys(rules.languages);
-    const available = ids.filter(k => rules.languages[k].category === 'standard' && !rules.languages[k].initial);
-    requireValid(Array.isArray(picks) && picks.length <= 2 && [...picks].every(k => available.includes(k)) &&
-        new Set(picks).size === picks.length, 'Выберите до двух разных стандартных языков помимо Общего.');
-    if (picks.length < 2) advice.push('Языки — ещё можно выбрать ' + (2-picks.length) + '.');
-    return ids.filter(k => rules.languages[k].initial).concat(picks);
+    for (const c of choices) {
+        c.options = ids.filter(id=>(!own(sources,id) || c.selected.includes(id)) &&
+            (c.key!=='creation' || rules.languages[id].category==='standard'));
+    }
+    return {known:Object.keys(sources), automatic, choices, sources, remaining};
 }
 
 function classChoices(b, advice) {
@@ -487,13 +544,19 @@ export function calculate(data, rules) {
     } else {
         requireValid(cls.armor.includes(data.armorId), 'Этот вариант защиты недоступен для класса в конструкторе.');
     }
+    const langs = languagePlan(data,rules);
+    extra.languageSources = langs.sources;
+    extra.languageRemaining = langs.remaining;
+    if (!advanced || own(b,'languages') || own(b,'languageChoices') || langs.known.length>1 || langs.remaining>2) {
+        extra.languages = langs.known;
+    }
     const passive = [...origins,...features].map(k => rules.originFeats[k] || {});
     if (advanced) {
         const advice = [];
         const count = sum(passive.map(f => f.skillCount || 0)) + Number(features.includes('skill_expert'));
         otherSkills(b,proficient,count,advice,rules);
         Object.assign(extra,training(b,proficient,features,advice,rules),classChoices(b,advice));
-        if (own(b,'languages')) extra.languages = languages(b.languages,advice,rules);
+        if (extra.languages && langs.remaining) advice.push('Языки — ещё можно выбрать ' + langs.remaining + '.');
         if (!b.speciesSkill && species.skillOptions.some(k => !proficient.includes(k))) {
             warnings.push('Выберите навык вида.');
         }
@@ -602,6 +665,10 @@ export function validated(input, rules, preview = false) {
         requireValid(own(input,'build'), 'Игровое состояние недоступно для старого формата карточки.');
         validatePlay(input,stats,books);
         validatePrepared(input,stats,books);
+    }
+    if (own(data,'build')) {
+        requireValid(new TextEncoder().encode(JSON.stringify(data)).length <= 62 * 1024,
+            'Карточка слишком велика для переноса. Сократите заметки, список предметов или заклинаний.');
     }
     return {data,stats};
 }

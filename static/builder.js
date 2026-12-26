@@ -16,7 +16,7 @@ function identity(d,editing){
   const cls=clsOf(d)
   return `<label>Имя персонажа <input autocomplete="off" id="name" maxlength="40" value="${esc(d.name)}" placeholder="Например, Ренар" required></label>
     <h3>${icon(59)} Класс</h3>
-    ${editing||d.build.languages?.length?'<p class="selection" role="note">Смена класса сбросит характеристики, навыки, защиту, языки и выборы вида.</p>':''}
+    ${editing||d.build.languages?.length?'<p class="selection" role="note">Смена класса сбросит характеристики, навыки, защиту, языки класса и выборы вида.</p>':''}
     ${choices('classId',R.classes,d.classId)}
     <details class="hint"><summary>О классе · к${cls.hitDie} · ${cls.saves.map(k=>short[k]).join(', ')}</summary>
       <p>${ref("classes",d.classId)}. ${rich(cls.description)} Спасброски — ${names(cls.saves,R.abilities)}.</p>

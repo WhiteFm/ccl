@@ -1,0 +1,66 @@
+/* Compact, theme-aware controls for an existing character. */
+.sheet-record .sheet-tool,.sheet-record .field-edit{display:inline-flex;align-items:center;gap:4px;color:var(--metal);font-size:15px;line-height:1.2;min-height:30px;padding:2px 6px;vertical-align:middle;white-space:normal;overflow-wrap:anywhere}
+.sheet-record .field-edit{padding:0;min-height:22px;text-decoration:none}
+.sheet-record :is(.sheet-tool,.field-edit):hover{color:var(--text);background:var(--thin);border-radius:5px}
+.sheet-record .lang-origin{display:block;line-height:1.4;margin:0 0 4px}
+.sheet-record .lang-origin small{font-size:14px;color:var(--soft)}
+.sheet-record .pair>*{min-width:0;overflow-wrap:anywhere}
+.sheet-record .pair .sheet-tool[aria-label*="ячейку"],.sheet-record .pair .sheet-tool[aria-label$="ОЗ"],.stack-count button.sheet-tool{min-width:30px;font-size:21px;justify-content:center}
+.sheet-record .stack-count,.xp-step,.tracker-row,.death-ticks,.wallet-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sheet-record .stack-count{justify-content:flex-end;gap:1px}
+.sheet-record .record-xp .xp-step{display:inline-flex;gap:3px;margin:0}
+.sheet-record .xp-step label{display:block;margin:0}
+.sheet-record .xp-step input,.sheet-record .xp-step .secondary{font-size:16px;min-height:32px;height:32px;line-height:1;padding:3px 6px;margin:0}
+.sheet-record .xp-step input{width:75px}
+.sheet-record .xp-step .secondary{width:34px;justify-content:center}
+.sheet-record .combat-trackers{margin:12px 0;padding-top:10px;border-top:1px solid var(--thin)}
+.sheet-record .tracker-row,.sheet-record .death-ticks{gap:9px;min-height:34px}
+.sheet-record .death-ticks>span{min-width:10ch}
+.sheet-record .tracker-row input[type=checkbox],.sheet-record .death-ticks input{width:19px;height:19px;margin:0;accent-color:var(--metal)}
+.sheet-record .tracker-row input[type=number]{width:70px}
+.conditions-grid,.wallet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:4px 8px;align-items:center}
+.wallet-grid{grid-template-columns:repeat(auto-fit,minmax(min(78px,100%),1fr))}
+.sheet-record .wallet-actions{margin-top:14px}
+.wallet-actions input,.wallet-actions select{flex:1;min-width:64px;width:auto}
+.wallet-actions .secondary{font-size:20px;padding:5px 12px}
+.sheet-record .tracker-save{font-size:16px;padding:7px 12px;margin:10px 0}
+.sheet-record .loadout{margin-top:14px}
+.sheet-record .loadout h3{margin:0}
+.loadout .weapon-set{border-left:2px solid var(--thin);padding-left:6px;margin:6px 0}
+.loadout .weapon-set.equipped{border-color:var(--metal);background:var(--thin)}
+.sheet-record .notebook summary{overflow-wrap:anywhere}
+#dialog:has(.cart-view){width:min(750px,95vw);padding:clamp(16px,3vw,26px)}
+#dialog:has(#languageList){width:min(580px,94vw)}
+#dialog .cart-view .pick-list{max-height:34dvh}
+#dialog .cart-view .pick-list .link,#dialog .cart-picks .link{margin:0}
+#dialog .cart-info:empty{display:none}
+#dialog .cart-info,#dialog .cart-picks{overflow:auto;max-height:24dvh;scrollbar-width:thin}
+#dialog .cart-picks{margin-top:10px}
+#dialog .cart-view .toolbar>*{min-width:0}
+#dialog [data-form=quick] label{min-width:0;overflow-wrap:anywhere}
+#dialog [data-form=quick] details{margin:14px 0}
+#dialog [data-form=quick] .build-options{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}
+#dialog #languageList h3{display:none}
+#dialog .cart-view .toolbar{margin-bottom:10px}
+@media(max-width:600px){
+  .sheet-record .profile-header .record-xp progress{display:none}
+  .sheet-record .profile-header .record-xp{gap:5px}
+  .sheet-record .xp-step input{width:67px}
+  .sheet-record .sheet-tool{min-height:34px}
+  .sheet-record .stack-count{max-width:110px}
+  .sheet-record .wallet-actions input,.sheet-record .wallet-actions select{font-size:16px;padding:4px}
+  .sheet-record .wallet-actions .secondary{width:33px;padding:4px}
+  #dialog .cart-view .toolbar{display:grid;grid-template-columns:minmax(0,1fr)}
+  #dialog .cart-view .pick-list>div{grid-template-columns:minmax(0,1fr) auto}
+  #dialog .cart-view .pick-list>div small{display:none}
+}
+.sheet-record .lv-step,.sheet-record .feature-row .sheet-tool,.sheet-record .spell-grid .sheet-tool[data-do$=Power]{min-height:32px;min-width:32px;justify-content:center;font-size:20px}
+.sheet-record .origin-grid .field-edit:not(.lv-step){flex-wrap:wrap;gap:2px;max-width:100%;overflow-wrap:normal}
+.sheet-record .origin-grid .field-edit:not(.lv-step) ccl-icon{flex:none}
+@media(max-width:480px){
+  .sheet-record .origin-grid .body:first-child .detail-field{grid-template-columns:minmax(102px,34%) minmax(0,1fr)}
+  .sheet-record .origin-grid .field-edit:not(.lv-step) ccl-icon{display:none}
+}
+@media(max-width:355px){
+  .sheet-record .origin-grid .body:first-child .detail-field{grid-template-columns:1fr}
+}

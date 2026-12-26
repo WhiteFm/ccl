@@ -71,7 +71,7 @@ def _build(data, species):
                 "multiclassSkills": {}, "increases": {}, "feats": {}, "spells": [], "items": []}
     b = data["build"]
     optional = {"fightingStyles", "expertise", "metamagic", "maneuvers"}
-    _require(isinstance(b, dict) and b.keys() - optional - {"hpRolls", "wornArmorId", "scholar", "languages", "terrain", "starMap"} == BUILD_KEYS, "Проверьте состав данных развития.")
+    _require(isinstance(b, dict) and b.keys() - optional - {"hpRolls", "wornArmorId", "scholar", "languages", "languageChoices", "terrain", "starMap"} == BUILD_KEYS, "Проверьте состав данных развития.")
     _require(all(isinstance(b.get(key, []), list) for key in optional), "Проверьте списки выбранных умений.")
     for key in ("levels", "subclasses", "multiclassSkills", "increases", "feats"):
         _require(isinstance(b[key], dict), "Проверьте параметры классов и развития.")
@@ -208,16 +208,40 @@ def _other_skills(b, known, extra_count, warnings):
         warnings.append("Остались владения от черты. Выберите навыки или отметьте инструменты в заметках.")
 
 
-def _languages(picks, advice):
-    # Character Rules pc_02. Special languages from class features are separate.
+def _languages(b):
+    """Character Rules pc_02 and class features, keyed by class level, including multiclass."""
     catalog = RULES["languages"]
-    choices = {k for k, lang in catalog.items() if lang["category"] == "standard" and not lang["initial"]}
+    levels = b["levels"]
+    sources = {"lang_common": "pc_02"}
+    if "druid" in levels:
+        sources["lang_druidic"] = "cf_cls_druid_01_01"
+    slots = {}
+    if "rogue" in levels:
+        sources["lang_thieves_cant"] = "cf_cls_rogue_01_03"
+        slots["rogue"] = ("cf_cls_rogue_01_03", 1)
+    if levels.get("ranger", 0) >= 2:
+        slots["ranger"] = ("cf_cls_ranger_02_01", 2)
+
+    picks = b.get("languages", [])
+    additional = b.get("languageChoices", {})
+    _require(isinstance(additional, dict) and additional.keys() <= slots.keys(),
+             "Проверьте источники дополнительных языков и уровни классов.")
     _require(isinstance(picks, list) and len(picks) <= 2
-             and all(isinstance(k, str) and k in choices for k in picks) and len(set(picks)) == len(picks),
+             and all(isinstance(k, str) and k in catalog and catalog[k]["category"] == "standard"
+                     and not catalog[k]["initial"] for k in picks) and len(set(picks)) == len(picks),
              "Выберите до двух разных стандартных языков помимо Общего.")
-    if len(picks) < 2:
-        advice.append(f"Языки — ещё можно выбрать {2 - len(picks)}.")
-    return [k for k, lang in catalog.items() if lang["initial"]] + picks
+    sources.update(dict.fromkeys(picks, "pc_02"))
+    remaining = 2 - len(picks)
+    for cls, (source, count) in slots.items():
+        chosen = additional.get(cls, [])
+        _require(isinstance(chosen, list) and len(chosen) <= count,
+                 "Превышено число дополнительных языков или указан неверный формат.")
+        for key in chosen:
+            _require(isinstance(key, str) and key in catalog and key not in sources,
+                     "Выберите дополнительные языки из списка без повторения уже известных.")
+            sources[key] = source
+        remaining += count - len(chosen)
+    return sources, remaining
 
 
 def _class_choices(b, advice):
@@ -512,6 +536,11 @@ def calculate(data):
     else:
         _require(data["armorId"] in cls["armor"], "Этот вариант защиты недоступен для класса в конструкторе.")
         origins = [bg["featId"]]
+    sources, remaining = _languages(b)
+    extra.update(languageSources=sources, languageRemaining=remaining)
+    # Older builds without a languages field retain their original optional-list semantics.
+    if "build" not in data or "languages" in b or "languageChoices" in b or len(sources) > 1 or remaining > 2:
+        extra["languages"] = list(sources)
     all_feats = origins + features
     passive = [RULES["originFeats"].get(k, {}) for k in all_feats]
     if "build" in data:
@@ -520,8 +549,8 @@ def calculate(data):
         _other_skills(b, proficient, count, advice)
         extra.update(_training(b, proficient, features, advice))
         extra.update(_class_choices(b, advice))
-        if "languages" in b:
-            extra["languages"] = _languages(b["languages"], advice)
+        if "languages" in extra and remaining:
+            advice.append(f"Языки — ещё можно выбрать {remaining}.")
         if not b["speciesSkill"] and set(species["skillOptions"]) - set(proficient):
             warnings.append("Выберите навык вида.")
         for key in levels:

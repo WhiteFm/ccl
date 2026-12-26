@@ -2,7 +2,12 @@ import {books,loadBooks,legal,catalog,results,article,localDialog,clearNotes,rea
 import {newBuild,upgrade,setSpecies,changePrimary,addLevel,undoLevel,choicesChanged,findItems} from './advancement.js'
 import {treasurePage,mountTreasure} from './treasure.js'
 import {adaptPlay} from './play.js'
-import {playPanel,readPlay} from './session.js'
+import {setPortraitUser} from './portrait.js'
+import {editable,editor,applyCommand} from './controls.js'
+import {reconcileGear} from './sheetState.js'
+import {chooser} from './chooser.js'
+import {languageOptions} from './advancement.js'
+import {playPanel,readPlay,handleTrackerInput,handleWalletAction,refreshTrackers} from './session.js'
 import {R,initRules,demo,presets,demoNote,short,title,template,esc,recommend,bonusOptions} from './model.js'
 import {icon} from './icons.js'
 import {header,home,quick,auth,library,cardList,rulesPage} from './pages.js'
@@ -95,6 +100,7 @@ function setItem(kind,id,take){
   const bag=draft.build[kind]
   if(take)bag.push(kind==='items'?{id,qty:1,attuned:false}:id)
   else draft.build[kind]=bag.filter(it=>(it.id||it)!==id)
+  if(kind==='items'&&!take)reconcileGear(draft)
   if(kind==='spells'&&!take)draft.play.prepared=draft.play.prepared.filter(k=>k!==id)
   changed=true
   const next=take?document.activeElement?.closest('[data-act="take"]')?.parentElement:null
@@ -157,6 +163,7 @@ async function route(){
     if(lastOwner!==fresh.user?.id)clearNotes()
     lastOwner=fresh.user?.id
     session=fresh
+    setPortraitUser(session.user)
     initRules(session.rules)
     let html
     if(page==='treasure')html=treasurePage()
@@ -176,7 +183,13 @@ async function route(){
         if(!demo&&editing.ownerId!==session.user?.id)throw Error('Карточку может изменить только владелец.')
         if(editing.status==='submitted')throw Error('Сначала отзовите заявку.')
         draft=upgrade(structuredClone(editing.data))
-        if(['3','4','5'].includes(section))step=Number(section)
+        if(['0','1','2','3','4','5'].includes(section))step=Number(section)
+        if(step===4&&pane==='raise'&&Object.keys(draft.build.levels).length===1&&draft.build.levelOrder.length<20){
+          addLevel(draft,draft.classId);changed=true
+        }
+        if(step===4&&pane==='lower'&&draft.build.levelOrder.length>1&&confirm('Убрать последний уровень и его выборы в редакторе? Для записи потребуется сохранить изменения.')){
+          undoLevel(draft);changed=true
+        }
         if(step===5 && ['items','spells'].includes(pane))packView=pane
       }else{
         draft=newBuild(template(page==='preset'&&presets[id]?id:0))
@@ -189,7 +202,10 @@ async function route(){
           }
         }
       }
-      html=builder(draft,step,editing,calculate(draft,R),'',packView)
+      let stats=null
+      problem=''
+      try{stats=calculate(draft,R)}catch(err){problem=err.message}
+      html=builder(draft,step,editing,stats,problem,packView)
     }else if(page==='card'){
       const result=await request('/characters/'+id)
       if(current!==routeId)return
@@ -210,7 +226,7 @@ async function route(){
   }
   scrollTo(0,0)
   main.focus({preventScroll:true})
-  if(page==='edit' && section==='3') $('#notes')?.focus()
+  if(page==='edit' && section==='3') $('.skill-options button')?.focus({preventScroll:true})
 }
 function filterLibrary(){
   const q=$('#query').value.trim().toLowerCase(), status=$('#filter')?.value
@@ -288,10 +304,64 @@ function showArticle(){
   dialog.scrollTop=item.scroll
   dialog.querySelector('button.close')?.focus({preventScroll:true})
 }
-dialog.addEventListener('close',()=>{articles.length=0})
+dialog.addEventListener('close',()=>{articles.length=0;quickDraft=cart=quickCard=null})
+let quickDraft=null,cart=null,quickCard=null
+function requireClean(){
+  if(changed)throw Error('Сначала сохраните игровые показатели.')
+}
+async function keepTab(d,c){
+  const destination=tab,y=scrollY
+  const opened=Array.from(main.querySelectorAll('details')).map(el=>el.open)
+  await persist(d,c)
+  if(details?.card.id!==c.id)return
+  tab=destination;updateTab()
+  main.querySelectorAll('details').forEach((el,i)=>{if(opened[i])el.open=true})
+  scrollTo(0,y)
+}
+async function sheetAction(b){
+  const {do:cmd,key}=b.dataset,c=details?.card
+  const d=editable(c,session.user,demo)
+  if(cmd==='hpPlus'||cmd==='hpMinus'){
+    const f=$('#playForm'),input=f.querySelector('[name=current]')
+    if(cmd==='hpPlus')input.stepUp()
+    else input.stepDown()
+    input.dispatchEvent(new Event('input',{bubbles:true}))
+    f.closest('details').open=true
+    input.focus({preventScroll:true})
+    return
+  }
+  requireClean()
+  if(cmd==='items'||cmd==='spells'){
+    cart=chooser(d,calculate(d,R),cmd)
+    quickCard=c
+    modal(cart.html)
+    return
+  }
+  const content=editor(d,cmd,key)
+  if(content){
+    quickDraft=d;quickCard=c
+    modal(content)
+  }else if(applyCommand(d,cmd,key))await keepTab(d,c)
+}
+async function saveQuick(form,data,verb){
+  requireClean()
+  const {do:cmd,key}=form.dataset,c=details?.card
+  const fresh=editable(c,session.user,demo)
+  if(cmd!=='xp'&&quickCard!==c)throw Error('Откройте редактирование заново.')
+  const d=cmd==='cart'?cart.apply(data):cmd==='languages'?quickDraft:fresh
+  if(cmd!=='cart'&&cmd!=='languages'&&!applyCommand(d,cmd,key,data,verb))return
+  await keepTab(d,c)
+}
+
 async function act(b){
   const {act:a,index,value}=b.dataset
+  if(cart&&dialog.open&&dialog.contains(b)){
+    if(a==='take'||a==='cart-minus')return cart.update(b)
+    if(a==='article')return cart.inspect(b)
+  }
   switch(a){
+  case 'sheet':return sheetAction(b)
+  case 'wallet-add':case 'wallet-spend':handleWalletAction(b);changed=true;break
   case 'article':
     if(!dialog.open)articles.length=0
     if(articles.length)articles.at(-1).scroll=dialog.scrollTop
@@ -321,6 +391,7 @@ async function act(b){
     if(!f.reportValidity())return
     const d=readPlay(details.card.data,new FormData(f),a)
     f.parentElement.innerHTML=playPanel(d,calculate(d,R),false)
+    refreshTrackers(d,calculate(d,R))
     $('#restNote').textContent='Отдых учтён. Сохраните показатели.'
     changed=true
     break
@@ -339,6 +410,7 @@ async function act(b){
     case 'logout':
       if(changed&&!confirm('Выйти без сохранения изменений?'))return
       await request('/logout','POST',{})
+      setPortraitUser(null)
       clearNotes()
       changed=false; navigate('#home'); break
     case 'refresh':await route();break
@@ -360,11 +432,13 @@ async function act(b){
     case 'import':importDialog();break
   }
 }
-async function send(form){
+async function send(form,submitter){
   const data=new FormData(form), kind=form.dataset.form
+  if(kind==='quick')return saveQuick(form,data,submitter?.value)
   if(kind==='play'){
     const c=details.card
     const next=readPlay(c.data,data)
+    if(!form.contains(submitter)&&submitter)return keepTab(next,c)
     const destination=tab===3||tab===4?tab:1
     await persist(next,c)
     if(details?.card.id!==c.id)return
@@ -387,6 +461,7 @@ async function send(form){
   if(kind==='register'&&data.get('password')!==data.get('repeat'))throw Error('Пароли не совпадают.')
   await request('/'+kind,'POST',{username:data.get('username'),password:data.get('password')})
   session=await request('/session')
+  setPortraitUser(session.user)
   nav()
   dialog.close()
   if(pendingSave){pendingSave=false;await save()}
@@ -405,10 +480,11 @@ document.addEventListener('click',ev=>{
     $('.burger')?.setAttribute('aria-expanded','false')
   }
 })
-document.addEventListener('submit',ev=>{ev.preventDefault();run(()=>send(ev.target))})
+document.addEventListener('submit',ev=>{ev.preventDefault();run(()=>send(ev.target,ev.submitter))})
 dialog.addEventListener('cancel',()=>pendingSave=false)
 document.addEventListener('input',({target:t})=>{
-  if(t.closest('#playForm'))changed=true
+  if(t.form?.id==='playForm'){changed=true;handleTrackerInput(t)}
+  if(t.dataset.find&&t.type==='search'&&cart&&dialog.contains(t))return cart.search()
   if(t.id==='bookSearch')bookSearch()
   if(t.dataset.find&&t.type==='search')searchPack(t.dataset.find)
   if(t.id==='query')filterLibrary()
@@ -419,6 +495,15 @@ document.addEventListener('input',({target:t})=>{
   }
 })
 document.addEventListener('change',({target:t})=>{
+  if(cart&&dialog.contains(t)&&t.dataset.find)return t.tagName==='SELECT'?cart.search():undefined
+  if(quickDraft&&t.closest('#languageList')&&t.dataset.build){
+    try{
+      choicesChanged(quickDraft,t)
+      $('#languageList').innerHTML=languageOptions(quickDraft)
+      $('#languageList [data-class="'+t.dataset.class+'"][data-pos="'+t.dataset.pos+'"]')?.focus({preventScroll:true})
+    }catch(err){report(err)}
+    return
+  }
   if(t.id==='category')return bookSearch()
   if(t.dataset.find)return t.tagName==='SELECT' ? searchPack(t.dataset.find) : undefined
   if(t.dataset.build){

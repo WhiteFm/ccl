@@ -1,3 +1,10 @@
+import {validateSheet} from './sheetState.js'
+
+const optional=['hitDiceSpent','heroicInspiration','deathSaves','conditions','exhaustion','wallet','sheet']
+const coinValues={gp:100,cp:1,sp:10,ep:50,pp:1000}
+const maxCoins=999999999
+const conditionIds=books=>Object.keys(books.terms).filter(id=>
+  id!=='exhaustion'&&books.terms[id].canonicalId?.startsWith('condition.'))
 const resources={
   barbarian:{rage_uses:['Ярость',1]},
   fighter:{second_wind:['Второе дыхание',1],action_surge:['Всплеск действий',-1],indomitable:['Упорный',0]},
@@ -26,9 +33,30 @@ function validatePlay(data,s,books){
   const valid=(ok,reason='Неверный формат игровых показателей.')=>{if(!ok)throw Error(reason)}
   const required=Object.keys(emptyPlay())
   valid(data.build&&record(p)&&required.every(key=>Object.hasOwn(p,key))&&
-    Object.keys(p).every(key=>key==='hitDiceSpent'||required.includes(key)))
+    Object.keys(p).every(key=>optional.includes(key)||required.includes(key)))
   const num=(n,max)=>valid(Number.isInteger(n)&&n>=0&&n<=max,`Допустимо целое значение от 0 до ${max}.`)
   num(p.xp,999999999);num(p.damage,s.hp);num(p.tempHp,9999);num(p.pactSpent,s.pact.count)
+  const exact=(obj,keys)=>record(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k))
+  if(Object.hasOwn(p,'heroicInspiration'))valid(typeof p.heroicInspiration==='boolean','Отметьте наличие героического вдохновения.')
+  if(Object.hasOwn(p,'deathSaves')){
+    valid(exact(p.deathSaves,['successes','failures']),'Укажите успехи и провалы спасбросков от смерти.')
+    const {successes,failures}=p.deathSaves
+    num(successes,3);num(failures,3)
+    valid(successes!==3||failures!==3,'Нельзя одновременно набрать три успеха и три провала.')
+    valid(!successes&&!failures||p.damage===s.hp,'Спасброски от смерти отмечаются при 0 ОЗ.')
+  }
+  if(Object.hasOwn(p,'exhaustion'))num(p.exhaustion,6)
+  if(Object.hasOwn(p,'conditions')){
+    const available=conditionIds(books)
+    valid(Array.isArray(p.conditions)&&p.conditions.length<=available.length&&
+      p.conditions.every(id=>available.includes(id))&&new Set(p.conditions).size===p.conditions.length,
+      'Выберите состояния из справочника без повторений.')
+  }
+  if(Object.hasOwn(p,'wallet')){
+    valid(exact(p.wallet,Object.keys(coinValues)),'В кошельке должны быть указаны все пять видов монет.')
+    for(const n of Object.values(p.wallet))num(n,maxCoins)
+  }
+  if(Object.hasOwn(p,'sheet'))validateSheet(p.sheet,data.build.items)
   valid(Array.isArray(p.slots)&&p.slots.length===9)
   p.slots.forEach((v,i)=>num(v,s.slots[i]))
   if(Object.hasOwn(p,'hitDiceSpent')){
@@ -53,6 +81,7 @@ function adaptPlay(d,s,books){
   if(!d.play)return
   const p=d.play
   p.damage=Math.min(s.hp,p.damage)
+  if(p.damage<s.hp)delete p.deathSaves
   p.slots=p.slots.map((v,i)=>Math.min(v,s.slots[i]))
   p.pactSpent=Math.min(p.pactSpent,s.pact.count)
   if(p.hitDiceSpent){
@@ -71,6 +100,9 @@ function rest(d,s,books,long){
   if(long){
     p.damage=0;p.tempHp=0;p.slots.fill(0);p.uses={}
     delete p.hitDiceSpent
+    delete p.deathSaves
+    if(p.exhaustion>0)p.exhaustion--
+    if(d.speciesId==='human')p.heroicInspiration=true
   }else{
     for(const [key,r] of Object.entries(resourceList(d,s,books))){
       if(r.short&&p.uses[key])p.uses[key]=r.short===-1?0:Math.max(0,p.uses[key]-r.short)
@@ -78,4 +110,4 @@ function rest(d,s,books,long){
   }
 }
 
-export { emptyPlay,validatePlay,resourceList,rest,adaptPlay }
+export { emptyPlay,validatePlay,resourceList,rest,adaptPlay,coinValues,maxCoins,conditionIds }

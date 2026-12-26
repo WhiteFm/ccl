@@ -1,6 +1,8 @@
 import {icon} from './icons.js'
 import {R,short,sign,esc} from './model.js'
 import {books,ref,rich,circle} from './knowledge.js'
+import {languagePlan,reconcileLanguages} from './demo.js'
+import {reconcileGear} from './sheetState.js'
 import {emptyPlay} from './play.js'
 
 const total=d=>d.build.levelOrder.length
@@ -15,7 +17,7 @@ const sizeNames={small:'Маленький',medium:'Средний'}
 const selected=(a,b)=>a===b?' selected':''
 const options=(ids,dict,current)=>ids.map(k=>`<option value="${esc(k)}"${selected(k,current)}>${esc(dict[k].name||dict[k])}</option>`).join('')
 const skillName = key=>R.skills[key].name
-const fieldIcons={languages:18,subclass:60,originFeat:63,feat:63,expertise:64,mcSkill:64,speciesSkill:64,extraSkill:64,wornArmor:73}
+const fieldIcons={languages:18,languageChoice:18,subclass:60,originFeat:63,feat:63,expertise:64,mcSkill:64,speciesSkill:64,extraSkill:64,wornArmor:73}
 const select=(title,field,inner,other='')=>`<label>${fieldIcons[field]?icon(fieldIcons[field],20)+' ':''}${title}<select data-build="${field}" ${other}>${inner}</select></label>`
 function newBuild(d){
   d.build={levels:{[d.classId]:1},levelOrder:[d.classId],subclasses:{},lineage:'',size:'medium',spellAbility:'',speciesSkill:'',originFeat:'',languages:[],extraSkills:[],multiclassSkills:{},increases:{},feats:{},spells:[],items:[]}
@@ -44,6 +46,8 @@ function changePrimary(d,previous){
   const play=d.play
   newBuild(d)
   d.play=play
+  d.build.languages=b.languages||[]
+  reconcileLanguages(d)
 }
 function speciesOptions(d){
   const sp=R.species[d.speciesId],bg=R.backgrounds[d.backgroundId],b=d.build
@@ -56,12 +60,18 @@ function speciesOptions(d){
     ${line?`<p>${rich(line.description)}</p>`:''}
     ${b.originFeat?`<p>${rich(R.originFeats[b.originFeat].description)}</p>`:''}`
 }
+function languageSource(key){
+  return ({creation:'Создание',rogue:'Плут',ranger:'Следопыт',pc_02:'Создание',cf_cls_rogue_01_03:'Плут',cf_cls_ranger_02_01:'Следопыт',cf_cls_druid_01_01:'Друид'})[key]||books.features[key]?.name||'Умение'
+}
 function languageOptions(d){
-  const values=d.build.languages||[]
-  const ids=Object.keys(R.languages).filter(k=>R.languages[k].category==='standard'&&!R.languages[k].initial)
-  return `<h3>Языки</h3><small>Общий уже есть. Остальные языки от умений укажите в заметках.</small>
-    <div class="build-options">${[0,1].map(i=>select('Язык '+(i+1),'languages','<option value="">Не выбран</option>'+
-      options(ids.filter(k=>values[i]===k||!values.includes(k)),R.languages,values[i]),`data-pos="${i}"`)).join('')}</div>`
+  const plan=languagePlan(d,R)
+  const automatic=plan.automatic.map(v=>ref('languages',v.id)+' · '+languageSource(v.source)).join(', ')
+  return `<h3>Языки</h3><p class="automatic-languages">Автоматически — ${automatic}</p>
+    <div class="build-options">${plan.choices.map(c=>Array.from({length:c.count},(_,i)=>{
+      const ids=c.options.filter(k=>c.selected[i]===k||!c.selected.includes(k))
+      return select(languageSource(c.key)+(c.count>1?' · язык '+(i+1):' · ещё один язык'),c.key==='creation'?'languages':'languageChoice',
+        '<option value="">Не выбран</option>'+options(ids,R.languages,c.selected[i]),`data-pos="${i}" data-class="${c.key}"`)
+    }).join('')).join('')}</div>`
 }
 function skillRows(d){
   const b=d.build,sp=R.species[d.speciesId]
@@ -160,6 +170,7 @@ function growth(d,s){
     ${Object.keys(b.levels).length>1?`<small>Порядок · ${b.levelOrder.map(k=>R.classes[k].name).join(' → ')}</small>`:''}
     ${slots.length?'<h3>Черты и повышения</h3>'+slots.map(slot=>levelChoice(b,...slot)).join(''):''}
     ${skillRows(d)}${trainingOptions(d,s)}
+    ${languagePlan(d,R).choices.length>1||d.build.levels.druid?languageOptions(d):''}
     <details class="hint" data-keep="features"><summary>Полученные умения</summary>${Object.keys(b.levels).map(id=>featurePanel(d,id)).join('')}</details>
     ${s?.warnings?.length?`<p class="warn">${esc(s.warnings.join(' '))}</p>`:''}`
 }
@@ -168,6 +179,7 @@ function addLevel(d,id){
   if(total(d)>=20)throw Error('У персонажа уже 20 уровней.')
   if(!R.classes[id])throw Error('Выберите класс.')
   b.levelOrder.push(id);b.levels[id]=(b.levels[id]||0)+1
+  reconcileLanguages(d)
 }
 function undoLevel(d){
   const b=d.build
@@ -180,6 +192,7 @@ function undoLevel(d){
   }
   if(!b.levels[id]){delete b.levels[id];delete b.multiclassSkills[id]}
   delete b.increases[slot];delete b.feats[slot]
+  reconcileLanguages(d)
 }
 
 
@@ -211,6 +224,13 @@ function choicesChanged(d,t){
       else delete b.increases[slot]
       break
     }
+    case 'languageChoice':{
+      const extra=b.languageChoices??={},list=extra[cls]??=[]
+      if(value)list.splice(Number(pos),1,value);else list.splice(Number(pos),1)
+      if(!list.length)delete extra[cls]
+      if(!Object.keys(extra).length)delete b.languageChoices
+      break
+    }
     case 'languages':case 'metamagic':case 'maneuvers':case 'fightingStyles':case 'expertise':{
       const list=b[field]??=[]
       if(value)list.splice(Number(pos),1,value);else list.splice(Number(pos),1)
@@ -222,7 +242,7 @@ function choicesChanged(d,t){
       break
     }
     case 'attune':b.items[Number(pos)].attuned=t.checked;break
-    case 'qty':b.items[Number(pos)].qty=Number(value);break
+    case 'qty':b.items[Number(pos)].qty=Number(value);if(Number(value)>=1)reconcileGear(d);break
     case 'originFeat':b.originFeat=value;break
     case 'wornArmor':
       if(value)b.wornArmorId=value
@@ -263,10 +283,13 @@ function picker(d,s,kind){
     <option value="">${spells?'Все круги':'Все категории'}</option>${filters.map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
     <div id="results-${kind}">${findItems(d,s,kind,'')}</div>`
 }
-function outfit(d,content){
+function outfit(d,content,edit=null){
+  const sheet=d.play?.sheet
+  const names=Object.fromEntries(Object.entries(sheet?.gear||{}).map(([slot,id])=>[slot,books.items[id]?.name||sheet.items?.find(v=>v.id===id)?.name||'']))
+  const slots=edit===null?'':`data-worn="${esc(JSON.stringify(names))}" ${edit?'data-edit':''}`
   const protection=R.armor[d.build?.wornArmorId||d.armorId]
-  return `<ccl-equipment data-class="${esc(d.classId)}" data-protection="${esc(protection.name)}"
-    data-count="${d.build?.items?.length||0}" ${protection.category!=='none'?'data-armor':''}></ccl-equipment>
+  return `<ccl-equipment ${slots} data-class="${esc(d.classId)}" data-protection="${esc(protection.name)}"
+    data-count="${(d.build?.items?.length||0)+(sheet?.items?.length||0)}" ${protection.category!=='none'?'data-armor':''}></ccl-equipment>
     <div class="protection">${content}</div>`
 }
 function protectionControls(d,s){
@@ -330,4 +353,4 @@ function gainSummary(d){
     ${b.originFeat?`<p>${esc(R.originFeats[b.originFeat].name)}. ${rich(R.originFeats[b.originFeat].description)}</p>`:''}`
 }
 
-export { total,newBuild,upgrade,setSpecies,changePrimary,speciesOptions,languageOptions,skillRows,growth,addLevel,undoLevel,choicesChanged,findItems,outfit,pack,magicBook,inventory,gainSummary }
+export { languageSource,picker,total,newBuild,upgrade,setSpecies,changePrimary,speciesOptions,languageOptions,skillRows,growth,addLevel,undoLevel,choicesChanged,findItems,outfit,pack,magicBook,inventory,gainSummary }
