@@ -23,23 +23,20 @@ function home(){
   return `<section class="hero"><div class="wrap"><div class="welcome">
     <div class="eyebrow"><i></i>Dungeons &amp; Dragons &nbsp;·&nbsp; 2024</div>
     <h1>Мастерская<br><em>персонажей</em></h1>
-    <p>Выберите класс, вид и предысторию. Мы рассчитаем характеристики, навыки и защиту вашего героя.</p>
     <div class="actions"><a class="btn primary" href="#new">${icon(7,28)} Создать персонажа</a>
-    <a class="btn secondary" href="#mine">${icon(8,28)} Мои персонажи</a></div>
+    <a class="btn secondary mobile-mine" href="#mine">${icon(8,28)} Мои персонажи</a></div>
   </div>
-    <div class="class-start"><div class="row"><h2>${icon(59,28)} Начать с класса</h2><i class="rule"></i></div>
+    <details class="class-start" ${matchMedia("(min-width:681px)").matches?"open":""}><summary>${icon(59,28)} Начать с класса <small>12</small></summary>
       <div class="class-links">${Object.entries(R.classes).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ru')).map(([id,c])=>
-        `<a href="#new/${id}"><span>${c.name}</span><small>к${c.hitDie}</small>${icon('right',15)}</a>`).join('')}</div>
-      <small>Число рядом с классом обозначает кость хитов.</small>
-    </div>
+        `<a href="#new/${id}"><span>${c.name}</span><small title="Кость хитов" aria-label="Кость хитов к${c.hitDie}">к${c.hitDie}</small></a>`).join('')}</div>
+    </details>
   </div><span class="seal" aria-hidden="true"></span></section>
   <section class="wrap starter">
-    <div class="row"><h2>${icon(9,28)} Быстрый старт</h2><i class="rule"></i><div class="actions tight">
+    <div class="row"><h2>${icon(9,28)} Готовые персонажи</h2><i class="rule"></i><div class="actions tight">
     <button class="square" data-act="prev" aria-label="Предыдущие герои">${icon('left')}</button>
     <button class="square" data-act="next" aria-label="Следующие герои">${icon('right')}</button></div></div>
-    <p>Выберите готового героя и измените его под себя.</p>
     <div id="presets" class="cards" aria-live="polite">${quick(0)}</div>
-    ${demo?notice(demoNote):''}
+    ${demo?'<p class="demo-caption">Демо · Герои хранятся в этом браузере. Вход и модерация доступны на сервере Flask.</p>':''}
   </section>`
 }
 function quick(start){
@@ -69,12 +66,12 @@ const importButton='<button type="button" class="secondary" data-act="import">'+
 const exportButton='<button type="button" class="secondary" data-act="export">'+icon(37)+' Скачать JSON</button>'
 const newButton=`<a class="btn primary" href="#new">${icon('plus')} Создать персонажа</a>`
 function library(queue,list,guest=false){
-  const sub=queue?'Откройте карточку, проверьте расчёты и оставьте решение.':demo?demoNote:'Карточки героев и история их проверки.'
+  const sub=demo?'Сохранено в этом браузере':''
   const filters=Object.entries(statusNames).filter(([k])=>!queue||k!=='draft')
   return `<div class="wrap page">
     ${heading(queue?'Модерация':'Мои персонажи',sub,queue?'':`${guest?'':importButton}${newButton}`)}
-    ${guest ? `<div class="panel empty">${icon('book',42)}<h2>Войдите в свою библиотеку</h2>
-      <p>Здесь появятся сохранённые герои. После входа можно также импортировать файл JSON.</p>
+    ${guest ? `<div class="panel empty">${icon('book',42)}<h2>Войдите в CCL</h2>
+      <p>Войдите, чтобы открыть героев или импортировать JSON.</p>
       <div class="actions"><button class="primary" data-act="login">${icon(11)} Войти</button><button class="secondary" data-act="register">${icon(12)} Регистрация</button></div></div>` :
     `${list.warning?notice(esc(list.warning)):''}
     <div class="toolbar">

@@ -59,7 +59,7 @@ function speciesOptions(d){
 function languageOptions(d){
   const values=d.build.languages||[]
   const ids=Object.keys(R.languages).filter(k=>R.languages[k].category==='standard'&&!R.languages[k].initial)
-  return `<h3>Языки</h3><small>Общий доступен всем. Выберите ещё два стандартных языка. Дополнительные языки от умений укажите в заметках.</small>
+  return `<h3>Языки</h3><small>Общий уже есть. Остальные языки от умений укажите в заметках.</small>
     <div class="build-options">${[0,1].map(i=>select('Язык '+(i+1),'languages','<option value="">Не выбран</option>'+
       options(ids.filter(k=>values[i]===k||!values.includes(k)),R.languages,values[i]),`data-pos="${i}"`)).join('')}</div>`
 }
@@ -136,12 +136,13 @@ function trainingOptions(d,s){
 function growth(d,s){
   const b=d.build,n=total(d),slots=featSlots(b)
   const row=books.classes.advancement[n-1]
-  return `<h3>${n}-й уровень · ${sign(row.pb)} к освоенным проверкам</h3>
-    <p>Порог опыта — ${row.xp}. Прибавку ОЗ можно взять по классу или определить броском. Уровень можно назначить за этап истории без набора опыта.</p>
+  return `<h3>${n}-й уровень · Мастерство ${sign(row.pb)}</h3>
+    <details class="hint"><summary>Опыт и здоровье</summary>
+      <p>Порог опыта · ${row.xp}. Уровень можно назначить за этап истории. Прибавку ОЗ можно взять по классу или определить броском.</p></details>
     ${Object.entries(b.levels).map(([id,count])=>{
       const c=R.classes[id],opts=books.classes[id].subclasses
       return `<div class="level-line"><div><b>${ref('classes',id)} · ${count}</b><small>За уровень +${c.hitDie/2+1} ОЗ и модификатор Телосложения</small></div>
-      ${n<20?`<button class="secondary" data-act="level" data-id="${id}">${icon(56)} Уровень</button>`:''}</div>
+      ${n<20?`<button class="secondary" data-act="level" data-id="${id}">${icon(56)} +1 уровень</button>`:''}</div>
       ${count>=3?select('Подкласс','subclass','<option value="">Выберите подкласс</option>'+options(Object.keys(opts),opts,b.subclasses[id]),`data-class="${id}"`):''}`
     }).join('')}
     ${circleOptions(b)}
@@ -156,9 +157,10 @@ function growth(d,s){
         const c=R.classes[id],lv=i+2
         return `<label>${lv} ур. · ${c.name} · к${c.hitDie}<input type="number" min="1" max="${c.hitDie}" data-build="hpRoll" data-pos="${lv}" value="${b.hpRolls?.[lv]??''}" placeholder="${c.hitDie/2+1}"></label>`
       }).join('')}</div></details>`:''}
-    <small>Порядок · ${b.levelOrder.map(k=>R.classes[k].name).join(' → ')}</small>
+    ${Object.keys(b.levels).length>1?`<small>Порядок · ${b.levelOrder.map(k=>R.classes[k].name).join(' → ')}</small>`:''}
     ${slots.length?'<h3>Черты и повышения</h3>'+slots.map(slot=>levelChoice(b,...slot)).join(''):''}
-    ${skillRows(d)}${trainingOptions(d,s)}<h3>Полученные умения</h3>${Object.keys(b.levels).map(id=>featurePanel(d,id)).join('')}
+    ${skillRows(d)}${trainingOptions(d,s)}
+    <details class="hint" data-keep="features"><summary>Полученные умения</summary>${Object.keys(b.levels).map(id=>featurePanel(d,id)).join('')}</details>
     ${s?.warnings?.length?`<p class="warn">${esc(s.warnings.join(' '))}</p>`:''}`
 }
 function addLevel(d,id){
@@ -249,9 +251,9 @@ function findItems(d,s,kind,q,filter=''){
     if(filter&&String(spells?v.level:v.kind)!==filter)return false
     return [v.name,v.nameEn,v.category,v.rarity,v.school].join(' ').toLowerCase().replaceAll('ё','е').includes(key)
   }).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ru'))
-  return all.length?`<div class="pick-list">${all.map(([id,v])=>`<div>${ref(kind,id)}
+  return all.length?`<div class="result-total" role="status">Найдено · ${all.length}</div><div class="pick-list">${all.map(([id,v])=>`<div>${ref(kind,id)}
     <small>${spells?circle(v.level):v.rarity||v.category||''}</small>
-    <button data-act="take" class="link" data-kind="${kind}" data-id="${id}" aria-label="Добавить ${esc(v.name)}">${icon(kind==='items'?82:90)} Добавить</button></div>`).join('')}</div>`:'<p>Нет доступных позиций. Проверьте поиск и выбранные уровни классов.</p>'
+    <button data-act="take" class="link" data-kind="${kind}" data-id="${id}" aria-label="Добавить ${esc(v.name)}" title="Добавить ${esc(v.name)}">${icon(kind==='items'?82:90)}<span aria-hidden="true">+</span></button></div>`).join('')}</div>`:'<p>Нет доступных позиций. Проверьте поиск и выбранные уровни классов.</p>'
 }
 function picker(d,s,kind){
   const spells=kind==='spells'
@@ -267,8 +269,7 @@ function outfit(d,content){
     data-count="${d.build?.items?.length||0}" ${protection.category!=='none'?'data-armor':''}></ccl-equipment>
     <div class="protection">${content}</div>`
 }
-function pack(d,s,edit=false){
-  const items=d.build?.items||[]
+function protectionControls(d,s){
   const worn=d.build?.wornArmorId
   const allowed=s?.armorProficiencies
   const ids=Object.keys(R.armor).filter(k=>{
@@ -276,24 +277,27 @@ function pack(d,s,edit=false){
     return k===worn||!allowed||((v.category==='none'||allowed.includes(v.category))&&(!v.shield||allowed.includes('shield')))
   })
   const armor=R.armor[worn||d.armorId]
-  const controls=edit?outfit(d,`<h3>Экипировка</h3>
-    ${select('Сейчас надето','wornArmor','<option value="">Стартовый комплект · '+esc(R.armor[d.armorId].name)+'</option>'+options(ids,R.armor,worn))}
-    <p>${rich(armor.description)}</p>
-    ${s?`<p>КЗ · ${s.ac} &nbsp; Скорость · ${s.speed} фт.</p>`:''}
-    <small>Новый комплект считается уже полученным. Учитывается вес только надетой защиты. В рюкзак её повторно добавлять не нужно.</small>`):''
-  return `${controls}
-    <h3>${icon(72,28)} Рюкзак · ${items.length}</h3>
-    ${s?`<p>Известный вес с защитой — ${s.weight} из ${s.capacity} фнт. Настройка — ${s.attuned} из 3.</p>`:''}
+  return outfit(d,`
+    ${select('Надетая защита','wornArmor','<option value="">Стартовый комплект · '+esc(R.armor[d.armorId].name)+'</option>'+options(ids,R.armor,worn))}
+    <details class="hint"><summary>Как учитывается защита</summary>
+      <p>${rich(armor.description)}</p>
+      <small>Учитывается вес надетой защиты. В рюкзак её повторно добавлять не нужно. Смена комплекта не списывает золото.</small></details>`)
+}
+function pack(d,s,edit=false){
+  const items=d.build?.items||[]
+  return `${edit?'':`<h3>${icon(72,28)} Рюкзак · ${items.length}</h3>`}
+    ${s?`<div class="pack-stats"><span>Вес · ${s.weight} / ${s.capacity} фнт.</span><span>Настройка · ${s.attuned} / 3</span></div>`:''}
     ${items.map(({id,qty,attuned},i)=>`<div class="pack-line">${ref('items',id)}
       ${edit?`<label>Кол-во<input type="number" min="1" max="999" data-build="qty" data-pos="${i}" value="${qty}"></label>
       ${books.items[id].attunement?`<label class="inline"><input type="checkbox" data-build="attune" data-pos="${i}" ${attuned?'checked':''}>${icon(attuned?78:77)} Настроен</label>`:''}
       <button data-act="drop" data-kind="items" data-id="${id}" class="link">${icon(30,20)} Убрать</button>`:`<span>× ${qty} ${attuned?'· Настроен':''}</span>`}</div>`).join('')}
-    <small>Здесь учитывается вес, если он известен. Цена, владение и настройка не применяют магические эффекты. Выбранная защита уже учтена отдельно.</small>
-    ${edit?picker(d,s,'items'):''}`
+    ${edit?picker(d,s,'items'):''}
+    <details class="hint"><summary>Вес, цена и свойства</summary>
+      <p>Масса включает надетую защиту и вещи с известным весом. Добавление предмета не списывает золото. Магические эффекты учитываются вручную.</p></details>`
 }
 function magicBook(d,s,edit=false){
   const casting=Object.entries(s?.spellcasting||{}),known=d.build?.spells||[]
-  return `<h3>${icon(89,28)} Заклинания · ${known.length}</h3>
+  return `${edit?'':`<h3>${icon(89,28)} Заклинания · ${known.length}</h3>`}
     ${casting.map(([id,c])=>`<p>${ref('classes',id)} · ${short[c.ability]} · Сл ${c.dc} · атака ${sign(c.attack)} · заговоров ${c.cantrips} · подготовка ${c.prepared}</p>`).join('')}
     ${d.build?.terrain?'<p>Местность · '+terrains[d.build.terrain]+'</p>':''}
     ${d.build?.starMap?'<p>Звёздная карта в руках</p>':''}
@@ -303,18 +307,23 @@ function magicBook(d,s,edit=false){
     ${known.map(id=>`<div class="pack-line">${ref('spells',id)} <small>${circle(books.spells[id].level)}</small>
     ${edit?`<label class="inline"><input type="checkbox" data-build="prepare" value="${id}" ${d.play.prepared.includes(id)?'checked':''}>${icon(d.play.prepared.includes(id)?93:92)} Подготовлено</label>
     <button class="link" data-act="drop" data-kind="spells" data-id="${id}">${icon(30,20)} Убрать</button>`:d.play?.prepared.includes(id)?'<small>Подготовлено</small>':''}</div>`).join('')}
-    <small>Книга проверяет класс и круг. Отметьте подготовленные заклинания и заговоры здесь или в разделе «Игра». Проверяется число отметок. Особые списки и замены сверяйте с мастером.</small>
-    ${edit?picker(d,s,'spells'):''}`
+    ${edit?picker(d,s,'spells'):''}
+    <details class="hint"><summary>Подготовка заклинаний</summary>
+      <p>Подготовленные заклинания и заговоры можно отметить здесь или в разделе «Игра». Проверяются класс, круг и количество. Особые списки и замены сверяйте с мастером.</p></details>`
 }
-function inventory(d,s){
-  return `<p>Нажмите на название, чтобы прочитать свойства. В рюкзак можно добавить уже полученные вещи без списания золота.</p>
-    ${pack(d,s,true)}${magicBook(d,s,true)}`
+function inventory(d,s,view='gear'){
+  const sections=[['gear',71,'Экипировка'],['items',72,'Рюкзак'],['spells',89,'Заклинания']]
+  const button=([key,id,title])=>`<button type="button" data-act="pack-view" data-value="${key}" aria-controls="pack-panel" aria-pressed="${view===key}">${icon(id,20)}${title}</button>`
+  return `<div class="pack-switch" role="group" aria-label="Рюкзак и магия">${sections.map(button).join('')}</div>
+    <div id="pack-panel" data-view="${view}">
+      ${view==='spells'?magicBook(d,s,true):view==='items'?pack(d,s,true):protectionControls(d,s)}
+    </div>`
 }
 function gainSummary(d){
   const b=d.build
   if(!b)return ''
   const chosen=(b.metamagic||[]).concat(b.maneuvers||[])
-  return `<h3>Развитие</h3>${chosen.length?'<p>Выбранные умения · '+chosen.map(id=>ref('features',id)).join(', ')+'</p>':''}${b.fightingStyles?.length?'<p>Боевые стили · '+b.fightingStyles.map(id=>ref('feats',id)).join(', ')+'</p>':''}${b.scholar?'<p>Академические знания · '+skillName(b.scholar)+'</p>':''}${b.expertise?.length?'<p>Экспертность · '+b.expertise.map(skillName).join(', ')+'</p>':''}${Object.keys(b.levels).map(id=>featurePanel(d,id)).join('')}
+  return `${chosen.length?'<p>Выбранные умения · '+chosen.map(id=>ref('features',id)).join(', ')+'</p>':''}${b.fightingStyles?.length?'<p>Боевые стили · '+b.fightingStyles.map(id=>ref('feats',id)).join(', ')+'</p>':''}${b.scholar?'<p>Академические знания · '+skillName(b.scholar)+'</p>':''}${b.expertise?.length?'<p>Экспертность · '+b.expertise.map(skillName).join(', ')+'</p>':''}${Object.keys(b.levels).map(id=>featurePanel(d,id)).join('')}
     ${featSlots(b).map(([slot,cls,n])=>`<p>${R.classes[cls].name}, ${n} ур. · ${ref('feats',b.feats[slot]||'ability_score_improvement')}
     ${Object.entries(b.increases[slot]||{}).map(([k,v])=>short[k]+' +'+v).join(', ')}</p>`).join('')}
     ${Object.entries(b.hpRolls||{}).map(([n,v])=>`<p>Кость хитов · ${n} ур. · ${v} на к${R.classes[b.levelOrder[Number(n)-1]].hitDie}</p>`).join('')}

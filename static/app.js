@@ -62,7 +62,7 @@ function updateTab(){
 }
 
 
-let problem='',lastOwner,packQueries={}
+let problem='',lastOwner,packQueries={},packView='gear'
 function bookSearch(offset=0){
   $('#bookResults').innerHTML=results($('#category').value,$('#bookSearch').value,offset)
 }
@@ -78,11 +78,17 @@ function redraw(focus){
   let stats=null
   problem=''
   try{stats=calculate(draft,R)}catch(err){problem=err.message}
-  main.innerHTML=builder(draft,step,editing,stats,problem)
-  if(step===5)for(const [kind,item] of Object.entries(packQueries)){
-    $('#find-'+kind).value=item.q;$('#filter-'+kind).value=item.filter
-    searchPack(kind)
+  const expanded=Array.from(main.querySelectorAll('details[data-keep][open]'),el=>el.dataset.keep)
+  const scroll=$('#pack-panel .pick-list')?.scrollTop||0
+  main.innerHTML=builder(draft,step,editing,stats,problem,packView)
+  for(const el of main.querySelectorAll('details[data-keep]'))el.open=expanded.includes(el.dataset.keep)
+  if(step===5 && packQueries[packView]){
+    const item=packQueries[packView]
+    $('#find-'+packView).value=item.q
+    $('#filter-'+packView).value=item.filter
+    searchPack(packView)
   }
+  if(step===5 && !focus && scroll && $('#pack-panel .pick-list'))$('#pack-panel .pick-list').scrollTop=scroll
   if(focus) $(focus)?.focus({preventScroll:true})
 }
 function setItem(kind,id,take){
@@ -91,7 +97,12 @@ function setItem(kind,id,take){
   else draft.build[kind]=bag.filter(it=>(it.id||it)!==id)
   if(kind==='spells'&&!take)draft.play.prepared=draft.play.prepared.filter(k=>k!==id)
   changed=true
+  const next=take?document.activeElement?.closest('[data-act="take"]')?.parentElement:null
+  const index=next?Array.from(next.parentElement.children).indexOf(next):-1
   redraw()
+  const rows=main.querySelectorAll('.pick-list [data-act="take"]')
+  const target=index<0?null:rows[Math.min(index,rows.length-1)]
+  if(next)(target||$('#find-'+kind))?.focus({preventScroll:true})
 }
 function complete(){
   const stats=calculate(draft,R)
@@ -136,7 +147,8 @@ async function route(){
   pendingSave=false
   draft=null; editing=null; details=null; libraryData=null; tab=0; step=0
   packQueries={}
-  const [to,arg,section]=location.hash.slice(1).split('/')
+  packView='gear'
+  const [to,arg,section,pane]=location.hash.slice(1).split('/')
   page=to||'home'
   const id=/^\d+$/.test(arg)?Number(arg):-1
   try {
@@ -165,6 +177,7 @@ async function route(){
         if(editing.status==='submitted')throw Error('Сначала отзовите заявку.')
         draft=upgrade(structuredClone(editing.data))
         if(['3','4','5'].includes(section))step=Number(section)
+        if(step===5 && ['items','spells'].includes(pane))packView=pane
       }else{
         draft=newBuild(template(page==='preset'&&presets[id]?id:0))
         if(page==='new'){
@@ -176,7 +189,7 @@ async function route(){
           }
         }
       }
-      html=builder(draft,step,editing,calculate(draft,R))
+      html=builder(draft,step,editing,calculate(draft,R),'',packView)
     }else if(page==='card'){
       const result=await request('/characters/'+id)
       if(current!==routeId)return
@@ -296,6 +309,12 @@ async function act(b){
       undoLevel(draft);changed=true;redraw()
     }
     break
+  case 'pack-view':
+    if(step===5&&value!==packView&&['gear','items','spells'].includes(value)){
+      packView=value
+      redraw('[data-act=pack-view][data-value="'+value+'"]')
+    }
+    break
   case 'take':case 'drop':setItem(b.dataset.kind,b.dataset.id,a==='take');break
   case 'rest-short':case 'rest-long':{
     const f=$('#playForm')
@@ -396,7 +415,7 @@ document.addEventListener('input',({target:t})=>{
   if(t.id==='comment')$('#toast').hidden=true
   if(t.id==='name'||t.id==='notes'){
     draft[t.id]=t.value;changed=true
-    if(t.id==='name')$('#liveName').textContent=t.value.trim()||'Без имени'
+    if(t.id==='name' && $('#liveName'))$('#liveName').textContent=t.value.trim()||'Без имени'
   }
 })
 document.addEventListener('change',({target:t})=>{

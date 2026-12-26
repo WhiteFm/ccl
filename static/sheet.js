@@ -29,7 +29,7 @@ function skills(d,s){
     const cls=Object.keys(d.build?.multiclassSkills||{}).find(k=>d.build.multiclassSkills[k].includes(id))
     return cls?R.classes[cls].name:'Черта'
   }
-  return `<h2>${icon(48,28)} Навыки</h2><p>К модификатору характеристики добавляется ${sign(s.pb)} за владение. Источник владения указан в строке.</p>
+  return `<p>Владение · ${sign(s.pb)}</p>
     <div class="skill-table">${Object.entries(R.skills).map(([id,skill])=>pair(
       `${rich(skill.name)} <small>${rich(short[skill.ability])}</small>${id==='stealth'&&s.stealthDisadvantage?' <small class="warn">Помеха</small>':''}`,
       `${s.proficient.includes(id)?`<small>${source(id)} · ${d.build?.expertise?.includes(id)||d.build?.scholar===id?'Экспертность '+sign(2*s.pb):sign(s.pb)}</small> `:''}${sign(s.skills[id])}`
@@ -46,23 +46,23 @@ function ancestry(d,s){
 function statsView(d,s){
   const cls=R.classes[d.classId], sp=R.species[d.speciesId], bg=R.backgrounds[d.backgroundId]
   return `<h2>${icon(47,28)} Характеристики</h2>
-  <p>Сверху вниз — итог, модификатор и слагаемые с учётом развития.</p>
   <div class="scores">${Object.keys(short).map(k=>`<div><small>${rich(short[k])}</small><strong>${s.scores[k]}</strong>${sign(s.mods[k])}<small>${d.base[k]} + ${d.bonus[k]}${s.scores[k]-d.base[k]-d.bonus[k]? " "+sign(s.scores[k]-d.base[k]-d.bonus[k]):""}</small></div>`).join('')}</div>
-  <h3>Как получились значения</h3>${reasons(s)}
-  <h3>${icon(49)} Спасброски</h3>
+  <details class="hint"><summary>Спасброски</summary>
   <div class="skill-table">${Object.keys(short).map(k=>pair(R.abilities[k],(s.saves[k]!==s.mods[k]?'<small>Владение '+sign(s.pb)+'</small> ':'')+sign(s.saves[k]))).join('')}</div>
-  <h3>Происхождение</h3>
+  </details>
+  <details class="hint"><summary>Происхождение и владения</summary>
   <p><b>${ref("classes",d.classId)}.</b> ${rich(cls.features.join(", "))}.</p>
   <p><b>${ref("species",d.speciesId)}.</b> ${rich(sp.lineages[d.build?.lineage]?.description||sp.description)} Размер — ${s.size==="small"?"маленький":s.size==="medium"?"средний":sp.size.toLowerCase()}. ${(s.darkvision??sp.darkvision)?"Тёмное зрение — "+(s.darkvision??sp.darkvision)+" фт.":""}</p>
   ${ancestry(d,s)}
   <p><b>${ref('backgrounds',d.backgroundId)}.</b> Черта «${ref('feats',bg.featId.replace(/magic_initiate_.+/,'magic_initiate'),bg.feat)}». ${rich(names(bg.skills,R.skills))}.</p>
     ${s.weapons?.length?'<p>Оружие · '+rich(s.weapons.join(', '))+'</p>':''}
     ${s.tools?.length?'<p>Инструменты · '+rich(s.tools.join(', '))+'</p>':''}
+  </details>
     ${s.warnings?.length?'<p class="warn">'+esc(s.warnings.join(' '))+'</p>':''}`
 }
 const verbs={create:'Карточка создана',edit:'Изменения сохранены',submit:'Отправлено на проверку',withdraw:'Заявка отозвана',approve:'Карточка одобрена',return:'Возвращено на доработку'}
 function journal(events){
-  return `<h3>${icon('clock',18)} Журнал</h3><ol class="timeline">${events.map(e=>`<li><b>${verbs[e.action]}</b><small>${esc(e.actor)} · ${date(e.createdAt)} · v${e.version}</small>${e.comment?`<p class="notes">${esc(e.comment)}</p>`:''}</li>`).join('')}</ol>`
+  return `<ol class="timeline">${events.map(e=>`<li><b>${verbs[e.action]}</b><small>${esc(e.actor)} · ${date(e.createdAt)} · v${e.version}</small>${e.comment?`<p class="notes">${esc(e.comment)}</p>`:''}</li>`).join('')}</ol>`
 }
 // The saved sheet is a projection of the existing data and calculated stats.
 // The builder keeps its own step summaries. Names and article IDs always come from CCL.
@@ -89,16 +89,15 @@ function originCard(d,s){
   const traitIds=traitsOf(d,s)
   const forms=Object.values(sp.forms).filter(v=>v.level<=s.level)
   return panel('Происхождение',
-    field('Имя персонажа',esc(d.name))+
-    field('Класс',list(levels.map(([id,n])=>ref('classes',id)+' · '+n)))+
-    field('Подкласс',list(levels.map(([id])=>b?.subclasses[id]?ref('subclasses',b.subclasses[id]):'')))+
+    field('Класс',list(levels.map(([id,n])=>ref('classes',id)+(levels.length>1?' · '+n:''))))+
+    (levels.some(([id])=>b?.subclasses[id])?field('Подкласс',list(levels.map(([id])=>b.subclasses[id]?ref('subclasses',b.subclasses[id]):''))):'')+
     field('Вид',ref('species',d.speciesId)+(line?' · '+esc(line.name):'')+' · '+sizeName(d,s))+
-    field('Особенности',list(traitIds.map(k=>ref('traits',k)))+(line?.description?'<p>'+rich(line.description)+'</p>':'')+
+    field('Особенности',list(traitIds.map(k=>ref('traits',k)))+(line?.description?'<details><summary>Наследие</summary><p>'+rich(line.description)+'</p></details>':'')+
       (forms.length?'<p>Откровение · '+list(forms.map(v=>esc(v.name)))+'</p>':''))+
     field('Предыстория',ref('backgrounds',d.backgroundId)+' · '+list(bg.skills.map(k=>ref('terms',k))))+
     field('Черты',list(feats))+
-    field('Владение инструментами',list((s.tools||bg.tools||[]).map(esc)))+
-    field('Владение языками',list((s.languages||['lang_common']).map(k=>ref('languages',k))))+
+    field('Инструменты',list((s.tools||bg.tools||[]).map(esc)))+
+    field('Языки',list((s.languages||['lang_common']).map(k=>ref('languages',k))))+
     (b?.spellAbility?field('Магия вида',abilityLink(b.spellAbility)):''))
 }
 function attributeCard(d,s,toGrowth){
@@ -112,9 +111,8 @@ function attributeCard(d,s,toGrowth){
   return panel(icon(47,28)+' Характеристики',`
     <div class="sheet-split">${field('Уровень персонажа',s.level)}${field(ref('terms','proficiency_bonus'),sign(s.pb))}</div>
     <table class="score-breakdown"><thead><tr><th>Название</th><th>База</th><th>Бонус</th><th>Итог (мод.)</th></tr></thead><tbody>${rows}</tbody></table>
-    <h3>Здоровье и кости хитов</h3>
-    <div class="sheet-split">${field(ref('terms','hit_points','Максимум ОЗ'),s.hp)}${field(ref('terms','hit_dice','Кости хитов'),list(dieCounts(d,s).map(([k,n])=>n+'к'+k.slice(1))))}</div>
-    <div class="sheet-split">${field('Владение доспехами',list(armor))}${field('Владение оружием',list((s.weapons||cls.weapons).map(esc)))}</div>
+    <div class="sheet-split stat-extra">${field(ref('terms','hit_points','Максимум ОЗ'),s.hp)}${field(ref('terms','hit_dice','Кости хитов'),list(dieCounts(d,s).map(([k,n])=>n+'к'+k.slice(1))))}</div>
+    <div class="sheet-split">${field('Доспехи',list(armor))}${field('Оружие',list((s.weapons||cls.weapons).map(esc)))}</div>
     <details><summary>Как получились значения</summary>${reasons(s)}</details>
     ${s.warnings?.length?'<p class="warn">'+esc(s.warnings.join(' '))+'</p>':''}
     <div class="actions">${toGrowth}</div>
@@ -159,7 +157,7 @@ const traitsOf=(d,s)=>{
 function featureCard(d,s,withChoices){
   const b=d.build,used=d.play?.uses||{},features=unlocked(d,s)
   const active=[],passive=[],choices=[],other=[],counters=new Set()
-  const source=(link,name)=>link+' <small>· '+esc(name)+'</small>'
+  const source=(link,name)=>'<span class="feature-origin" title="'+esc(name)+'">'+link+' <small>· '+esc(name)+'</small></span>'
   for(const [id,r] of Object.entries(resourceList(d,s,books))){
     const match=features.find(f=>f.id===resourceArticles[id])
     if(match)counters.add(match.id)
@@ -190,8 +188,8 @@ function featureCard(d,s,withChoices){
   const group=rows=>rows.length?rows.map(t=>'<div class="feature-row">'+t+'</div>').join(''):'<small>Нет отмеченных умений</small>'
   return panel('Активные умения',group(active)+
     '<h3>Пассивные умения</h3>'+group(passive)+
-    (withChoices?'<h3>Единоразовые умения</h3>'+group(choices):'')+
-    (other.length?'<h3>Прочие умения класса</h3>'+group(other):''))
+    (withChoices?'<details><summary>Единоразовые умения</summary>'+group(choices)+'</details>':'')+
+    (other.length?'<details><summary>Прочие умения класса</summary>'+group(other)+'</details>':''))
 }
 function byAbility(d,s){
   const bg=R.backgrounds[d.backgroundId]
@@ -238,22 +236,26 @@ function gear(d,s,toPack='',canEdit=false){
       v.section==='Снаряжение'||v.section==='Инструменты'?'tools':'storage'
     groups[group].push(entry)
   }
-  const lines=key=>groups[key].map(({id,qty,attuned})=>pair(ref('items',id),'× '+qty+(attuned?' · Настроен':''))).join('')||'<div><small>Пусто</small></div>'
-  const gearLine=outfit(d,`<h3>${ref('armor',protection)}</h3><p>${rich(armor.description)}</p>
-    ${pair('Класс защиты',s.ac+' = '+s.acReason)}${pair('Скорость',s.speedReason)}`)
+  const lines=key=>groups[key].map(({id,qty,attuned})=>pair(ref('items',id),'× '+qty+(attuned?' · Настроен':''))).join('')
+  const group=(key,label)=>groups[key].length?`<div><h3>${label}</h3>${lines(key)}</div>`:''
+  const consumables=group('ammo','Боеприпасы')+group('potions','Сумка зелий')
+  const gearLine=outfit(d,`<details><summary>КЗ · ${s.ac} &nbsp; Скорость · ${s.speed} фт.</summary><p>${ref('armor',protection)} · ${rich(armor.description)}</p>
+    ${pair('Класс защиты',s.ac+' = '+s.acReason)}${pair('Скорость',s.speedReason)}</details>`)
   return `<div class="record-grid equipment-grid"><section class="panel body">
-    ${gearLine}<h3>Оружие и щиты</h3>${armor.shield?'<p>Щит учтён в защите.</p>':''}${lines('weapons')}
-    <small>Здесь показано оружие в рюкзаке. Выбор комплекта для рук не отслеживается.</small>
+    ${gearLine}<h3>Оружие и щиты</h3>${armor.shield?'<p>Щит учтён в защите.</p>':''}
+    ${groups.weapons.length?lines('weapons')+'<small>В рюкзаке, без привязки к рукам.</small>':armor.shield?'':'<small>Нет оружия и щитов</small>'}
     </section>
-    ${panel('Инвентарь и грузоподъёмность',`
+    ${panel('Инвентарь · '+(d.build?.items?.length||0),`
       <div class="sheet-split">${field('Размер',sizeName(d,s))}${field('Известный вес / предел',s.weight==null?'—':s.weight+' / '+s.capacity+' фнт.')}</div>
-      ${toPack}<h3>${icon(72)} Хранилище</h3>${lines('storage')}
-      <div class="sheet-split"><div><h3>Боеприпасы</h3>${lines('ammo')}</div><div><h3>Сумка зелий</h3>${lines('potions')}</div></div>
-      <h3>Снаряжение и инструменты</h3>${lines('tools')}
+      ${toPack}
+      ${group('storage',icon(72)+' Хранилище')}
+      ${consumables?'<div class="sheet-split">'+consumables+'</div>':''}
+      ${group('tools','Снаряжение и инструменты')}
       <p>Настройка · ${s.attuned||0} из 3</p>
-      <small>Вес учитывается, если он известен. Надетая защита учтена отдельно. Эффекты волшебных вещей применяются вручную.</small>
-      <h3>Кошелёк</h3>${pair('Остаток золота',s.gold+' зм = '+s.goldReason)}
-      <small>Учтена покупка стартовой защиты. Прочие приобретения не списываются автоматически.</small>
+      <details><summary>Кошелёк · ${s.gold} зм</summary>
+        <p>${s.goldReason}</p><small>Из золота вычитается только стартовая защита.</small></details>
+      <details><summary>Вес и эффекты</summary>
+        <small>Суммируется известная масса вещей с надетой защитой. Магические эффекты учитываются вручную.</small></details>
       ${playControls(d,s,canEdit,false,'Отдых · короткий и долгий')}`)}
     </div>`
 }
@@ -278,7 +280,7 @@ function spellPanels(d,s,toPack,canEdit){
       <h3>${icon(89)} Заклинания в книге</h3>${toPack}
       ${d.build?.terrain||d.build?.starMap?'<details><summary>Особые условия</summary>'+magicBook(d,s)+'</details>':''}
       ${spells(known)}
-      <p><small>Проверяются класс, круг и число отметок. Особые списки и замены сверяйте с мастером.</small></p>`)}
+      <details><summary>Ограничения</summary><small>Проверяются класс, круг и число отметок. Особые списки и замены сверяйте с мастером.</small></details>`)}
   </div>`
 }
 function sheet({card:c,events},user,tab){
@@ -290,31 +292,31 @@ function sheet({card:c,events},user,tab){
   const canEdit=owner&&!sent
   const back=owner?'mine':'queue'
   const edit=`<a class="btn secondary" href="#edit/${c.id}">${icon(29)} Изменить</a>`
-  const toGrowth=canEdit?`<a class="btn primary" href="#edit/${c.id}/4">${icon(s.level<20?56:55)} Развитие${s.level<20?' и повышение уровня':''}</a>`:''
-  const toPack=canEdit?`<a class="btn secondary" href="#edit/${c.id}/5">${icon(72)} Управлять рюкзаком и магией</a>`:''
+  const toGrowth=canEdit?`<a class="btn primary" href="#edit/${c.id}/4">${icon(s.level<20?56:55)} ${s.level<20?'Повысить уровень':'Развитие'}</a>`:''
+  const toPack=(view,id,label)=>canEdit?`<a class="btn secondary" href="#edit/${c.id}/5/${view}">${icon(id)} ${label}</a>`:''
   const tabs=[[0,46,'Основные данные'],[2,48,'Навыки'],[3,71,'Снаряжение'],[4,89,'Книга заклинаний'],[6,16,'Настройки']]
   const active=tab===1?2:tab
   const xp=d.play?.xp||0,next=books.classes.advancement[s.level]?.xp
   const management=()=>`<div class="record-grid settings-grid">
-    ${panel('Управление и настройки',`<ccl-theme></ccl-theme><ccl-layout></ccl-layout>
-      <small>Оформление и вид снаряжения сохраняются в этом браузере для всех персонажей.</small><ccl-symbols></ccl-symbols>`)}
+    ${panel('Оформление и снаряжение',`<ccl-theme></ccl-theme><ccl-layout></ccl-layout>
+      <small>Для всех персонажей в этом браузере.</small><ccl-symbols></ccl-symbols>`)}
     ${panel('Сохранения',`${pair('Владелец',esc(c.owner))}${pair('Версия',c.version)}${pair('Обновлено',date(c.updatedAt))}
-      ${owner?`<p>В файле JSON сохраняются решения и заметки без статуса проверки. Импорт создаёт новый черновик.</p>
+      ${owner?`<p>Импорт JSON создаёт новый черновик без статуса проверки.</p>
       <div class="actions"><a class="btn secondary" href="#mine">${icon(8)} Мои персонажи</a>${exportButton}${importButton}</div>`:'<p>Только владелец может изменять карточку и скачивать её в JSON.</p>'}`)}
   </div>`
   const views={
-    0:()=>`<div class="record-grid overview-grid">${originCard(d,s)}${attributeCard(d,s,toGrowth)}${featureCard(view,s,true)}</div>`,
+    0:()=>`<div class="record-grid overview-grid origin-grid">${originCard(d,s)}${attributeCard(d,s,toGrowth)}${featureCard(view,s,true)}</div>`,
     2:()=>`<div class="record-grid overview-grid">${combat(d,s,canEdit,tab===1)}${byAbility(d,s)}${featureCard(view,s,false)}</div>`,
-    3:()=>gear(d,s,toPack,canEdit),
-    4:()=>spellPanels(d,s,toPack,canEdit),
+    3:()=>gear(d,s,toPack("items",72,"Изменить рюкзак"),canEdit),
+    4:()=>spellPanels(d,s,toPack("spells",89,"Изменить книгу"),canEdit),
     6:management
   }
   return `<div class="wrap page sheet-record">
     <a class="back" href="#${back}">${icon('back',20)} ${owner?'Мои персонажи':'Модерация'}</a>
     <div class="profile-header">
       ${avatar(d.name)}
-      <div class="identity"><div class="actions tight">${status(c.status)} <small>${s.level}-й уровень · ${esc(c.owner)}</small></div>
-      <h1>${esc(d.name)}</h1><p>${title(d)} · ${R.backgrounds[d.backgroundId].name}</p>
+      <div class="identity"><div class="actions tight">${status(c.status)} <small>${s.level}-й уровень${demo?' · В этом браузере':owner?'':' · '+esc(c.owner)}</small></div>
+      <h1>${esc(d.name)}</h1>${active===0?'':`<p>${title(d)} · ${R.backgrounds[d.backgroundId].name}</p>`}
       <div class="record-xp">${icon(54)} Опыт · ${xp}${next?' / '+next:''}
       ${next?`<progress aria-label="Опыт до следующего уровня" max="${next}" value="${Math.min(next,xp)}"></progress>`:''}</div></div>
       <div class="actions"><button type="button" class="secondary" data-act="tab" data-index="1">${icon(52)} Игра</button>
@@ -322,18 +324,17 @@ function sheet({card:c,events},user,tab){
         ${demo?'':sent?'<button class="secondary" data-act="withdraw">'+icon(127)+' Отозвать заявку</button>':canSubmit?'<button class="primary" data-act="submit">'+icon(126)+' На проверку</button>':''}`:''}
       </div>
     </div>
-    ${demo?notice(demoNote):''}
     ${events[0]?.comment?notice('Комментарий модератора · '+esc(events[0].comment)):''}
     ${!owner&&sent?`<div class="panel review"><h3>Решение</h3>
       <label>Комментарий<textarea id="comment" maxlength="1500" rows="3" placeholder="Обязателен при возврате">${esc(c.review||'')}</textarea></label>
       <div class="actions"><button class="primary" data-act="approve">${icon(129)} Одобрить</button>
       <button class="secondary" data-act="return">${icon(130)} На доработку</button></div></div>`:''}
-    <div class="tabs">${tabs.map(([i,id,t])=>`<button data-act="tab" data-index="${i}" aria-pressed="${i===active}">${icon(id)} ${t}</button>`).join('')}</div>
+    <div class="tabs">${tabs.map(([i,id,t])=>`<button data-act="tab" data-index="${i}" aria-label="${t}" aria-pressed="${i===active}">${icon(id)} <span>${t}</span></button>`).join('')}</div>
     ${views[active]()}
-    <section class="panel record-log">${journal(events)}</section>
+    <details class="record-log"><summary>${icon('clock',18)} Журнал · ${events.length}</summary>${journal(events)}</details>
     ${active===6?'':`<ccl-inspector>
       <div class="panel"><div class="note-top"><h3>Заметки</h3>${canEdit?`<a class="back" href="#edit/${c.id}/3">${icon(29,20)} Изменить</a>`:''}</div><p class="notes">${esc(d.notes)||'Заметок пока нет.'}</p></div>
-      <div class="panel"><h3>Описание</h3><div class="inspection" aria-live="polite">Наведите указатель на характеристику, навык или предмет. Нажмите на название, чтобы открыть статью.</div></div>
+      <div class="panel"><h3>Описание</h3><div class="inspection" aria-live="polite">Выберите название на листе.</div></div>
     </ccl-inspector>`}
   </div>`
 }
