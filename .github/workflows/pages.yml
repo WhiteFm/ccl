@@ -30,14 +30,22 @@ jobs:
       - run: node --test tests/portable.mjs tests/portable-v2.mjs tests/treasure.mjs
       - name: Prepare the static edition only
         run: |
-          mkdir -p public/data public/static/{art,fonts}
+          mkdir -p public/data public/static/fonts
           sed 's/data-mode="server"/data-mode="demo"/' templates/index.html > public/index.html
           grep -q 'data-mode="demo"' public/index.html
           cp CNAME public/
           cp data/{rules,classes,feats,items,spells,terms}.json public/data/
-          cp static/{app,builder,demo,icons,model,pages,portable,sheet,advancement,knowledge,play,session,treasure,theme}.js public/static/
-          cp static/{style.css,themes.css,mark.svg} public/static/
-          cp static/art/{barbarian,bard,cleric,druid,fighter,monk,paladin,ranger,rogue,sorcerer,warlock,wizard}.png public/static/art/
+          cp static/{app,appearance,builder,demo,icons,model,pages,portable,sheet,advancement,knowledge,play,session,treasure,theme}.js public/static/
+          cp static/{style.css,themes.css,record.css,select.css,mark.svg} public/static/
+          for theme in black guild graphite ivory white emerald sapphire; do
+            src="static/appearance/$theme"
+            dst="public/$src"
+            mkdir -p "$dst"/{figures,atlas,markers}
+            cp "$src"/figures/{barbarian,bard,cleric,druid,fighter,monk,paladin,ranger,rogue,sorcerer,warlock,wizard}.png "$dst/figures/"
+            cp "$src"/atlas/{normal,active}-{20,24,28,40,48}.png "$dst/atlas/"
+            cp "$src"/markers/{armor-bright-26,armor-soft-26,helm-soft-26,glove-soft-26,ring-soft-26,shield-metal-23,079-soft-25,082-soft-25,072-metal-24}.png "$dst/markers/"
+          done
+          test "$(find public/static/appearance -type f -name '*.png' | wc -l)" -eq 217
           cp static/fonts/WSGuild_Fairy-{Regular,SemiBold,Bold,Italic}.woff2 public/static/fonts/
       - uses: actions/upload-pages-artifact@v3
         with:

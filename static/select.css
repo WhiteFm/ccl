@@ -1,0 +1,79 @@
+/* Keep the real select, including its label, keyboard handling and form events.
+   Older engines keep their system popup when they cannot style its contents. */
+select, option, optgroup {
+  font-family: Fairy, Georgia, serif;
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  select:not([multiple]), select::picker(select) {
+    appearance: base-select;
+  }
+  select:not([multiple]) {
+    align-items: center;
+    gap: 6px;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+  select::picker-icon {
+    color: var(--metal);
+    flex: none;
+  }
+  select:open, select:enabled:hover {
+    border-color: var(--metal);
+  }
+  select:disabled {
+    color: var(--soft);
+    background: var(--empty);
+    cursor: default;
+  }
+  select::picker(select) {
+    font-family: Fairy, Georgia, serif;
+    font-size: inherit;
+    line-height: 1.25;
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 3px;
+    max-inline-size: calc(100dvw - 12px);
+    max-block-size: min(60dvh, 24rem);
+    overscroll-behavior: contain;
+  }
+  select:not([multiple]) option {
+    padding: 7px 10px;
+    min-block-size: 38px;
+    gap: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    align-items: center;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  select option:enabled:is(:hover, :focus) {
+    background: var(--raised);
+    color: var(--bright);
+  }
+  select option:focus-visible {
+    outline: 2px solid var(--hint);
+    outline-offset: -2px;
+  }
+  select option:enabled:active {
+    background: var(--metal);
+    color: var(--onMetal);
+  }
+  select option:disabled {
+    background: var(--empty);
+    color: var(--soft);
+    cursor: default;
+  }
+  .ability-row select {
+    gap: 2px;
+  }
+  .ability-row select::picker(select) {
+    min-inline-size: max(72px, anchor-size(width));
+  }
+  @media (pointer: coarse) {
+    select:not([multiple]) option { min-block-size: 44px }
+  }
+}

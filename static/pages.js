@@ -5,7 +5,7 @@ import {calculate} from './demo.js'
 
 function header(user,page) {
   const current = page==='card' ? 'mine' : page
-  const link=(href,label)=>`<a href="#${href}" ${current===href?'aria-current="page"':''}>${label}</a>`
+  const link=(href,label)=>`<a href="#${href}" ${current===href?'aria-current="page"':''}>${icon(({home:1,mine:8,queue:128,catalog:87,rules:88})[href])} ${label}</a>`
   return `<div class="wrap bar">
     <a href="#home" class="wordmark" aria-label="CCL, главная"><img src="./static/mark.svg" width="48" height="52" alt="">CCL</a>
     <nav id="nav" aria-label="Главное меню">
@@ -15,7 +15,7 @@ function header(user,page) {
     </nav>
     <div class="account">${demo?`<button class="outline" data-act="about">${icon('disk',18)} Демо-режим</button>`:user?
       `<button class="outline" data-act="profile">${icon('user',18)}<span>${esc(user.username)}</span></button>`:
-      `<button class="outline" data-act="login">${icon('user',18)} Войти</button>`}
+      `<button class="outline" data-act="login">${icon(11)} Войти</button>`}
     <button class="square burger" aria-label="Меню" aria-expanded="false" aria-controls="nav" data-act="menu">${icon('menu')}</button></div>
     </div>`
 }
@@ -24,17 +24,17 @@ function home(){
     <div class="eyebrow"><i></i>Dungeons &amp; Dragons &nbsp;·&nbsp; 2024</div>
     <h1>Мастерская<br><em>персонажей</em></h1>
     <p>Выберите класс, вид и предысторию. Мы рассчитаем характеристики, навыки и защиту вашего героя.</p>
-    <div class="actions"><a class="btn primary" href="#new">${icon('feather',22)} Создать персонажа</a>
-    <a class="btn secondary" href="#mine">${icon('book',22)} Мои персонажи</a></div>
+    <div class="actions"><a class="btn primary" href="#new">${icon(7,28)} Создать персонажа</a>
+    <a class="btn secondary" href="#mine">${icon(8,28)} Мои персонажи</a></div>
   </div>
-    <div class="class-start"><div class="row"><h2>Начать с класса</h2><i class="rule"></i></div>
+    <div class="class-start"><div class="row"><h2>${icon(59,28)} Начать с класса</h2><i class="rule"></i></div>
       <div class="class-links">${Object.entries(R.classes).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ru')).map(([id,c])=>
         `<a href="#new/${id}"><span>${c.name}</span><small>к${c.hitDie}</small>${icon('right',15)}</a>`).join('')}</div>
       <small>Число рядом с классом обозначает кость хитов.</small>
     </div>
   </div><span class="seal" aria-hidden="true"></span></section>
   <section class="wrap starter">
-    <div class="row"><h2>Быстрый старт</h2><i class="rule"></i><div class="actions tight">
+    <div class="row"><h2>${icon(9,28)} Быстрый старт</h2><i class="rule"></i><div class="actions tight">
     <button class="square" data-act="prev" aria-label="Предыдущие герои">${icon('left')}</button>
     <button class="square" data-act="next" aria-label="Следующие герои">${icon('right')}</button></div></div>
     <p>Выберите готового героя и измените его под себя.</p>
@@ -59,14 +59,14 @@ function auth(register,after) {
   <label>Пароль<input type="password" name="password" minlength="10" maxlength="128" required autocomplete="${register?'new':'current'}-password" placeholder="Не менее 10 символов"></label>
   ${register?'<label>Повторите пароль<input type="password" name="repeat" required autocomplete="new-password"></label>':''}
   <p class="error" role="alert"></p>
-  <button class="primary" type="submit">${register?'Создать аккаунт':'Войти'}</button>
-  </form><button class="link" data-act="${register?'login':'register'}">${register?'У меня есть аккаунт':'Зарегистрироваться'}</button>`
+  <button class="primary" type="submit">${icon(register?12:11)} ${register?'Создать аккаунт':'Войти'}</button>
+  </form><button class="link" data-act="${register?'login':'register'}">${icon(register?11:12)} ${register?'У меня есть аккаунт':'Зарегистрироваться'}</button>`
 }
 function heading(title,sub='',actions=''){
   return `<div class="page-title"><div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>${actions?`<div class="actions">${actions}</div>`:''}</div>`
 }
-const importButton='<button type="button" class="secondary" data-act="import">Импорт JSON</button>'
-const exportButton='<button type="button" class="secondary" data-act="export">Скачать JSON</button>'
+const importButton='<button type="button" class="secondary" data-act="import">'+icon(36)+' Импорт JSON</button>'
+const exportButton='<button type="button" class="secondary" data-act="export">'+icon(37)+' Скачать JSON</button>'
 const newButton=`<a class="btn primary" href="#new">${icon('plus')} Создать персонажа</a>`
 function library(queue,list,guest=false){
   const sub=queue?'Откройте карточку, проверьте расчёты и оставьте решение.':demo?demoNote:'Карточки героев и история их проверки.'
@@ -75,13 +75,13 @@ function library(queue,list,guest=false){
     ${heading(queue?'Модерация':'Мои персонажи',sub,queue?'':`${guest?'':importButton}${newButton}`)}
     ${guest ? `<div class="panel empty">${icon('book',42)}<h2>Войдите в свою библиотеку</h2>
       <p>Здесь появятся сохранённые герои. После входа можно также импортировать файл JSON.</p>
-      <div class="actions"><button class="primary" data-act="login">Войти</button><button class="secondary" data-act="register">Регистрация</button></div></div>` :
+      <div class="actions"><button class="primary" data-act="login">${icon(11)} Войти</button><button class="secondary" data-act="register">${icon(12)} Регистрация</button></div></div>` :
     `${list.warning?notice(esc(list.warning)):''}
     <div class="toolbar">
       <label class="search">${icon('search')}<input id="query" type="search" aria-label="Поиск" placeholder="Поиск по имени, классу${queue?', владельцу':''}"></label>
       ${demo?'':`<select id="filter" aria-label="Статус"><option value="">Все статусы (${list.cards.length})</option>
         ${filters.map(([k,v])=>`<option value="${k}">${v} (${list.cards.filter(c=>c.status===k).length})</option>`).join('')}</select>`}
-      <button class="secondary" data-act="refresh">Обновить</button>
+      <button class="secondary" data-act="refresh">${icon(31)} Обновить</button>
     </div>
     <div id="library">${cardList(list.cards,queue)}</div>`}</div>`
 }
@@ -112,7 +112,8 @@ function rulesPage(){
     <p>Повышение доступно и за этап истории. Опыт ведётся отдельно. Записывайте текущие значения в разделе «Игра» в карточке. Долгий отдых обновляет здоровье и поддерживаемые ресурсы, короткий — часть ресурсов. Лечение за кости хитов укажите вручную.</p>
     <h3>Что требует решения игрока</h3>
     <p>События боя, часть бонусов подклассов, черт и предметов, замены заклинаний и особая подготовка остаются за столом. Для отмеченных заклинаний проверяются доступные круги и количество подготовленных заклинаний и заговоров. В рюкзак добавляются уже приобретённые вещи.</p>
-    <a class="btn secondary" href="#catalog">Открыть справочник</a>
+    <a class="btn secondary" href="#catalog">${icon(87)} Открыть справочник</a>
+    <ccl-symbols></ccl-symbols>
     <h3>Сохранение и проверка</h3>
     <p>${demo?demoNote:'На время проверки правки заблокированы. Изменение сборки вернёт карточку в черновики. Игровые счётчики можно вести без повторного согласования.'} В JSON сохраняются выборы, заметки и состояние героя. Импорт создаёт свой черновик с пересчётом параметров.</p>
     <a class="link" href="#legal">Правовая информация</a></article></div>`

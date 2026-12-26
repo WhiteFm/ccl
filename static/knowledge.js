@@ -1,3 +1,4 @@
+import {icon} from './icons.js'
 import {R,esc,short,sign,names,demo} from './model.js'
 import {setBooks} from './demo.js'
 
@@ -205,8 +206,8 @@ function legal(){
    </article></div>`
 }
 function catalog(user){
-  return `<div class="wrap page"><h1>Справочник</h1>
-    <p>Найдите понятие, предмет или правило. Нажмите на голубой термин, чтобы увидеть его значение.</p>
+  return `<div class="wrap page"><h1>${icon(87,28)} Справочник</h1>
+    <p>Найдите понятие, предмет или правило. Нажмите на выделенный термин, чтобы увидеть его значение.</p>
     <div class="toolbar">
     <select id="category" aria-label="Раздел">${Object.entries(categories).map(([id,name])=>`<option value="${id}">${name} · ${Object.keys(lookup(id)).length}</option>`).join('')}</select>
     <input type="search" id="bookSearch" placeholder="Поиск по названию или свойству" aria-label="Поиск по справочнику">
@@ -219,8 +220,8 @@ function results(type,query,offset=0){
   const matches=Object.entries(lookup(type)).filter(([,v])=>fold([v.name,v.nameEn,meta(type,v),v.family,v.kind==='spell'?v.classes.map(k=>R.classes[k]?.name).join(' '):'',v.aliases?.join(' '),v.properties?.map(p=>properties[p]).join(' ')].join(' ')).includes(q))
   matches.sort((a,b)=>a[1].name.localeCompare(b[1].name,'ru'))
   return `<div class="row paged"><small>Найдено · ${matches.length}</small><div class="actions">
-    ${offset?`<button data-act="more" data-offset="${offset-24}">← Назад</button>`:''}
-    ${matches.length>offset+24?`<button data-act="more" data-offset="${offset+24}">Далее →</button>`:''}</div></div>
+    ${offset?`<button data-act="more" data-offset="${offset-24}">${icon(21,20)} Назад</button>`:''}
+    ${matches.length>offset+24?`<button data-act="more" data-offset="${offset+24}">Далее ${icon(22,20)}</button>`:''}</div></div>
     <div class="book-grid">${matches.slice(offset,offset+24).map(([k,v])=>`<button class="panel" data-act="article" data-kind="${type}" data-id="${esc(k)}"><b>${esc(v.name)}</b><small>${esc(meta(type,v))}</small></button>`).join('')}</div>`
 }
 function localDialog(){

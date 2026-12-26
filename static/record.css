@@ -1,0 +1,77 @@
+/* Placement applies only to saved characters. The seven builder steps are independent. */
+.sheet-record .profile-header .actions{flex-wrap:wrap}
+.sheet-record .profile-header>.actions{max-width:48%}
+.sheet-record .tabs{gap:7px;display:flex;flex-wrap:wrap;justify-content:flex-start}
+.sheet-record .tabs button{padding:10px 16px;font-size:17px}
+.record-grid,ccl-inspector,.sheet-split{display:grid;align-items:start;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.record-grid>*{min-width:0}
+.sheet-record .panel{padding:clamp(15px,1.35vw,22px);font-size:17px}
+.sheet-record .panel h2{font-size:26px;margin:0 0 16px}
+.sheet-record .panel h3{font-size:21px}
+.overview-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,1.18fr) minmax(0,.84fr)}
+.equipment-grid{grid-template-columns:minmax(0,.98fr) minmax(0,1.14fr)}
+.spell-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.sheet-record .body .pair{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:6px 0}
+.sheet-record .pair b{max-width:100%;margin-left:auto;text-align:right}
+.sheet-record .panel .actions{margin-top:16px;gap:8px}
+.sheet-record details{margin-block:17px}
+.sheet-record summary{color:var(--bright);cursor:pointer;padding:7px 0;border-block:1px solid var(--edge)}
+.sheet-record details[open]>summary{margin-bottom:14px}
+.sheet-split{gap:12px}
+.detail-field{padding-bottom:12px;line-height:1.35}
+.detail-field>small{margin-bottom:3px}
+.detail-field p{font-size:16px}
+.detail-field>div{overflow-wrap:anywhere}
+.score-breakdown{width:100%;font-size:16px;text-align:right;border-collapse:collapse}
+.score-breakdown th{text-align:inherit;font-weight:600}
+.score-breakdown :is(th,td){padding:7px 2px;border-bottom:1px solid var(--edge)}
+.score-breakdown th:first-child{text-align:left}
+.score-breakdown td:last-child{font-weight:600;color:var(--bright)}
+.feature-row{padding:6px 0}
+.feature-row+.feature-row{border-top:1px solid var(--edge)}
+.sheet-record .ability-group h3{display:flex;align-items:baseline;justify-content:space-between;margin:13px 0 2px;padding:8px 11px;background:var(--raised);font-size:19px}
+.record-log,.sheet-record .review{margin-block:16px}
+.record-log h3{margin:0 0 12px}
+.record-log .timeline{margin:0;max-height:10em;overflow:auto}
+.record-xp,.note-top{display:flex;gap:7px;align-items:center;justify-content:space-between}
+.record-xp{justify-content:flex-start;font-size:16px;color:var(--soft);flex-wrap:wrap}
+.record-xp progress{height:9px;max-width:36%;accent-color:var(--metal)}
+ccl-inspector{position:sticky;bottom:0;align-items:stretch;background:var(--bg);z-index:2;padding:8px 0;gap:12px}
+ccl-inspector>.panel{min-width:0;max-height:min(23vh,210px);overflow:auto;scrollbar-width:thin}
+ccl-inspector .notes{white-space:pre-wrap;overflow-wrap:anywhere}
+ccl-inspector h3{margin:0 0 6px}
+ccl-inspector .article{margin-top:6px}
+ccl-inspector .article .pair{display:flex;flex-wrap:wrap}
+ccl-inspector .inspection{line-height:1.35}
+ccl-inspector .inspection h4{display:inline;color:var(--metal);font-size:18px;margin:0}
+.sheet-record :is(button,input,select,a,textarea,summary){scroll-margin-block:62px min(26vh,248px)}
+@media(max-width:1160px){
+  .sheet-record.wrap{width:95%}
+  .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .overview-grid>:last-child{grid-column:1/-1}
+  .sheet-record .tabs button{padding-inline:10px;font-size:16px}
+}
+@media(max-width:860px){
+  .sheet-record .profile-header>.actions{max-width:100%}
+  .sheet-record .profile-header{flex-wrap:wrap}
+  .sheet-record .tabs button{flex:auto}
+  .record-grid{grid-template-columns:1fr}
+  .record-grid .panel{max-width:100%}
+  .sheet-record .panel{font-size:17px}
+}
+@media(max-width:680px),(max-height:550px){
+  ccl-inspector{grid-template-columns:1fr;position:static}
+  ccl-inspector>.panel{max-height:320px}
+  .sheet-record :is(button,input,select,a,textarea,summary){scroll-margin-block:35px}
+}
+@media(max-width:680px){
+  .sheet-record.wrap{width:92%}
+  .sheet-record .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet-record .tabs button{padding:6px;gap:5px;font-size:15px}
+  .sheet-record .profile-header>.actions{width:100%}
+  .sheet-record .panel{padding:13px}
+  .sheet-record .panel h2{font-size:23px}
+  .sheet-record .score-breakdown{font-size:15px}
+  .sheet-record .pair b{max-width:100%}
+}
+@media(max-width:365px){.sheet-record .score-breakdown{font-size:14px}.sheet-record .sheet-split{gap:7px}}

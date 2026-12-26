@@ -1,3 +1,4 @@
+import {icon} from './icons.js'
 import {R,short,sign,esc} from './model.js'
 import {books,ref,rich,circle} from './knowledge.js'
 import {emptyPlay} from './play.js'
@@ -14,7 +15,8 @@ const sizeNames={small:'Маленький',medium:'Средний'}
 const selected=(a,b)=>a===b?' selected':''
 const options=(ids,dict,current)=>ids.map(k=>`<option value="${esc(k)}"${selected(k,current)}>${esc(dict[k].name||dict[k])}</option>`).join('')
 const skillName = key=>R.skills[key].name
-const select=(title,field,inner,other='')=>`<label>${title}<select data-build="${field}" ${other}>${inner}</select></label>`
+const fieldIcons={languages:18,subclass:60,originFeat:63,feat:63,expertise:64,mcSkill:64,speciesSkill:64,extraSkill:64,wornArmor:73}
+const select=(title,field,inner,other='')=>`<label>${fieldIcons[field]?icon(fieldIcons[field],20)+' ':''}${title}<select data-build="${field}" ${other}>${inner}</select></label>`
 function newBuild(d){
   d.build={levels:{[d.classId]:1},levelOrder:[d.classId],subclasses:{},lineage:'',size:'medium',spellAbility:'',speciesSkill:'',originFeat:'',languages:[],extraSkills:[],multiclassSkills:{},increases:{},feats:{},spells:[],items:[]}
   d.play=emptyPlay()
@@ -139,15 +141,15 @@ function growth(d,s){
     ${Object.entries(b.levels).map(([id,count])=>{
       const c=R.classes[id],opts=books.classes[id].subclasses
       return `<div class="level-line"><div><b>${ref('classes',id)} · ${count}</b><small>За уровень +${c.hitDie/2+1} ОЗ и модификатор Телосложения</small></div>
-      ${n<20?`<button class="secondary" data-act="level" data-id="${id}">+ Уровень</button>`:''}</div>
+      ${n<20?`<button class="secondary" data-act="level" data-id="${id}">${icon(56)} Уровень</button>`:''}</div>
       ${count>=3?select('Подкласс','subclass','<option value="">Выберите подкласс</option>'+options(Object.keys(opts),opts,b.subclasses[id]),`data-class="${id}"`):''}`
     }).join('')}
     ${circleOptions(b)}
-    ${n<20&&Object.keys(b.levels).length<12?`<label>Добавить класс<select id="newClass" data-build="addClass"><option value="">Выберите класс для нового уровня</option>${Object.keys(R.classes).filter(id=>!b.levels[id]).map(id=>{
+    ${n<20&&Object.keys(b.levels).length<12?`<label>${icon(58)} Добавить класс<select id="newClass" data-build="addClass"><option value="">Выберите класс для нового уровня</option>${Object.keys(R.classes).filter(id=>!b.levels[id]).map(id=>{
       const cls=R.classes[id]
       return `<option value="${id}">${cls.name} · ${cls.multiclass.map(g=>g.map(k=>short[k]).join(' или ')+' 13').join(', ')}</option>`
     }).join('')}</select></label>`:''}
-    ${n>1?`<button class="link" data-act="undoLevel">Убрать последний уровень · ${R.classes[b.levelOrder.at(-1)].name}</button>`:''}
+    ${n>1?`<button class="link" data-act="undoLevel">${icon(57)} Убрать последний уровень · ${R.classes[b.levelOrder.at(-1)].name}</button>`:''}
     ${n>1?`<details class="hit-rolls" ${Object.keys(b.hpRolls||{}).length?'open':''}><summary>Броски костей хитов</summary>
       <p>Укажите результат без модификатора Телосложения. Пустое поле оставляет фиксированное значение.</p>
       <div class="build-options">${b.levelOrder.slice(1).map((id,i)=>{
@@ -247,10 +249,9 @@ function findItems(d,s,kind,q,filter=''){
     if(filter&&String(spells?v.level:v.kind)!==filter)return false
     return [v.name,v.nameEn,v.category,v.rarity,v.school].join(' ').toLowerCase().replaceAll('ё','е').includes(key)
   }).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ru'))
-  return all.length?`<div class="pick-list">${all.slice(0,20).map(([id,v])=>`<div>${ref(kind,id)}
+  return all.length?`<div class="pick-list">${all.map(([id,v])=>`<div>${ref(kind,id)}
     <small>${spells?circle(v.level):v.rarity||v.category||''}</small>
-    <button data-act="take" class="link" data-kind="${kind}" data-id="${id}" aria-label="Добавить ${esc(v.name)}">+ Добавить</button></div>`).join('')}</div>
-    ${all.length>20?`<small>Показано 20 из ${all.length}. Уточните поиск.</small>`:''}`:'<p>Нет доступных позиций. Проверьте поиск и выбранные уровни классов.</p>'
+    <button data-act="take" class="link" data-kind="${kind}" data-id="${id}" aria-label="Добавить ${esc(v.name)}">${icon(kind==='items'?82:90)} Добавить</button></div>`).join('')}</div>`:'<p>Нет доступных позиций. Проверьте поиск и выбранные уровни классов.</p>'
 }
 function picker(d,s,kind){
   const spells=kind==='spells'
@@ -261,11 +262,10 @@ function picker(d,s,kind){
     <div id="results-${kind}">${findItems(d,s,kind,'')}</div>`
 }
 function outfit(d,content){
-  const key=d.classId
-  return `<div class="outfit">
-    <img class="silhouette" src="./static/art/${key}.png" width="1046" height="1800" alt="" decoding="async">
-    <div>${content}</div>
-  </div>`
+  const protection=R.armor[d.build?.wornArmorId||d.armorId]
+  return `<ccl-equipment data-class="${esc(d.classId)}" data-protection="${esc(protection.name)}"
+    data-count="${d.build?.items?.length||0}" ${protection.category!=='none'?'data-armor':''}></ccl-equipment>
+    <div class="protection">${content}</div>`
 }
 function pack(d,s,edit=false){
   const items=d.build?.items||[]
@@ -282,18 +282,18 @@ function pack(d,s,edit=false){
     ${s?`<p>КЗ · ${s.ac} &nbsp; Скорость · ${s.speed} фт.</p>`:''}
     <small>Новый комплект считается уже полученным. Учитывается вес только надетой защиты. В рюкзак её повторно добавлять не нужно.</small>`):''
   return `${controls}
-    <h3>Рюкзак · ${items.length}</h3>
+    <h3>${icon(72,28)} Рюкзак · ${items.length}</h3>
     ${s?`<p>Известный вес с защитой — ${s.weight} из ${s.capacity} фнт. Настройка — ${s.attuned} из 3.</p>`:''}
     ${items.map(({id,qty,attuned},i)=>`<div class="pack-line">${ref('items',id)}
       ${edit?`<label>Кол-во<input type="number" min="1" max="999" data-build="qty" data-pos="${i}" value="${qty}"></label>
-      ${books.items[id].attunement?`<label class="inline"><input type="checkbox" data-build="attune" data-pos="${i}" ${attuned?'checked':''}>Настроен</label>`:''}
-      <button data-act="drop" data-kind="items" data-id="${id}" class="link">Убрать</button>`:`<span>× ${qty} ${attuned?'· Настроен':''}</span>`}</div>`).join('')}
+      ${books.items[id].attunement?`<label class="inline"><input type="checkbox" data-build="attune" data-pos="${i}" ${attuned?'checked':''}>${icon(attuned?78:77)} Настроен</label>`:''}
+      <button data-act="drop" data-kind="items" data-id="${id}" class="link">${icon(30,20)} Убрать</button>`:`<span>× ${qty} ${attuned?'· Настроен':''}</span>`}</div>`).join('')}
     <small>Здесь учитывается вес, если он известен. Цена, владение и настройка не применяют магические эффекты. Выбранная защита уже учтена отдельно.</small>
     ${edit?picker(d,s,'items'):''}`
 }
 function magicBook(d,s,edit=false){
   const casting=Object.entries(s?.spellcasting||{}),known=d.build?.spells||[]
-  return `<h3>Заклинания · ${known.length}</h3>
+  return `<h3>${icon(89,28)} Заклинания · ${known.length}</h3>
     ${casting.map(([id,c])=>`<p>${ref('classes',id)} · ${short[c.ability]} · Сл ${c.dc} · атака ${sign(c.attack)} · заговоров ${c.cantrips} · подготовка ${c.prepared}</p>`).join('')}
     ${d.build?.terrain?'<p>Местность · '+terrains[d.build.terrain]+'</p>':''}
     ${d.build?.starMap?'<p>Звёздная карта в руках</p>':''}
@@ -301,8 +301,8 @@ function magicBook(d,s,edit=false){
     ${s?.slots?.some(Boolean)?`<p>Ячейки по кругам · ${s.slots.filter(Boolean).join(' / ')}</p>`:''}
     ${s?.pact?.count?`<p>Магия договора · ${s.pact.count} яч. ${s.pact.level}-го круга</p>`:''}
     ${known.map(id=>`<div class="pack-line">${ref('spells',id)} <small>${circle(books.spells[id].level)}</small>
-    ${edit?`<label class="inline"><input type="checkbox" data-build="prepare" value="${id}" ${d.play.prepared.includes(id)?'checked':''}>Подготовлено</label>
-    <button class="link" data-act="drop" data-kind="spells" data-id="${id}">Убрать</button>`:d.play?.prepared.includes(id)?'<small>Подготовлено</small>':''}</div>`).join('')}
+    ${edit?`<label class="inline"><input type="checkbox" data-build="prepare" value="${id}" ${d.play.prepared.includes(id)?'checked':''}>${icon(d.play.prepared.includes(id)?93:92)} Подготовлено</label>
+    <button class="link" data-act="drop" data-kind="spells" data-id="${id}">${icon(30,20)} Убрать</button>`:d.play?.prepared.includes(id)?'<small>Подготовлено</small>':''}</div>`).join('')}
     <small>Книга проверяет класс и круг. Отметьте подготовленные заклинания и заговоры здесь или в разделе «Игра». Проверяется число отметок. Особые списки и замены сверяйте с мастером.</small>
     ${edit?picker(d,s,'spells'):''}`
 }

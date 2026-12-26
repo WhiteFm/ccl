@@ -57,6 +57,8 @@ function updateTab(){
   const comment=$('#comment')
   if(comment) details.card.review=comment.value
   main.innerHTML=sheet(details,session.user,tab)
+  if(tab===1) $('#playForm input[name=current]:enabled')?.focus()
+  else main.querySelector('.tabs [aria-pressed=true]')?.focus({preventScroll:true})
 }
 
 
@@ -162,7 +164,7 @@ async function route(){
         if(!demo&&editing.ownerId!==session.user?.id)throw Error('Карточку может изменить только владелец.')
         if(editing.status==='submitted')throw Error('Сначала отзовите заявку.')
         draft=upgrade(structuredClone(editing.data))
-        if(['4','5'].includes(section))step=Number(section)
+        if(['3','4','5'].includes(section))step=Number(section)
       }else{
         draft=newBuild(template(page==='preset'&&presets[id]?id:0))
         if(page==='new'){
@@ -195,6 +197,7 @@ async function route(){
   }
   scrollTo(0,0)
   main.focus({preventScroll:true})
+  if(page==='edit' && section==='3') $('#notes')?.focus()
 }
 function filterLibrary(){
   const q=$('#query').value.trim().toLowerCase(), status=$('#filter')?.value
@@ -246,6 +249,7 @@ async function save(){
   await persist(draft,editing)
 }
 async function changeStatus(action){
+  if(changed && $('#playForm'))throw Error('Сначала сохраните игровые показатели.')
   const {id,version}=details.card
   const comment=$('#comment')?.value.trim()||''
   if(action==='return'&&!comment){
@@ -342,8 +346,15 @@ async function send(form){
   if(kind==='play'){
     const c=details.card
     const next=readPlay(c.data,data)
+    const destination=tab===3||tab===4?tab:1
     await persist(next,c)
-    tab=1;updateTab()
+    if(details?.card.id!==c.id)return
+    tab=destination;updateTab()
+    const panel=$('.sheet-play')
+    if(panel && destination!==1){
+      panel.open=true
+      panel.querySelector('summary').focus()
+    }
     return
   }
   if(kind==='local-text'&&session.user&&!demo){
