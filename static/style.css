@@ -1,7 +1,7 @@
-@font-face{font-family:Fairy;src:url(fonts/WSGuild_Fairy-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Fairy;src:url(fonts/WSGuild_Fairy-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Fairy;src:url(fonts/WSGuild_Fairy-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Fairy;src:url(fonts/WSGuild_Fairy-Italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:Fairy;src:url(fonts/WSGuild_Fairy-Regular.woff2?v=1.600) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Fairy;src:url(fonts/WSGuild_Fairy-SemiBold.woff2?v=1.600) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Fairy;src:url(fonts/WSGuild_Fairy-Bold.woff2?v=1.600) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Fairy;src:url(fonts/WSGuild_Fairy-Italic.woff2?v=1.600) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 
 :root {
   color-scheme:dark;
@@ -9,7 +9,7 @@
   --gold:#edc88f; --lightgold:#ffe5b6; --blue:#91c8ff; --accent:#185da9; --gap:clamp(16px,2vw,28px);
 }
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 45% 0,#10274555,transparent 58%),linear-gradient(#8eb9e605 1px,transparent 1px),linear-gradient(90deg,#8eb9e605 1px,transparent 1px),var(--bg);background-size:auto,48px 48px,48px 48px,auto;color:var(--text);font:400 18px/1.5 Fairy,Georgia,serif}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 45% 0,#10274555,transparent 58%),linear-gradient(#8eb9e605 1px,transparent 1px),linear-gradient(90deg,#8eb9e605 1px,transparent 1px),var(--bg);background-size:auto,48px 48px,48px 48px,auto;color:var(--text);font:400 18px/1.5 Fairy,Georgia,"Segoe UI Symbol",serif}
 main{flex:1;outline:none}
 h1,h2,h3,p,ol,ul{margin:0}
 h1,h2,h3{font-weight:400;color:var(--gold);line-height:1.13;overflow-wrap:anywhere;letter-spacing:.01em}

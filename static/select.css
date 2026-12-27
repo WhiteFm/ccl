@@ -1,7 +1,7 @@
 /* Keep the real select, including its label, keyboard handling and form events.
    Older engines keep their system popup when they cannot style its contents. */
 select, option, optgroup {
-  font-family: Fairy, Georgia, serif;
+  font-family: Fairy, Georgia, "Segoe UI Symbol", serif;
 }
 
 @supports (appearance: base-select) and selector(::picker(select)) {
@@ -28,7 +28,7 @@ select, option, optgroup {
     cursor: default;
   }
   select::picker(select) {
-    font-family: Fairy, Georgia, serif;
+    font-family: Fairy, Georgia, "Segoe UI Symbol", serif;
     font-size: inherit;
     line-height: 1.25;
     background: var(--panel);
